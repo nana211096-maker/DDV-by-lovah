@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemmes - DDV By Lovah</title>
+    <link rel="stylesheet" href="gemmes.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="gemmes-container">
+        <section class="progression-gemmes">
+            <div class="barre-progression">
+                <div class="progression" id="progression-gemmes"></div>
+            </div>
+
+            <p class="pourcentage" id="pourcentage-gemmes">
+                0 % complété
+            </p>
+        </section>
+
+               <div class="gemmes-filtres">
+            <button type="button" onclick="filtrer('tous')">Tous</button>
+            <button type="button" onclick="filtrer('non-obtenus')">Non obtenus</button>
+            <!-- Formes -->
+            <button type="button" onclick="filtrer('Carrée')">Carrée</button>
+            <button type="button" onclick="filtrer('Ovale')">Ovale</button>
+            <!-- Couleurs -->
+            <button type="button" onclick="filtrer('Blanc')">Blanc</button>
+            <button type="button" onclick="filtrer('Bleu')">Bleu</button>
+            <button type="button" onclick="filtrer('Jaune')">Jaune</button>
+            <button type="button" onclick="filtrer('Marron')">Marron</button>
+            <button type="button" onclick="filtrer('Noir')">Noir</button>
+            <button type="button" onclick="filtrer('Orange')">Orange</button>
+            <button type="button" onclick="filtrer('Rose')">Rose</button>
+            <button type="button" onclick="filtrer('Rouge')">Rouge</button>
+            <button type="button" onclick="filtrer('Vert')">Vert</button>
+            <button type="button" onclick="filtrer('Violet')">Violet</button>
+        </div>
+
+
+        <div id="liste-gemmes"></div>
+    </main>
+
+    <script>
+        const gemmes = [
+            {
+                nom: "Aigue-marine",
+                image: "images/aigue-marine.png",
+                forme: "Ovale",
+                couleur: "Bleu",
+                biome: "Plage Enchantée, Forêt du Courage",
+                prix: 250,
+                dlc: null
+            },
+            {
+                nom: "Aigue-marine brillante",
+                image: "images/aigue-marine-brillante.png",
+                forme: "Ovale",
+                couleur: "Bleu",
+                biome: "Plage Enchantée, Forêt du Courage",
+                prix: 1000,
+                dlc: null
+            },
+            {
+                nom: "Améthyste",
+                image: "images/amethyste.png",
+                forme: "Carrée",
+                couleur: "Violet",
+                biome: "Hauteurs Glacées, Terres Oubliées",
+                prix: 500,
+                dlc: null
+            },
+            {
+                nom: "Améthyste brillante",
+                image: "images/amethyste-brillante.png",
+                forme: "Carrée",
+                couleur: "Violet",
+                biome: "Hauteurs Glacées, Terres Oubliées",
+                prix: 2000,
+                dlc: null
+            },
+            {
+                nom: "Citrine",
+                image: "images/citrine.png",
+                forme: "Ovale",
+                couleur: "Jaune",
+                biome: "Plateau Ensoleillé, Bayou de la Confiance",
+                prix: 380,
+                dlc: null
+            },
+            {
+                nom: "Citrine brillante",
+                image: "images/citrine-brillante.png",
+                forme: "Ovale",
+                couleur: "Jaune",
+                biome: "Plateau Ensoleillé, Bayou de la Confiance",
+                prix: 1520,
+                dlc: null
+            },
+            {
+                nom: "Cristal de vitalys",
+                image: "images/cristal-de-vitalys.png",
+                forme: "Brute",
+                couleur: "Bleu",
+                biome: "Mines de Vitalys",
+                prix: 30,
+                dlc: null
+            },
+            {
+                nom: "Diamant",
+                image: "images/diamant.png",
+                forme: "Diamant",
+                couleur: "Blanc",
+                biome: "Terres Oubliées",
+                prix: 600,
+                dlc: null
+            },
+            {
+                nom: "Diamant brillant",
+                image: "images/diamant-brillant.png",
+                forme: "Diamant",
+                couleur: "Blanc",
+                biome: "Terres Oubliées",
+                prix: 2400,
+                dlc: null
+            },
+            {
+                nom: "Grenat",
+                image: "images/grenat.png",
+                forme: "Ovale",
+                couleur: "Rouge",
+                biome: "Prairie Tranquille, Esplanade, Les Plaines, Le Désert",
+                prix: 160,
+                dlc: null
+            },
+            {
+                nom: "Grenat brillant",
+                image: "images/grenat-brillant.png",
+                forme: "Ovale",
+                couleur: "Rouge",
+                biome: "Prairie Tranquille, Esplanade, Les Plaines, Le Désert",
+                prix: 640,
+                dlc: null
+            },
+            {
+                nom: "Onyx",
+                image: "images/onyx.png",
+                forme: "Carrée",
+                couleur: "Noir",
+                biome: "Partout (Chance aléatoire sur tous les rochers)",
+                prix: 300,
+                dlc: null
+            },
+            {
+                nom: "Péridot",
+                image: "images/peridot.png",
+                forme: "Ovale",
+                couleur: "Vert",
+                biome: "Plage Enchantée, Prairie Tranquille, Les Prés, La Promenade",
+                prix: 200,
+                dlc: null
+            },
+            {
+                nom: "Péridot brillant",
+                image: "images/peridot-brillant.png",
+                forme: "Ovale",
+                couleur: "Vert",
+                biome: "Plage Enchantée, Prairie Tranquille, Les Prés, La Promenade",
+                prix: 800,
+                dlc: null
+            },
+            {
+                nom: "Rubis",
+                image: "images/rubis.png",
+                forme: "Carrée",
+                couleur: "Rouge",
+                biome: "Mines de Vitalys, Champs Élysées, Plaines ardentes, Ombre de la statue",
+                prix: 350,
+                dlc: null
+            },
+            {
+                nom: "Rubis brillant",
+                image: "images/rubis-brillant.png",
+                forme: "Carrée",
+                couleur: "Rouge",
+                biome: "Mines de Vitalys, Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                prix: 1400,
+                dlc: null
+            },
+                        {
+                nom: "Saphir",
+                image: "images/saphir.png",
+                forme: "Carrée",
+                couleur: "Bleu",
+                biome: "Mines de Vitalys",
+                prix: 350,
+                dlc: null
+            },
+            {
+                nom: "Saphir brillant",
+                image: "images/saphir-brillant.png",
+                forme: "Carrée",
+                couleur: "Bleu",
+                biome: "Mines de Vitalys",
+                prix: 1400,
+                dlc: null
+            },
+            {
+                nom: "Topaze",
+                image: "images/topaze.png",
+                forme: "Carrée",
+                couleur: "Jaune",
+                biome: "Esplanade, Les Quais, La Cour, Reliure",
+                prix: 240,
+                dlc: null
+            },
+            {
+                nom: "Topaze brillante",
+                image: "images/topaze-brillante.png",
+                forme: "Carrée",
+                couleur: "Jaune",
+                biome: "Esplanade, Les Quais, La Cour, Reliure",
+                prix: 960,
+                dlc: null
+            },
+            {
+                nom: "Tourmaline",
+                image: "images/tourmaline.png",
+                forme: "Ovale",
+                couleur: "Rose",
+                biome: "Hauteurs Glacées, Plateau Ensoleillé",
+                prix: 420,
+                dlc: null
+            },
+            {
+                nom: "Tourmaline brillante",
+                image: "images/tourmaline-brillante.png",
+                forme: "Ovale",
+                couleur: "Rose",
+                biome: "Hauteurs Glacées, Plateau Ensoleillé",
+                prix: 1680,
+                dlc: null
+            },
+            {
+                nom: "Émeraude",
+                image: "images/emeraude.png",
+                forme: "Carrée",
+                couleur: "Vert",
+                biome: "Forêt du Courage, Bayou de la Confiance",
+                prix: 325,
+                dlc: null
+            },
+            {
+                nom: "Émeraude brillante",
+                image: "images/emeraude-brillante.png",
+                forme: "Carrée",
+                couleur: "Vert",
+                biome: "Forêt du Courage, Bayou de la Confiance",
+                prix: 1300,
+                dlc: null
+            },
+            {
+                nom: "Alexandrite",
+                image: "images/alexandrite.png",
+                forme: "Ovale",
+                couleur: "Rose",
+                biome: "Le Désert, L'Oasis",
+                prix: 350,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Alexandrite brillante",
+                image: "images/alexandrite-brillante.png",
+                forme: "Ovale",
+                couleur: "Rose",
+                biome: "Le Désert, L'Oasis",
+                prix: 1400,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Jade",
+                image: "images/jade.png",
+                forme: "Triangle",
+                couleur: "Vert",
+                biome: "La Cour, Le Belvédère",
+                prix: 250,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Jade brillant",
+                image: "images/jade-brillant.png",
+                forme: "Triangle",
+                couleur: "Vert",
+                biome: "La Cour, Le Belvédère",
+                prix: 1000,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Miellite",
+                image: "images/miellite.png",
+                forme: "Alvéole",
+                couleur: "Orange",
+                biome: "La Lisière",
+                prix: 400,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Miellite brillante",
+                image: "images/miellite-brillante.png",
+                forme: "Alvéole",
+                couleur: "Orange",
+                biome: "La Lisière",
+                prix: 1600,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Perrénite",
+                image: "images/perrenite.png",
+                forme: "Roche",
+                couleur: "Marron",
+                biome: "Les Ruines",
+                prix: 300,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Perrénite brillante",
+                image: "images/perrenite-brillante.png",
+                forme: "Roche",
+                couleur: "Marron",
+                biome: "Les Ruines",
+                prix: 1200,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Spinelle",
+                image: "images/spinelle.png",
+                forme: "Carrée",
+                couleur: "Rouge, Rose",
+                biome: "La Promenade, Le Bosquet",
+                prix: 450,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Spinelle brillant",
+                image: "images/spinelle-brillant.png",
+                forme: "Carrée",
+                couleur: "Rouge, Rose",
+                biome: "La Promenade, Le Bosquet",
+                prix: 1800,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Zircon bleu",
+                image: "images/zircon-bleu.png",
+                forme: "Ovale",
+                couleur: "Bleu",
+                biome: "Le Lagon",
+                prix: 500,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Zircon bleu brillant",
+                image: "images/zircon-bleu-brillant.png",
+                forme: "Ovale",
+                couleur: "Bleu",
+                biome: "Le Lagon",
+                prix: 2000,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Jaspe",
+                image: "images/jaspe.png",
+                forme: "Roche",
+                couleur: "Rouge",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                prix: 400,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Jaspe brillant",
+                image: "images/jaspe-brillant.png",
+                forme: "Roche",
+                couleur: "Rouge",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                prix: 1600,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Pierre de ruche",
+                image: "images/pierre-de-ruche.png",
+                forme: "Alvéole",
+                couleur: "Jaune",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                prix: 550,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Pierre de ruche brillante",
+                image: "images/pierre-de-ruche-brillante.png",
+                forme: "Alvéole",
+                couleur: "Jaune",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                prix: 2200,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Pyrite",
+                image: "images/pyrite.png",
+                forme: "Pépite",
+                couleur: "Jaune",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                prix: 250,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Pyrite brillante",
+                image: "images/pyrite-brillante.png",
+                forme: "Pépite",
+                couleur: "Jaune",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                prix: 1000,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Glace pure",
+                image: "images/glace-pure.png",
+                forme: "Cristal",
+                couleur: "Bleu",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                prix: 300,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Glace pure brillante",
+                image: "images/glace-pure-brillante.png",
+                forme: "Cristal",
+                couleur: "Bleu",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                prix: 1200,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Magma",
+                image: "images/magma.png",
+                forme: "Roche",
+                couleur: "Orange",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                prix: 400,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Magma scintillant",
+                image: "images/magma-scintillant.png",
+                forme: "Roche",
+                couleur: "Orange",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                prix: 1600,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Opale",
+                image: "images/opale.png",
+                forme: "Ronde",
+                couleur: "Blanc",
+                biome: "Reliure",
+                prix: 300,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Opale brillante",
+                image: "images/opale-brillante.png",
+                forme: "Ronde",
+                couleur: "Blanc",
+                biome: "Reliure",
+                prix: 1200,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Saphir étoile",
+                image: "images/saphir-etoile.png",
+                forme: "Etoile",
+                couleur: "Bleu",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                prix: 450,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Saphir étoile brillant",
+                image: "images/saphir-etoile-brillant.png",
+                forme: "Etoile",
+                couleur: "Bleu",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                prix: 1800,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Agate de miel",
+                image: "images/agate-de-miel.png",
+                forme: "Galet",
+                couleur: "Jaune",
+                biome: "Bois de Lumiel",
+                prix: 400,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Agate de miel brillante",
+                image: "images/agate-de-miel-brillante.png",
+                forme: "Galet",
+                couleur: "Jaune",
+                biome: "Bois de Lumiel",
+                prix: 400,
+                dlc: "honeyglow-woods"
+            },
+                        // --- MER DES SOUVENIRS / KEEPSAKE SEA (6 gemmes) ---
+            {
+                nom: "Bernacle cristalline",
+                image: "images/bernacle-cristalline.png",
+                forme: "Coquillage",
+                couleur: "Bleu",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                prix: 250,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Bernacle cristalline brillante",
+                image: "images/bernacle-cristalline-brillante.png",
+                forme: "Coquillage",
+                couleur: "Bleu",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                prix: 1000,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Géode",
+                image: "images/geode.png",
+                forme: "Géode",
+                couleur: "Violet",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                prix: 550,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Géode brillante",
+                image: "images/geode-brillante.png",
+                forme: "Géode",
+                couleur: "Violet",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                prix: 2200,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Sucre candi",
+                image: "images/sucre-candi.png",
+                forme: "Carrée",
+                couleur: "Rose",
+                biome: "Fjord givré, Sommet du sablé, Place de la menthe poivrée, Quai d'eau douce",
+                prix: 400,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Sucre candi brillant",
+                image: "images/sucre-candi-brillant.png",
+                forme: "Carrée",
+                couleur: "Rose",
+                biome: "Fjord givré, Sommet du sablé, Place de la menthe poivrée, Quai d'eau douce",
+                prix: 1600,
+                dlc: "keepsake-sea"
+            }
+        ];
+
+        const liste = document.getElementById("liste-gemmes");
+
+        // 1. Récupère les DLC cochés dans dlc.html
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        // 2. Garde uniquement les gemmes du jeu de base + celles des DLC cochés
+        function getGemmesDisponibles() {
+            return gemmes.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+        }
+
+        // 3. Met à jour la barre de progression en haut
+        function mettreAJourProgression() {
+            const disponibles = getGemmesDisponibles();
+            const total = disponibles.length;
+            let obtenus = 0;
+
+            disponibles.forEach(item => {
+                const indexReel = gemmes.indexOf(item);
+                if (localStorage.getItem("ddv-gemme-" + indexReel) === "true") {
+                    obtenus++;
+                }
+            });
+
+            const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+            const barre = document.getElementById("progression-gemmes");
+            const texte = document.getElementById("pourcentage-gemmes");
+
+            if (barre) barre.style.width = pourcentage + "%";
+            if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+        }
+
+        function afficherGemmes(filtre = "tous") {
+            liste.innerHTML = "";
+            const disponibles = getGemmesDisponibles();
+
+            disponibles.forEach(item => {
+                const index = gemmes.indexOf(item);
+                const obtenu = localStorage.getItem("ddv-gemme-" + index) === "true";
+                const stock = parseInt(localStorage.getItem("ddv-gemme-stock-" + index)) || 0;
+
+                                if (filtre === "non-obtenus") {
+                    if (obtenu) return;
+                } else if (filtre !== "tous") {
+                    if (item.forme !== filtre && !item.couleur.includes(filtre)) return;
+                }
+
+                const fiche = document.createElement("div");
+                fiche.className = "gemme-fiche";
+                                fiche.innerHTML =
+                    '<div class="gemme-image">' +
+                        '<img src="' + item.image + '" alt="' + item.nom + '" class="photo-gemme">' +
+                    '</div>' +
+                    '<div class="gemme-infos">' +
+                        '<h3>' + item.nom + '</h3>' +
+                        '<p><strong>Forme :</strong> ' + item.forme + '</p>' +
+                        '<p><strong>Couleur :</strong> ' + item.couleur + '</p>' +
+                        '<p><strong>Biome :</strong> ' + item.biome + '</p>' +
+                        '<p><strong>Vente :</strong> ' + item.prix + ' pièces</p>' +
+                        '<div class="ligne-actions">' +
+                            '<label class="gemme-obtenu">' +
+                                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                                ' Obtenue' +
+                            '</label>' +
+                            '<div class="bloc-inventaire">' +
+                                '<span class="titre-inventaire">Stock :</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', -1)">-</button>' +
+                                '<span class="valeur-stock" id="stock-' + index + '">' + stock + '</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', 1)">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                liste.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        function modifierStock(index, variation) {
+            const cle = "ddv-gemme-stock-" + index;
+            let actuel = parseInt(localStorage.getItem(cle)) || 0;
+            actuel = Math.max(0, actuel + variation);
+            localStorage.setItem(cle, actuel);
+
+            const affichage = document.getElementById("stock-" + index);
+            if (affichage) affichage.textContent = actuel;
+        }
+
+        function enregistrer(index, coche) {
+            localStorage.setItem("ddv-gemme-" + index, coche);
+            mettreAJourProgression();
+        }
+
+        function filtrer(filtre) {
+            afficherGemmes(filtre);
+        }
+
+        afficherGemmes();
+
+        // Application des préférences d'affichage (preferences.html)
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-gemmes");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".gemmes-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+        }
+
+        const stylePrefs = document.createElement("style");
+        let reglesCSS = "";
+
+        if (!prefsActives.includes("images")) {
+            reglesCSS += ".gemme-image { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("descriptions")) {
+            reglesCSS += ".gemme-infos p { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("details")) {
+            reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+        }
+
+        stylePrefs.textContent = reglesCSS;
+        document.head.appendChild(stylePrefs);
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

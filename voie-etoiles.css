@@ -1,0 +1,379 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 12px;
+    font-family: Arial, sans-serif;
+    color: #594452;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("images/fond-rose.jpg") center center / cover no-repeat;
+    z-index: -1;
+}
+
+.voie-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.retour-accueil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin: 10px auto 15px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.retour-accueil::before {
+    content: "←";
+    font-size: 20px;
+    font-weight: bold;
+    color: #fc3945;
+    line-height: 1;
+}
+
+.titre-voie {
+    text-align: center;
+    color: #d6ad55;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 5px 0 15px;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+/* BARRE DE PROGRESSION AUTONOME */
+.progression-voie {
+    width: 85%;
+    max-width: 650px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.barre-progression {
+    width: 100%;
+    height: 17px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #d6ad55;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progression {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #b98524,
+        #f5d477,
+        #fff4c2,
+        #d6a33d
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.pourcentage {
+    font-family: "Candara", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #38233f;
+    margin-top: 8px;
+    text-align: left;
+    padding-left: 85px;
+}
+
+/* 4 FILTRES EN PILULES DÉFILANTES */
+.voie-filtres {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 5px 10px;
+    margin-bottom: 15px;
+    scrollbar-width: none;
+}
+
+.voie-filtres::-webkit-scrollbar {
+    display: none;
+}
+
+.voie-filtres button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #fc3945;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voie-filtres button.actif,
+.voie-filtres button:hover {
+    background: #d997b9;
+    color: #ffffff;
+}
+
+/* FICHES 100% TEXTE */
+.mission-fiche {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    padding: 12px 15px;
+    margin: 12px auto;
+    max-width: 380px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    transition: opacity 0.25s ease;
+}
+
+.mission-fiche.cochee {
+    opacity: 0.65;
+}
+
+.mission-fiche.cochee h3 {
+    text-decoration: line-through;
+}
+
+.mission-infos {
+    flex: 1;
+    text-align: left;
+}
+
+.mission-infos h3 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+    color: #d6ad55;
+}
+
+.mission-infos p {
+    margin: 3px 0;
+    font-size: 12px;
+    color: #594452;
+    line-height: 1.35;
+}
+
+.mission-obtenu {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #FC3945;
+    cursor: pointer;
+}
+
+.mission-fiche input[type="checkbox"] {
+    accent-color: #D6AD55;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+/* FICHE CONSEILS & ASTUCES (sans case à cocher) */
+.conseil-fiche {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 12px auto;
+    max-width: 380px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    text-align: left;
+    font-size: 13px;
+    color: #594452;
+    line-height: 1.4;
+}
+
+.message-vide {
+    text-align: center;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.78);
+    border-radius: 16px;
+    font-size: 13px;
+    color: #594452;
+    font-style: italic;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 12px 8px;
+    }
+    .voie-container {
+        max-width: 100%;
+    }
+}
+/* EN-TÊTE LOGO FIXE + BLOC DÉPLIABLE ÉNIGMES */
+.entete-saisonnier {
+    text-align: center;
+    margin: 5px auto 15px;
+}
+
+.logo-saisonnier-fixe {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    display: block;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15));
+}
+
+.titre-saisonnier {
+    color: #d6ad55;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+}
+
+.enigme-fiche {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 12px auto;
+    max-width: 380px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    text-align: left;
+    transition: opacity 0.25s ease;
+}
+
+.enigme-fiche.cochee {
+    opacity: 0.65;
+}
+
+.enigme-fiche.cochee h3 {
+    text-decoration: line-through;
+}
+
+.enigme-fiche h3 {
+    margin: 0 0 6px 0;
+    font-size: 17px;
+    color: #d6ad55;
+}
+
+.enigme-indice {
+    margin: 4px 0 8px;
+    font-size: 13px;
+    font-style: italic;
+    color: #594452;
+    line-height: 1.35;
+}
+
+.btn-solution {
+    display: inline-block;
+    background: rgba(214, 173, 85, 0.18);
+    border: 1px solid #d6ad55;
+    color: #594452;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 5px 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.bloc-solution {
+    display: none;
+    background: rgba(255, 255, 255, 0.7);
+    border-left: 3px solid #d6ad55;
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin: 6px 0 10px;
+    font-size: 12.5px;
+    color: #594452;
+    line-height: 1.45;
+}
+
+.bloc-solution.ouvert {
+    display: block;
+}
+
+.bloc-solution ul {
+    margin: 5px 0 0 16px;
+    padding: 0;
+}
+
+.bloc-solution li {
+    margin-bottom: 4px;
+}
+
+.recompense-tag {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #594452;
+    background: rgba(217, 151, 185, 0.35);
+    padding: 3px 8px;
+    border-radius: 8px;
+}
+
+.ligne-bas-enigme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(214, 173, 85, 0.3);
+}
+
+.enigme-obtenu {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #FC3945;
+    cursor: pointer;
+}
+
+.enigme-fiche input[type="checkbox"] {
+    accent-color: #D6AD55;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.astuce-fiche {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(5px);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 12px auto;
+    max-width: 380px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    text-align: left;
+    font-size: 13px;
+    color: #594452;
+    line-height: 1.45;
+}

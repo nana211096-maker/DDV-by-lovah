@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voie des Étoiles actuelle - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='evenements.html'">←</button>
+
+    <main class="voie-container">
+        <section class="progression-voie">
+            <div class="barre-progression">
+                <div class="progression" id="progression-voie"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-voie">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres">
+            <button class="actif" onclick="filtrer('a-faire', this)">À faire</button>
+            <button onclick="filtrer('missions', this)">Missions</button>
+            <button onclick="filtrer('courantes', this)">Missions courantes</button>
+            <button onclick="filtrer('conseils', this)">Conseils & Astuces</button>
+        </div>
+
+        <div id="liste-missions"></div>
+    </main>
+
+    <script src="config-evenements.js"></script>
+    <script>
+        const voieActive = (typeof CONFIG_EVENEMENTS !== "undefined") ? CONFIG_EVENEMENTS.voieActuelleActive : true;
+        const cleSauvegarde = "ddv-voie-actuelle-saison1-";
+
+        // 1. MISSIONS PRINCIPALES
+        const missionsPrincipales = [
+            { titre: "Va pêcher x5", detail: "Fonctionne aussi hors des cercles tant que tu attrapes un poisson", dlc: null },
+            { titre: "Passe du temps avec Merlin 15 minutes", detail: "Demande à Merlin de passer du temps ensemble", dlc: null },
+            { titre: "Trouve des gemmes à l'aide de ta pioche x5", detail: "Extrais 5 gemmes sur les affleurements rocheux", dlc: null },
+            { titre: "Discute avec Mickey une fois", detail: "Entame 1 conversation quotidienne avec Mickey", dlc: null },
+            { titre: "Récolte différents fruits x5", detail: "N'importe quels 5 fruits au total (pas besoin de 5 variétés différentes)", dlc: null },
+            { titre: "Déracine des épines nocturnes x3", detail: "Fonctionne aussi avec les fragments du destin et les barbouilles", dlc: null },
+            { titre: "Passe du temps avec Donald 10 minutes", detail: "Demande à Donald de passer du temps ensemble", dlc: null },
+            { titre: "Attrape du poisson x10", detail: "Attrape 10 poissons au total", dlc: null },
+            { titre: "Extrais des gemmes rouges x5", detail: "Les gemmes sont classées par couleur dans la collection (utilise le filtre pour t'aider)", dlc: null },
+            { titre: "Parle de tout et de rien x3", detail: "Entame 3 discussions quotidiennes avec les villageois", dlc: null },
+            { titre: "Récolte n'importe quels fruits ou légumes x20", detail: "Récolte 20 fruits ou légumes au total", dlc: null },
+            { titre: "Passe du temps avec n'importe quel villageois 15 minutes", detail: "Demande à n'importe quel personnage de passer du temps ensemble", dlc: null },
+            { titre: "Cueille des fleurs rouges x10", detail: "Les fleurs sont classées par couleur dans la collection (utilise le filtre pour t'aider)", dlc: null },
+            { titre: "Extrais des gemmes x5", detail: "Extrais 5 gemmes sur les affleurements rocheux", dlc: null },
+            { titre: "Entame des discussions x5", detail: "Entame 5 discussions quotidiennes avec les villageois", dlc: null },
+            { titre: "Entreprends des taches royales x1", detail: "Complète 1 mission Dreamlight (ou tâche royale de DLC)", dlc: null },
+            { titre: "Récolte le nez d'Olaf x15", detail: "Il faut récolter des carottes", dlc: null },
+            { titre: "Vends des gemmes x15", detail: "Vends 15 gemmes à un stand de Dingo", dlc: null },
+            { titre: "Fais de l'artisanat x3", detail: "Fabrique 3 objets à une station d'artisanat", dlc: null },
+            { titre: "Va pêcher x10", detail: "Attrape 10 poissons au total", dlc: null },
+            { titre: "Cuisine un plat 2 étoiles x5", detail: "Prépare 5 recettes à 2 étoiles sur une cuisinière ou chez Rémy", dlc: null },
+            { titre: "Passe du temps avec Donald 20 minutes", detail: "Demande à Donald de passer du temps ensemble", dlc: null },
+            { titre: "Entreprends des tâches royales x5", detail: "Complète 5 missions Dreamlight (ou tâches royales de DLC)", dlc: null },
+            { titre: "Fabrique un item raffiné x1", detail: "Fabrique 1 matériau raffiné à une station d'artisanat (ex : lingot, verre, tissu, brique...)", dlc: null },
+            { titre: "Vends des gemmes x10", detail: "Vends 10 gemmes à un stand de Dingo", dlc: null },
+            { titre: "Prépare un plat 2 étoiles x3", detail: "Cuisine 3 recettes à 2 étoiles sur une cuisinière ou chez Rémy", dlc: null },
+            { titre: "Prends un selfie avec Merlin x1", detail: "Utilise l'appareil photo en mode selfie avec Merlin à côté de toi", dlc: null },
+            { titre: "Change de tenue x1", detail: "Ouvre ta garde-robe et change n'importe quel vêtement ou accessoire", dlc: null },
+            { titre: "Déracine des épines nocturnes x20", detail: "Fonctionne aussi avec les fragments du destin et les barbouilles", dlc: null },
+            { titre: "Creuse n'importe où dans la vallée x15", detail: "Utilise ta pelle royale 15 fois n'importe où dans la vallée", dlc: null },
+            { titre: "Achète quelque chose dans le magasin de Picsou x3", detail: "Achète 3 articles au magasin de Picsou (meubles, vêtements ou catalogue)", dlc: null },
+            { titre: "Ouvre de nouveaux souvenirs x3", detail: "Ramasse et ouvre 3 orbes de souvenirs", dlc: null },
+            { titre: "Attrape des fruits de mer à tentacules x3", detail: "Pêche des calamars (Bayou de la Confiance / Terres Oubliées, cercles bleus) ou des pieuvres (Île de l'Éternité, cercles bleus)", dlc: null },
+            { titre: "Veille à avoir bonne MINE x5", detail: "Extrais 5 gemmes (n'importe lesquelles) sur les affleurements rocheux avec ta pioche", dlc: null },
+            { titre: "Passe du temps avec Picsou 30 minutes", detail: "Demande à Picsou de passer du temps ensemble", dlc: null },
+            { titre: "Prépare un repas 1 étoile x5", detail: "Cuisine 5 recettes à 1 étoile (ex : 1 blé ou 1 fruit au choix)", dlc: null },
+            { titre: "Termine du travail royal x3", detail: "Complète 3 missions Dreamlight (ou tâches royales de DLC)", dlc: null },
+            { titre: "Récolte quelque chose de sucré x50", detail: "Plante et récolte 50 cannes à sucre (graines au stand de Dingo sur la Plage Enchantée)", dlc: null }
+        ];
+
+        // 2. MISSIONS COURANTES
+        const missionsCourantes = [
+            { titre: "Cuisiner des plats avec du maïs ou de la citrouille x5", detail: "Attention : utilise uniquement une recette qui demande spécifiquement du maïs ou de la citrouille (ex : Pop-corn = maïs + canola, ou Feuilletés à la citrouille). Les plats génériques 'légume au choix' (crudités, soupe de légumes...) ne comptent pas !", dlc: null },
+            { titre: "Acheter des graines épicées x15", detail: "Achète 15 graines de piment (au stand de Dingo du Plateau Ensoleillé)", dlc: null },
+            { titre: "Fabriquer un manuel d'entraînement de n'importe quel type x3", detail: "Astuce : si tu as la station de défabrication, tu peux recycler les manuels fabriqués après validation pour récupérer tes matériaux", dlc: null }
+        ];
+
+        // 3. CONSEILS & ASTUCES
+        const conseils = [
+            "Les missions principales sont listées dans leur ordre exact d'apparition dans le jeu pour te permettre d'anticiper les suivantes.",
+            "Garde tes épines nocturnes (ainsi que les fragments du destin et barbouilles) : ne les retire que lorsqu'une mission te le demande.",
+            "Laisse traîner tes orbes de souvenirs au sol avant et pendant l'événement : les ouvrir validera instantanément les missions de souvenirs.",
+            "Cumule les missions similaires actives (pêcher, cuisiner, discuter ou missions Dreamlight) : une seule action fait avancer toutes les tâches correspondantes en même temps.",
+            "Utilise une cuisinière automatique (ou le chaudron de Tiana) pour lancer tes recettes en série et gagner du temps sur les missions de cuisine.",
+            "Si tu possèdes la station de défabrication, pense à recycler les objets coûteux fabriqués pour les missions (comme les manuels d'entraînement) afin de récupérer tes matériaux."
+        ];
+
+        const conteneur = document.getElementById("liste-missions");
+        const blocProgression = document.querySelector(".progression-voie");
+        const blocFiltres = document.querySelector(".voie-filtres");
+
+        if (!voieActive) {
+            if (blocProgression) blocProgression.style.display = "none";
+            if (blocFiltres) blocFiltres.style.display = "none";
+            conteneur.innerHTML = '<div class="message-vide">Aucune Voie des Étoiles n\'est en cours pour le moment.<br>Reviens bientôt pour découvrir la prochaine saison !</div>';
+            localStorage.setItem("ddv-prog-voie-actuelle", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+        } else {
+            const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+            const listePrincipales = missionsPrincipales
+                .filter(m => !m.dlc || dlcsActifs.includes(m.dlc))
+                .map((m, i) => ({ ...m, id: "mp-" + i, type: "principale" }));
+
+            const listeCourantes = missionsCourantes
+                .filter(m => !m.dlc || dlcsActifs.includes(m.dlc))
+                .map((m, i) => ({ ...m, id: "mc-" + i, type: "courante" }));
+
+            const toutesMissions = [...listePrincipales, ...listeCourantes];
+            let filtreActuel = "a-faire";
+
+function mettreAJourProgression() {
+const total = toutesMissions.length;
+const coches = toutesMissions.filter(m => localStorage.getItem(cleSauvegarde + m.id) === "true").length;
+const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+document.getElementById("progression-voie").style.width = pourcent + "%";
+document.getElementById("pourcentage-voie").textContent = pourcent + " % complété";
+localStorage.setItem("ddv-prog-voie-actuelle", JSON.stringify({ actif: true, coches: coches, total: total }));
+}
+window.enregistrer = function(id, coche) {
+localStorage.setItem(cleSauvegarde + id, coche);
+mettreAJourProgression();
+if (filtreActuel === "a-faire") {
+afficherMissions("a-faire");
+} else {
+const fiche = document.getElementById("fiche-" + id);
+if (fiche) fiche.classList.toggle("cochee", coche);
+}
+};
+function afficherMissions(filtre) {
+filtreActuel = filtre;
+conteneur.innerHTML = "";
+if (filtre === "conseils") {
+if (conseils.length === 0) {
+conteneur.innerHTML = '<div class="message-vide">Aucun conseil disponible pour le moment.</div>';
+return;
+}
+conseils.forEach(texte => {
+const div = document.createElement("div");
+div.className = "conseil-fiche";
+div.textContent = texte;
+conteneur.appendChild(div);
+});
+return;
+}
+let liste = [];
+if (filtre === "a-faire") {
+liste = toutesMissions.filter(m => localStorage.getItem(cleSauvegarde + m.id) !== "true");
+} else if (filtre === "missions") {
+liste = listePrincipales;
+} else if (filtre === "courantes") {
+    liste = listeCourantes;
+}
+if (liste.length === 0) {
+const msg = filtre === "a-faire"
+? "Bravo ! Toutes les missions sont terminées !"
+: "Aucune mission dans cette catégorie.";
+conteneur.innerHTML = '<div class="message-vide">' + msg + '</div>';
+return;
+}
+liste.forEach(mission => {
+const estCoche = localStorage.getItem(cleSauvegarde + mission.id) === "true";
+const fiche = document.createElement("div");
+fiche.id = "fiche-" + mission.id;
+fiche.className = estCoche ? "mission-fiche cochee" : "mission-fiche";
+
+fiche.innerHTML = '<div class="mission-infos">' +
+    '<h3>' + mission.titre + '</h3>' +
+    (mission.detail ? '<p>' + mission.detail + '</p>' : '') +
+    '<label class="mission-obtenu"><input type="checkbox" ' + (estCoche ? 'checked' : '') + ' onchange="enregistrer(\'' + mission.id + '\', this.checked)"> Terminée</label></div>';
+conteneur.appendChild(fiche);
+});
+mettreAJourProgression();
+}
+
+window.filtrer = function(filtre, bouton) {
+document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+if (bouton) bouton.classList.add("actif");
+afficherMissions(filtre);
+};
+mettreAJourProgression();
+afficherMissions("a-faire");
+const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+if (!prefsActives.includes("progression") && blocProgression) {
+blocProgression.style.display = "none";
+}
+if (!prefsActives.includes("filtres") && blocFiltres) {
+blocFiltres.style.display = "none";
+}
+if (!prefsActives.includes("descriptions") && !prefsActives.includes("details")) {
+                const stylePrefs = document.createElement("style");
+                stylePrefs.textContent = ".mission-infos p { display: none !important; }";
+                document.head.appendChild(stylePrefs);
+            }
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#E60073">
+</head>
+
+<body>
+
+    <img src="images/logo-ddv.png" alt="Logo DDV By Lovah" class="logo">
+
+    <p class="slogan">
+        Chaque aventure commence<br>par un rêve…
+    </p>
+
+    <div class="poussiere-fee"></div>
+
+    <p class="texte-chargement">
+        Chargement de ton univers magique…
+    </p>
+
+    <script src="theme.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./service-worker.js")
+                .catch(function (error) {
+                    console.error("Erreur service worker :", error);
+                });
+        }
+
+        setTimeout(function () {
+            window.location.replace("accueil.html");
+        }, 2500);
+    </script>
+    <div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

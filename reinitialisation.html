@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réinitialiser ma progression - DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-reinitialisation">
+
+    <header class="entete-reinitialisation">
+        <button class="retour-accueil" onclick="window.location.href='parametres.html'">←</button>
+        <h1>Réinitialiser ma progression</h1>
+    </header>
+
+    <main class="contenu-reinitialisation">
+
+        <section class="carte-reinitialisation">
+            <h2>Remettre ma progression à zéro</h2>
+
+            <p>
+                Tu peux recommencer ton aventure depuis le début
+                en effaçant ta progression dans l'application.
+            </p>
+
+            <p>
+                Tes DLC sélectionnés et tes préférences d'affichage
+                seront conservés.
+            </p>
+        </section>
+
+        <button class="bouton-reinitialisation" id="reinitialiser-progression">
+            Réinitialiser ma progression
+        </button>
+
+        <p class="message-reinitialisation">
+            Attention : cette action est définitive.
+            Pense à créer une sauvegarde avant de continuer.
+        </p>
+
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const bouton = document.getElementById("reinitialiser-progression");
+
+        bouton.addEventListener("click", function () {
+
+            const confirmation = confirm(
+                "Es-tu sûre de vouloir réinitialiser ta progression ? Cette action est définitive."
+            );
+
+            if (!confirmation) return;
+
+            const clesProgression = [
+                "ddv-progression",
+                "ddv-collections",
+                "ddv-evenements",
+                "ddv-exposition",
+                "ddv-succes"
+            ];
+
+            clesProgression.forEach(function (cle) {
+                localStorage.removeItem(cle);
+            });
+
+            alert("Ta progression a bien été réinitialisée !");
+
+            window.location.href = "accueil.html";
+        });
+
+    });
+    </script>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

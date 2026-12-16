@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDV By Lovah - Événements</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-evenements">
+
+    <header class="entete-evenements">
+        <button class="retour-accueil" onclick="window.location.href='accueil.html'">
+            ←
+        </button>
+        <h1>Événements</h1>
+    </header>
+
+    <main class="contenu-evenements">
+
+        <section class="progression-evenements">
+            <h2>Ma progression</h2>
+            <div class="barre-progression">
+                <div class="progression"></div>
+            </div>
+            <p class="pourcentage">0 % complété</p>
+        </section>
+
+        <section class="categories-evenements">
+
+            <!-- 1. Voie des Étoiles actuelle (logo fixe) -->
+            <button id="btn-voie-actuelle" class="categorie-evenement" onclick="window.location.href='voie-actuelle.html'">
+                <img src="images/logo-voie-actuelle.png" alt="Voie des Étoiles actuelle">
+                <span id="label-voie-actuelle">Vacances des fêtes</span>
+            </button>
+
+            <!-- 2. Voyage de l'astronome (permanente, logo fixe) -->
+            <button class="categorie-evenement" onclick="window.location.href='voyage-astronome.html'">
+                <img src="images/logo-voyage-astronome.png" alt="Voyage de l'astronome">
+                <span>Voyage de l'Astronome</span>
+            </button>
+
+            <!-- 3. Événements saisonniers (logo fixe) -->
+            <button id="btn-evenement-saisonnier" class="categorie-evenement" onclick="window.location.href='evenements-saisonniers.html'">
+                <img src="images/logo-evenements-saisonniers.png" alt="Événements saisonniers">
+                <span id="label-evenement-saisonnier">Événements saisonniers</span>
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="config-evenements.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnVoie = document.getElementById("btn-voie-actuelle");
+            const labelVoie = document.getElementById("label-voie-actuelle");
+            const btnSaisonnier = document.getElementById("btn-evenement-saisonnier");
+            const labelSaisonnier = document.getElementById("label-evenement-saisonnier");
+
+            if (typeof CONFIG_EVENEMENTS !== "undefined") {
+                if (!CONFIG_EVENEMENTS.voieActuelleActive) {
+                    btnVoie.disabled = true;
+                    btnVoie.classList.add("inactif");
+                    btnVoie.removeAttribute("onclick");
+                    labelVoie.innerHTML = 'Voie des Étoiles<small class="mention-a-venir">À venir</small>';
+                    localStorage.setItem("ddv-prog-voie-actuelle", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+                } else {
+                    labelVoie.textContent = CONFIG_EVENEMENTS.nomVoieActuelle;
+                }
+
+                if (!CONFIG_EVENEMENTS.evenementSaisonnierActive) {
+                    btnSaisonnier.disabled = true;
+                    btnSaisonnier.classList.add("inactif");
+                    btnSaisonnier.removeAttribute("onclick");
+                    labelSaisonnier.innerHTML = 'Événements saisonniers<small class="mention-a-venir">À venir</small>';
+                    localStorage.setItem("ddv-prog-saisonnier", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+                } else {
+                    labelSaisonnier.textContent = CONFIG_EVENEMENTS.nomEvenementSaisonnier;
+                }
+            }
+
+            const sources = [
+                JSON.parse(localStorage.getItem("ddv-prog-voie-actuelle")),
+                JSON.parse(localStorage.getItem("ddv-prog-astronome")),
+                JSON.parse(localStorage.getItem("ddv-prog-saisonnier"))
+            ];
+
+            let totalCoches = 0;
+            let totalMissions = 0;
+
+            sources.forEach(src => {
+                if (src && src.actif && src.total > 0) {
+                    totalCoches += src.coches;
+                    totalMissions += src.total;
+                }
+            });
+
+            const pourcent = totalMissions === 0 ? 0 : Math.round((totalCoches / totalMissions) * 100);
+            const barre = document.querySelector(".progression-evenements .progression");
+            const texte = document.querySelector(".progression-evenements .pourcentage");
+
+            if (barre) barre.style.width = pourcent + "%";
+            if (texte) texte.textContent = pourcent + " % complété";
+        });
+    </script>
+
+    <script src="themes.js"></script>
+    <div class="signature-lovah">
+        <strong>DDV BY LOVAH</strong>
+        <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+    </div>
+
+</body>
+</html>

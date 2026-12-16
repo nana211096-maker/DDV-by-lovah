@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#E60073">
+</head>
+
+<body class="page-accueil">
+
+    <header class="entete-accueil">
+        <img src="images/logo-ddv.png" alt="DDV By Lovah" class="logo-accueil">
+
+        <button class="parametres" aria-label="Paramètres"
+            onclick="window.location.href='parametres.html'">⚙</button>
+    </header>
+
+    <main class="contenu-accueil">
+
+        <div class="recherche-globale">
+            <input type="search" placeholder="Rechercher dans DDV By Lovah..."
+                aria-label="Recherche globale">
+            <button aria-label="Rechercher"
+                onclick="window.location.href='recherche.html'">🔍</button>
+        </div>
+
+        <h1 class="bienvenue">Bienvenue !</h1>
+
+        <section class="progression-generale">
+            <h2>Ma progression</h2>
+            <div class="barre-progression">
+                <div class="progression"></div>
+            </div>
+            <p class="pourcentage">0 % terminé</p>
+        </section>
+
+        <section class="rubriques">
+
+            <button class="rubrique"
+                onclick="window.location.href='collections.html'">
+                <img src="images/logo-collections.png" alt="Collections" class="icone-rubrique">
+                <span>Collections</span>
+            </button>
+
+            <button class="rubrique"
+                onclick="window.location.href='evenements.html'">
+                <img src="images/logo-evenements.png" alt="Événements" class="icone-rubrique">
+                <span>Événements</span>
+            </button>
+
+            <button class="rubrique"
+                onclick="window.location.href='exposition.html'">
+                <img src="images/logo-exposition.png" alt="Grande Exposition" class="icone-rubrique">
+                <span>La Grande Exposition</span>
+            </button>
+
+            <button class="rubrique">
+                <img src="images/logo-succes.png" alt="Succès" class="icone-rubrique">
+                <span>Succès</span>
+            </button>
+
+        </section>
+
+        <div class="zone-theme">
+            <button class="bouton-theme" onclick="window.location.href='theme.html'">
+    Changer le thème de l'application
+</button>
+        </div>
+
+    </main>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

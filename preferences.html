@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préférences d'affichage - DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-preferences">
+
+    <header class="entete-preferences">
+        <button class="retour-accueil"
+            onclick="window.location.href='parametres.html'">←</button>
+        <h1>Préférences d'affichage</h1>
+    </header>
+
+    <main class="contenu-preferences">
+
+        <section class="liste-preferences">
+
+            <label class="carte-preference">
+                <input type="checkbox" name="preference" value="images" checked>
+                <span>Images des objets</span>
+            </label>
+
+            <label class="carte-preference">
+                <input type="checkbox" name="preference" value="descriptions" checked>
+                <span>Descriptions</span>
+            </label>
+
+            <label class="carte-preference">
+                <input type="checkbox" name="preference" value="progression" checked>
+                <span>Pourcentages de progression</span>
+            </label>
+
+            <label class="carte-preference">
+                <input type="checkbox" name="preference" value="filtres" checked>
+                <span>Filtres</span>
+            </label>
+
+            <label class="carte-preference">
+                <input type="checkbox" name="preference" value="details" checked>
+                <span>Informations détaillées</span>
+            </label>
+
+        </section>
+
+        <button class="bouton-enregistrer-preferences">
+            Enregistrer mes préférences
+        </button>
+
+    </main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cases = document.querySelectorAll('input[name="preference"]');
+    const bouton = document.querySelector(".bouton-enregistrer-preferences");
+
+    const sauvegarde = JSON.parse(
+        localStorage.getItem("ddv-preferences") || "null"
+    );
+
+    if (sauvegarde) {
+        cases.forEach(function (casePreference) {
+            casePreference.checked = sauvegarde.includes(casePreference.value);
+        });
+    }
+
+    bouton.addEventListener("click", function () {
+        const choix = [];
+
+        cases.forEach(function (casePreference) {
+            if (casePreference.checked) {
+                choix.push(casePreference.value);
+            }
+        });
+
+        localStorage.setItem("ddv-preferences", JSON.stringify(choix));
+
+        alert("Tes préférences ont bien été enregistrées !");
+    });
+
+});
+</script>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

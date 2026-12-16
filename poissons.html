@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poissons - DDV By Lovah</title>
+    <link rel="stylesheet" href="poissons.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="poissons-container">
+        <section class="progression-poissons">
+            <div class="barre-progression">
+                <div class="progression" id="progression-poissons"></div>
+            </div>
+
+            <p class="pourcentage" id="pourcentage-poissons">
+                0 % complété
+            </p>
+        </section>
+
+                <div class="poissons-filtres">
+            <button onclick="filtrer('tous')">Tous</button>
+            <button onclick="filtrer('non-obtenus')">Non obtenus</button>
+            <button onclick="filtrer('hors-cercle')">Hors cercle</button>
+            <button onclick="filtrer('blanc')">Cercle blanc</button>
+            <button onclick="filtrer('bleu')">Cercle bleu</button>
+            <button onclick="filtrer('orange')">Cercle orange</button>
+            <button onclick="filtrer('vert-rouge')">Cercle vert/rouge</button>
+        </div>
+
+
+        <div id="liste-poissons"></div>
+
+    </main>
+
+    <script>
+        const poissons = [
+            {
+                nom: "Algues",
+                image: "images/algues.png",
+                biome: "Tous les biomes",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 25
+            },
+            {
+                nom: "Bar",
+                image: "images/bar.png",
+                biome: "Forêt du Courage, Hauteurs Glacées, Plateau Ensoleillé, Prairie Tranquille",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 25,
+                energie: 150
+            },
+            {
+                nom: "Bar festif",
+                image: "images/bar-festif.png",
+                biome: "Prairie Tranquille (du 18 au 31 décembre)",
+                cercle: "Vert/Rouge (festif)",
+                couleurCercle: "vert",
+                prix: 0,
+                energie: 150
+            },
+            {
+                nom: "Baudroie",
+                image: "images/baudroie.png",
+                biome: "Terres Oubliées",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1500,
+                energie: 2000
+            },
+                        {
+                nom: "Baudroie festive",
+                image: "images/baudroie-festive.png",
+                biome: "Terres Oubliées (du 18 au 31 déc. entre 18h et 5h)",
+                cercle: "Vert/Rouge (festif)",
+                couleurCercle: "vert",
+                prix: 0,
+                energie: 2000
+            },
+            {
+                nom: "Brochet",
+                image: "images/brochet.png",
+                biome: "Forêt du Courage",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 800,
+                energie: 1500
+            },
+            {
+                nom: "Brème",
+                image: "images/breme.png",
+                biome: "Prairie Tranquille",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 280,
+                energie: 700
+            },
+            {
+                nom: "Calamar",
+                image: "images/calamar.png",
+                biome: "Bayou de la Confiance, Terres Oubliées, Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 500,
+                energie: 1000
+            },
+                        {
+                nom: "Calamar festif",
+                image: "images/calamar-festif.png",
+                biome: "Bayou de la Confiance (du 18 au 31 décembre)",
+                cercle: "Vert/Rouge (festif)",
+                couleurCercle: "vert",
+                prix: 0,
+                energie: 1000
+            },
+            {
+                nom: "Carpe",
+                image: "images/carpe.png",
+                biome: "Forêt du Courage, Plateau Ensoleillé",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 400,
+                energie: 800
+            },
+            {
+                nom: "Cavalos",
+                image: "images/cavalos.png",
+                biome: "Terres Oubliées",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 650,
+                energie: 1300
+            },
+            {
+                nom: "Crabe",
+                image: "images/crabe.png",
+                biome: "Hauteurs Glacées, Ranch de Florespérance, Highlands du Ranch, Combe du fouilleur, Sommet argenté, Voie des souhaits",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 600,
+                energie: 1200
+            },
+                        {
+                nom: "Crevette",
+                image: "images/crevette.png",
+                biome: "Plage Enchantée",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 300,
+                energie: 750
+            },
+            {
+                nom: "Doré jaune",
+                image: "images/dore-jaune.png",
+                biome: "Plateau Ensoleillé",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1100,
+                energie: 1700
+            },
+            {
+                nom: "Espadon",
+                image: "images/espadon.png",
+                biome: "Plage Enchantée",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 700,
+                energie: 1500
+            },
+            {
+                nom: "Esturgeon blanc",
+                image: "images/esturgeon-blanc.png",
+                biome: "Hauteurs Glacées",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1200,
+                energie: 1800
+            },
+            {
+                nom: "Fugu",
+                image: "images/fugu.png",
+                biome: "Plage Enchantée (seulement sous la pluie)",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 900,
+                energie: 1700
+            },
+            {
+                nom: "Fugu festif",
+                image: "images/fugu-festif.png",
+                biome: "Plage Enchantée (du 18 au 31 déc. sous la pluie)",
+                cercle: "Vert/Rouge (festif)",
+                couleurCercle: "vert",
+                prix: 0,
+                energie: 1700
+            },
+            {
+                nom: "Hareng",
+                image: "images/hareng.png",
+                biome: "Plage Enchantée, Bayou de la Confiance",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 65,
+                energie: 250
+            },
+            {
+                nom: "Homard",
+                image: "images/homard.png",
+                biome: "Bayou de la Confiance",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 950,
+                energie: 1600
+            },
+            {
+                nom: "Morue",
+                image: "images/morue.png",
+                biome: "Plage Enchantée, Terres Oubliées, Bayou de la Confiance, Les Quais, Le Belvédère, Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique, Rivière du podium, Marécage de la mode, Parcs du cachemire, Plateau Haute Couture",
+                cercle: "Blanc (ou hors remous)",
+                couleurCercle: "blanc",
+                prix: 35,
+                energie: 150
+            },
+                        {
+                nom: "Perche",
+                image: "images/perche.png",
+                biome: "Forêt du Courage, Plateau Ensoleillé, Le Bosquet, Le Lagon",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 80,
+                energie: 400
+            },
+            {
+                nom: "Poisson de l'Ici et là",
+                image: "images/poisson-de-l-ici-et-la.png",
+                biome: "Tous les biomes de la Vallée (après la quête niv. 10 de Nala, de 6h à 10h et de 18h à 22h)",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 2000,
+                energie: 1000
+            },
+            {
+                nom: "Poisson-chat",
+                image: "images/poisson-chat.png",
+                biome: "Prairie Tranquille",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 550,
+                energie: 1200
+            },
+            {
+                nom: "Saumon",
+                image: "images/saumon.png",
+                biome: "Hauteurs Glacées, Plateau Ensoleillé, Les Prés, La Promenade",
+                cercle: "Blanc, Bleu",
+                couleurCercle: "blanc",
+                prix: 150,
+                energie: 500
+            },
+                        {
+                nom: "Saumon festif",
+                image: "images/saumon-festif.png",
+                biome: "Plateau Ensoleillé (du 18 au 31 décembre)",
+                cercle: "Vert/Rouge (festif)",
+                couleurCercle: "vert",
+                prix: 0,
+                energie: 500
+            },
+            {
+                nom: "Sole",
+                image: "images/sole.png",
+                biome: "Terres Oubliées, Les Quais, Le Belvédère",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 200,
+                energie: 500
+            },
+            {
+                nom: "Thazard",
+                image: "images/thazard.png",
+                biome: "Plage Enchantée (de 18h à 5h)",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 450,
+                energie: 800
+            },
+            {
+                nom: "Thon",
+                image: "images/thon.png",
+                biome: "Terres Oubliées, Bayou de la Confiance, Reliure, Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                cercle: "Blanc, Bleu",
+                couleurCercle: "blanc",
+                prix: 95,
+                energie: 350
+            },
+                        {
+                nom: "Tilapia",
+                image: "images/tilapia.png",
+                biome: "Plateau Ensoleillé, Hauteurs Glacées, Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 600,
+                energie: 1150
+            },
+            {
+                nom: "Truite arc-en-ciel",
+                image: "images/truite-arc-en-ciel.png",
+                biome: "Prairie Tranquille, Forêt du Courage, L'Oasis, Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 50,
+                energie: 300
+            },
+            {
+                nom: "Œuf vert aquatique",
+                image: "images/oeuf-vert-aquatique.png",
+                biome: "Plage Enchantée (remous violets durant l'événement Eggstravaganza)",
+                cercle: "Violet (événement)",
+                couleurCercle: "violet",
+                prix: 30,
+                energie: 100
+            },
+                        {
+                nom: "Alose",
+                image: "images/alose.png",
+                biome: "Les Quais, Le Belvédère",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 60,
+                energie: 300,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Anguille électrique",
+                image: "images/anguille-electrique.png",
+                biome: "Les Prés, La Promenade",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1000,
+                energie: 1550,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Crevette prismatique",
+                image: "images/crevette-prismatique.png",
+                biome: "Le Bosquet",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1100,
+                energie: 1600,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Escargot de mer",
+                image: "images/escargot-de-mer.png",
+                biome: "Les Quais, Le Belvédère",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 250,
+                energie: 800,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Jolie étoile de mer rose",
+                image: "images/jolie-etoile-de-mer-rose.png",
+                biome: "L'Oasis",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 875,
+                energie: 1500,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Morceaux de plastique",
+                image: "images/morceau-de-plastique.png",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 10,
+                energie: 0,
+                dlc: "rift-in-time"
+            },
+                        {
+                nom: "Pieuvre",
+                image: "images/pieuvre.png",
+                biome: "Les Quais, Le Belvédère",
+                cercle: "Blanc, Bleu",
+                couleurCercle: "blanc",
+                prix: 290,
+                energie: 700,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Piranha",
+                image: "images/piranha.png",
+                biome: "Le Lagon",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1300,
+                energie: 1900,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Pirarucu",
+                image: "images/pirarucu.png",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 625,
+                energie: 1250,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Poisson des dunes",
+                image: "images/poisson-des-dunes.png",
+                biome: "L'Oasis",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 550,
+                energie: 1100,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Poisson des sables",
+                image: "images/poisson-des-sables.png",
+                biome: "Les Plaines, Le Désert, La Lisière",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 30,
+                energie: 150,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Poisson-robot",
+                image: "images/poisson-robot.png",
+                biome: "Les Quais, Le Belvédère",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 625,
+                energie: 1350,
+                dlc: "rift-in-time"
+            },
+                        {
+                nom: "Poisson-squelette",
+                image: "images/poisson-squelette.png",
+                biome: "Les Plaines, Le Désert, La Lisière",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 100,
+                energie: 500,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Scorpion",
+                image: "images/scorpion.png",
+                biome: "Les Plaines, Le Désert, La Lisière",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 425,
+                energie: 900,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Ver des sables",
+                image: "images/ver-des-sables.png",
+                biome: "Les Plaines, Le Désert, La Lisière",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 800,
+                energie: 1650,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Écailles",
+                image: "images/ecailles.png",
+                biome: "L'Oasis",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Étoile de mer bleue brillante",
+                image: "images/etoile-de-mer-bleue-brillante.png",
+                biome: "L'Oasis",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 875,
+                energie: 1650,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Bar alpin rouge",
+                image: "images/bar-alpin-rouge.png",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 750,
+                energie: 1250,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Cintres en fil de fer",
+                image: "images/cintres-en-fil-de-fer.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Combattant à nageoire satinée",
+                image: "images/combattant-a-nageoire-satinee.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 450,
+                energie: 950,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Corail de miel",
+                image: "images/corail-de-miel.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 175,
+                energie: 325,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Escargot mètre ruban",
+                image: "images/escargot-metre-ruban.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 100,
+                energie: 400,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Plumes d'oie",
+                image: "images/plumes-d-oie.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Poisson blanc des montagnes",
+                image: "images/poisson-blanc-des-montagnes.png",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                cercle: "Blanc (ou hors remous)",
+                couleurCercle: "blanc",
+                prix: 30,
+                energie: 150,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Poisson en gelée",
+                image: "images/poisson-en-gelee.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1000,
+                energie: 1500,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Poisson tigré",
+                image: "images/poisson-tigre.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1600,
+                energie: 1600,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Poisson-ballon",
+                image: "images/poisson-ballon.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                cercle: "Blanc (ou hors remous)",
+                couleurCercle: "blanc",
+                prix: 60,
+                energie: 0,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Vieille corde tressée",
+                image: "images/vieille-corde-tressee.png",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "wishblossom-ranch"
+            },
+                        {
+                nom: "Bernard-l'hermite à chapeau de sorcier",
+                image: "images/bernard-l-hermite-a-chapeau-de-sorcier.png",
+                biome: "Reliure",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 800,
+                energie: 1500,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Carpe koï",
+                image: "images/carpe-koi.png",
+                biome: "Reliure",
+                cercle: "Blanc",
+                couleurCercle: "blanc",
+                prix: 50,
+                energie: 150,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Hippocampe",
+                image: "images/hippocampe.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 150,
+                energie: 500,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Lamproie",
+                image: "images/lamproie.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1500,
+                energie: 1800,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Loup de mer",
+                image: "images/loup-de-mer.png",
+                biome: "Reliure",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 75,
+                energie: 300,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Moule",
+                image: "images/moule.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                cercle: "Hors cercle (Cueillette)",
+                couleurCercle: "",
+                prix: 75,
+                energie: 150,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Poisson volant",
+                image: "images/poisson-volant.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 60,
+                energie: 150,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Périophthalme stygien",
+                image: "images/periophthalme-stygien.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1500,
+                energie: 1800,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Escargot gland",
+                image: "images/escargot-gland.png",
+                biome: "Bois de Lumiel",
+                cercle: "Blanc, Bleu",
+                couleurCercle: "blanc",
+                prix: 75,
+                energie: 300,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Gelée sucrée",
+                image: "images/gelee-sucree.png",
+                biome: "Bois de Lumiel",
+                cercle: "Bleu",
+                couleurCercle: "bleu",
+                prix: 450,
+                energie: 900,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Poisson en peluche",
+                image: "images/poisson-en-peluche.png",
+                biome: "Bois de Lumiel",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 900,
+                energie: 1500,
+                dlc: "honeyglow-woods"
+            },
+           {
+                nom: "Anchois",
+                image: "images/anchois.png",
+                biome: "Rivages des naufragés",
+                cercle: "Blanc (ou hors remous)",
+                couleurCercle: "blanc",
+                prix: 25,
+                energie: 250,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Corail rose",
+                image: "images/corail-rose.png",
+                biome: "Royaume oublié",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Crabe igloo",
+                image: "images/crabe-igloo.png",
+                biome: "Crique des bonbons",
+                cercle: "Blanc (ou hors remous)",
+                couleurCercle: "blanc",
+                prix: 40,
+                energie: 150,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Dollars des sables",
+                image: "images/dollars-des-sables.png",
+                biome: "Rivages des naufragés",
+                cercle: "Blanc, Bleu",
+                couleurCercle: "blanc",
+                prix: 300,
+                energie: 0,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Filet déchiré",
+                image: "images/filet-dechire.png",
+                biome: "Rivages des naufragés",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Jus de baies gélifiées",
+                image: "images/jus-de-baies-gelifiees.png",
+                biome: "Crique des bonbons",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 400,
+                energie: 0,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Labre mangue",
+                image: "images/labre-mangue.png",
+                biome: "Royaume oublié",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1200,
+                energie: 1700,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Mini-Kraken",
+                image: "images/mini-kraken.png",
+                biome: "Rivages des naufragés",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 800,
+                energie: 1300,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Méduse",
+                image: "images/meduse.png",
+                biome: "Crique des bonbons",
+                cercle: "Orange",
+                couleurCercle: "orange",
+                prix: 1000,
+                energie: 1500,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Nacre",
+                image: "images/nacre.png",
+                biome: "Royaume oublié",
+                cercle: "Bleu, Blanc",
+                couleurCercle: "bleu",
+                prix: 500,
+                energie: 0,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Poisson-licorne",
+                image: "images/poisson-licorne.png",
+                biome: "Royaume oublié",
+                cercle: "Blanc (ou hors remous)",
+                couleurCercle: "blanc",
+                prix: 60,
+                energie: 150,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Seau de sucreries",
+                image: "images/seau-de-sucreries.png",
+                biome: "Crique des bonbons",
+                cercle: "Hors cercle",
+                couleurCercle: "",
+                prix: 20,
+                energie: 0,
+                dlc: "keepsake-sea"
+            }
+        ];
+
+        const liste = document.getElementById("liste-poissons");
+
+        // 1. Récupère les DLC cochés dans dlc.html
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        // 2. Cache automatiquement d'éventuels boutons de filtres des DLC non cochés
+        document.querySelectorAll(".poissons-filtres button[data-dlc]").forEach(btn => {
+            const dlcDuBouton = btn.getAttribute("data-dlc");
+            if (!dlcsActifs.includes(dlcDuBouton)) {
+                btn.style.display = "none";
+            }
+        });
+
+        // 3. Garde uniquement les poissons du jeu de base + ceux des DLC cochés
+        function getPoissonsDisponibles() {
+            return poissons.filter(p => !p.dlc || dlcsActifs.includes(p.dlc));
+        }
+
+        // 4. Met à jour la barre de progression en haut
+        function mettreAJourProgression() {
+            const disponibles = getPoissonsDisponibles();
+            const total = disponibles.length;
+            let obtenus = 0;
+
+            disponibles.forEach(p => {
+                const indexReel = poissons.indexOf(p);
+                if (localStorage.getItem("ddv-poisson-" + indexReel) === "true") {
+                    obtenus++;
+                }
+            });
+
+            const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+            const barre = document.getElementById("progression-poissons");
+            const texte = document.getElementById("pourcentage-poissons");
+
+            if (barre) barre.style.width = pourcentage + "%";
+            if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+        }
+
+        function afficherPoissons(filtre = "tous") {
+            liste.innerHTML = "";
+            const disponibles = getPoissonsDisponibles();
+
+            disponibles.forEach(poisson => {
+                const index = poissons.indexOf(poisson);
+                const obtenu = localStorage.getItem("ddv-poisson-" + index) === "true";
+                const stock = parseInt(localStorage.getItem("ddv-poisson-stock-" + index)) || 0;
+
+                                const texteCercle = poisson.cercle.toLowerCase();
+
+                if (filtre === "non-obtenus") {
+                    if (obtenu) return;
+                } else if (filtre === "hors-cercle") {
+                    if (!texteCercle.includes("hors") && poisson.couleurCercle !== "") return;
+                } else if (filtre === "blanc") {
+                    if (!texteCercle.includes("blanc") && poisson.couleurCercle !== "blanc") return;
+                } else if (filtre === "bleu") {
+                    if (!texteCercle.includes("bleu") && poisson.couleurCercle !== "bleu") return;
+                } else if (filtre === "orange") {
+                    if (!texteCercle.includes("orange") && poisson.couleurCercle !== "orange") return;
+                } else if (filtre === "vert-rouge") {
+                    if (!texteCercle.includes("vert") && !texteCercle.includes("rouge") && poisson.couleurCercle !== "vert") return;
+                }
+
+                const fiche = document.createElement("div");
+                fiche.className = "poisson-fiche";
+                fiche.innerHTML = `
+                    <div class="poisson-image">
+                        <img src="${poisson.image}" alt="${poisson.nom}" class="photo-poisson">
+                    </div>
+                    <div class="poisson-infos">
+                        <h3>${poisson.nom}</h3>
+                        <p><strong>Biome :</strong> ${poisson.biome}</p>
+                                               <p class="ligne-cercle">
+                            <strong>Cercle :</strong>
+                            ${poisson.couleurCercle ? `<span class="pastille-cercle cercle-${poisson.couleurCercle}"></span>` : ""}
+                            ${poisson.cercle}
+                        </p>
+                        <p><strong>Vente :</strong> ${poisson.prix} pièces</p>
+                        <p><strong>Énergie :</strong> +${poisson.energie}</p>
+
+                        <div class="ligne-actions">
+                            <label class="poisson-obtenu">
+                                <input
+                                    type="checkbox"
+                                    ${obtenu ? "checked" : ""}
+                                    onchange="enregistrer(${index}, this.checked)"
+                                >
+                                Obtenu
+                            </label>
+
+                            <div class="bloc-inventaire">
+                                <span class="titre-inventaire">Stock :</span>
+                                <button type="button" class="btn-stock" onclick="modifierStock(${index}, -1)">-</button>
+                                <span class="valeur-stock" id="stock-${index}">${stock}</span>
+                                <button type="button" class="btn-stock" onclick="modifierStock(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                liste.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        function modifierStock(index, variation) {
+            const cle = "ddv-poisson-stock-" + index;
+            let actuel = parseInt(localStorage.getItem(cle)) || 0;
+            actuel = Math.max(0, actuel + variation);
+            localStorage.setItem(cle, actuel);
+
+            const affichage = document.getElementById("stock-" + index);
+            if (affichage) affichage.textContent = actuel;
+        }
+
+        function enregistrer(index, coche) {
+            localStorage.setItem("ddv-poisson-" + index, coche);
+            mettreAJourProgression();
+        }
+
+        function filtrer(filtre) {
+            afficherPoissons(filtre);
+        }
+
+        afficherPoissons();
+
+        // Application des préférences d'affichage (preferences.html)
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        // 1. Barre de progression en haut
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-poissons");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+
+        // 2. Barre des filtres en haut
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".poissons-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+        }
+
+        // 3. Images, descriptions et détails (compteur d'inventaire) sur chaque fiche
+        const stylePrefs = document.createElement("style");
+        let reglesCSS = "";
+
+        if (!prefsActives.includes("images")) {
+            reglesCSS += ".poisson-image { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("descriptions")) {
+            reglesCSS += ".poisson-infos p { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("details")) {
+            reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+        }
+
+        stylePrefs.textContent = reglesCSS;
+        document.head.appendChild(stylePrefs);
+    </script>
+    <script src="themes.js"></script>
+
+</body>
+</html>

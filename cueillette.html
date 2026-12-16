@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cueillette - DDV By Lovah</title>
+    <link rel="stylesheet" href="cueillette.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="cueillette-container">
+        <section class="progression-cueillette">
+            <div class="barre-progression">
+                <div class="progression" id="progression-cueillette"></div>
+            </div>
+
+            <p class="pourcentage" id="pourcentage-cueillette">
+                0 % complété
+            </p>
+        </section>
+
+                <div class="cueillette-filtres">
+            <button onclick="filtrer('tous')">Tous</button>
+            <button onclick="filtrer('non-obtenus')">Non obtenus</button>
+            <button onclick="filtrer('creuser')">En creusant</button>
+            <button onclick="filtrer('miner')">En minant</button>
+            <button onclick="filtrer('ramasser')">Au sol et arbres</button>
+            <button onclick="filtrer('pecher')">En pêchant</button>
+            <button onclick="filtrer('speciaux')">Événements</button>
+        
+        </div>
+
+
+        <div id="liste-cueillette"></div>
+    </main>
+
+    <script>
+        const cueillette = [
+            {
+                nom: "Algue rouge",
+                image: "images/algue-rouge.png",
+                biome: "Tous les biomes",
+                obtention: "Chance aléatoire d'apparaître en pêchant un poisson",
+                categorie: "bois-fibres",
+                prix: 150,
+                dlc: null
+            },
+            {
+                nom: "Argile",
+                image: "images/argile.png",
+                biome: "Bayou de la Confiance, Plateau Ensoleillé, Terres Oubliées, Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                obtention: "Creuser le sol avec la pelle ou sur les ossements du Plateau Ensoleillé",
+                categorie: "terre-neige",
+                prix: 20,
+                dlc: null
+            },
+            {
+                nom: "Badge bleu",
+                image: "images/badge-bleu.png",
+                biome: "Prairie Tranquille, Plage Enchantée",
+                obtention: "Événement",
+                categorie: "evenements",
+                prix: 50,
+                dlc: null
+            },
+            {
+                nom: "Badge rouge",
+                image: "images/badge-rouge.png",
+                biome: "Esplanade, Prairie Tranquille, Plage Enchantée, Forêt du Courage, Bayou de la Confiance, Plateau Ensoleillé, Hauteurs Glacées, Terres Oubliées",
+                obtention: "Événement",
+                categorie: "evenements",
+                prix: 0,
+                dlc: null
+            },
+            {
+                nom: "Badge vert",
+                image: "images/badge-vert.png",
+                biome: "Dreamlight Valley",
+                obtention: "Événement",
+                categorie: "evenements",
+                prix: 50,
+                dlc: null
+            },
+            {
+                nom: "Badge violet",
+                image: "images/badge-violet.png",
+                biome: "Prairie Tranquille, Plage Enchantée",
+                obtention: "Fabriqué avec 1 badge bleu, 2 badges rouges et 100 Dreamlight",
+                categorie: "evenements",
+                prix: 50,
+                dlc: null
+            },
+            {
+                nom: "Bois dur",
+                image: "images/bois-dur.png",
+                biome: "Forêt du Courage, Bayou de la Confiance, Plateau Ensoleillé, Hauteurs Glacées, Chutes du Miel, Champs des Rêves Bleus, Plaine des fées, Rivages de la coupe glacée, Bois de Lumiel",
+                obtention: "Tombe des arbres ou parfois au stand de Kristoff",
+                categorie: "bois-fibres",
+                prix: 10,
+                dlc: null
+            },
+            {
+                nom: "Bois sec",
+                image: "images/bois-sec.png",
+                biome: "Plateau Ensoleillé, Hauteurs Glacées, Terres Oubliées, Highlands du Ranch, Combe du fouilleur, Sommet argenté, Voie des souhaits, Ranch de Florespérance",
+                obtention: "Tombe des arbres ou parfois au stand de Kristoff",
+                categorie: "bois-fibres",
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Bois sombre",
+                image: "images/bois-sombre.png",
+                biome: "Terres Oubliées",
+                obtention: "Tombe des arbres",
+                categorie: "bois-fibres",
+                prix: 50,
+                dlc: null
+            },
+            {
+                nom: "Bois tendre",
+                image: "images/bois-tendre.png",
+                biome: "Esplanade, Prairie Tranquille, Forêt du Courage, Bayou de la Confiance, Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Tombe des arbres ou parfois au stand de Kristoff",
+                categorie: "bois-fibres",
+                prix: 5,
+                dlc: null
+            },
+            {
+                nom: "Boule de neige",
+                image: "images/boule-de-neige.png",
+                biome: "Hauteurs Glacées",
+                obtention: "Creuser les blocs de glace ou parfois au stand de Kristoff",
+                categorie: "terre-neige",
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Bouquet de roses arc-en-ciel",
+                image: "images/bouquet-de-roses-arc-en-ciel.png",
+                biome: "Dreamlight Valley",
+                obtention: "Événement / Quête",
+                categorie: "evenements",
+                prix: 40,
+                dlc: null
+            },
+            {
+                nom: "Coton",
+                image: "images/coton.png",
+                biome: "Plateau Ensoleillé",
+                obtention: "Pousse à partir de graines en 25 min (donne 1 récolte)",
+                categorie: "bois-fibres",
+                prix: 37,
+                dlc: null
+            },
+                        {
+                nom: "Badge floral",
+                image: "images/badge-floral.png",
+                biome: "Esplanade, Prairie Tranquille",
+                obtention: "Trouvé pendant l'événement Dreamlight Parks Fest (mai/juin)",
+                categorie: "fleurs",
+                prix: 50,
+                dlc: null
+            },
+            {
+                nom: "Cristal",
+                image: "images/cristal.png",
+                biome: "Terres Oubliées",
+                obtention: "Affleurements rocheux (pioche)",
+                categorie: "terre-neige",
+                prix: 30,
+                dlc: null
+            },
+            {
+                nom: "Éclat de pixel",
+                image: "images/eclat-de-pixel.png",
+                biome: "Dreamlight Valley",
+                obtention: "Trouvé lors des sessions multijoueur",
+                categorie: "evenements",
+                prix: 0,
+                dlc: null
+            },
+            {
+                nom: "Éclat de rêve",
+                image: "images/eclat-de-reve.png",
+                biome: "Tous les biomes",
+                obtention: "Retirer les épines nocturnes, creuser les trous brillants ou nourrir les bestioles",
+                categorie: "terre-neige",
+                prix: 0,
+                dlc: null
+            },
+            {
+                nom: "Éclat nocturne",
+                image: "images/eclat-nocturne.png",
+                biome: "Tous les biomes",
+                obtention: "Creuser les trous brillants",
+                categorie: "terre-neige",
+                prix: 0,
+                dlc: null
+            },
+            {
+                nom: "Fer forgé",
+                image: "images/fer-forge.png",
+                biome: "Dreamlight Valley",
+                obtention: "Fabriqué à la station d'artisanat",
+                categorie: "terre-neige",
+                prix: 200,
+                dlc: null
+            },
+            {
+                nom: "Galets",
+                image: "images/galets.png",
+                biome: "Plage Enchantée, Forêt du Courage, Plateau Ensoleillé, Terres Oubliées, Les Prés, La Promenade, Le Bosquet, Le Lagon, Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                obtention: "Creuser le sol avec la pelle ou parfois au stand de Kristoff",
+                categorie: "terre-neige",
+                prix: 10,
+                dlc: null
+            },
+            {
+                nom: "Minerai de fer",
+                image: "images/minerai-de-fer.png",
+                biome: "Forêt du Courage, Bayou de la Confiance, Hauteurs Glacées, Plateau Ensoleillé, Mines de Vitalys, Terres Oubliées, Reliure",
+                obtention: "Affleurements rocheux (pioche)",
+                categorie: "terre-neige",
+                prix: 10,
+                dlc: null
+            },
+            {
+                nom: "Papier cadeau festif",
+                image: "images/papier-cadeau-festif.png",
+                biome: "Dreamlight Valley",
+                obtention: "Trouvé au sol entre le 18 et le 31 décembre",
+                categorie: "evenements",
+                prix: 0,
+                dlc: null
+            },
+            {
+                nom: "Pierre",
+                image: "images/pierre.png",
+                biome: "Esplanade, Prairie Tranquille, Plage Enchantée, Bayou de la Confiance, Rivière du podium, Marécage de la mode, Parcs du cachemire, Plateau Haute Couture",
+                obtention: "Affleurements rocheux ou parfois au stand de Kristoff",
+                categorie: "terre-neige",
+                prix: 2,
+                dlc: null
+            },
+            {
+                nom: "Sable",
+                image: "images/sable.png",
+                biome: "Plage Enchantée, Les Plaines, Le Désert, L'Oasis, La Lisière, Rivière du podium, Marécage de la mode, Parcs du cachemire, Plateau Haute Couture",
+                obtention: "Creuser le sol avec la pelle ou parfois au stand de Kristoff",
+                categorie: "terre-neige",
+                prix: 8,
+                dlc: null
+            },
+            {
+                nom: "Terre",
+                image: "images/terre.png",
+                biome: "Tous les biomes (sauf Plage Enchantée et Dunes Scintillantes)",
+                obtention: "Creuser le sol avec la pelle",
+                categorie: "terre-neige",
+                prix: 3,
+                dlc: null
+            },
+            {
+                nom: "Terre enrichie",
+                image: "images/terre-enrichie.png",
+                biome: "Tous les biomes",
+                obtention: "Chance aléatoire d'apparaître en récoltant des cultures",
+                categorie: "terre-neige",
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Trèfle à trois feuilles",
+                image: "images/trefle-a-trois-feuilles.png",
+                biome: "Dreamlight Valley",
+                obtention: "Disponible du 10 au 17 mars",
+                categorie: "evenements",
+                prix: 25,
+                dlc: null
+            },
+                        {
+                nom: "Ambre",
+                image: "images/ambre.png",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 30,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Arêtes",
+                image: "images/aretes.png",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 20,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Bois tropical",
+                image: "images/bois-tropical.png",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Tombe des arbres",
+                prix: 40,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Cuivre",
+                image: "images/cuivre.png",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines, Les Plaines, Le Désert, L'Oasis, La Lisière, Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 15,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Étain",
+                image: "images/etain.png",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 25,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Perle",
+                image: "images/perle.png",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 10,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Quartz",
+                image: "images/quartz.png",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 20,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Verre d'oasis",
+                image: "images/verre-doasis.png",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 20,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Zinc",
+                image: "images/zinc.png",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 30,
+                dlc: "rift-in-time"
+            },
+                        {
+                nom: "Bois de grange récupéré",
+                image: "images/bois-de-grange-recupere.png",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                obtention: "Tombe des arbres / Cueillette",
+                prix: 30,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Charnière rouillée",
+                image: "images/charniere-rouillee.png",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 25,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Fer à repasser ancien",
+                image: "images/fer-a-repasser-ancien.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 20,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Glands géants",
+                image: "images/glands-geants.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                obtention: "Tombe des arbres / Cueillette",
+                prix: 35,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Graines coptères",
+                image: "images/graines-copteres.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                obtention: "Tombe des arbres / Cueillette",
+                prix: 70,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Guirlandes de paillettes",
+                image: "images/guirlandes-de-paillettes.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                obtention: "Tombe des arbres / Cueillette",
+                prix: 50,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Minerai d'argent",
+                image: "images/minerai-dargent.png",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 2,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Minerai herbeux",
+                image: "images/minerai-herbeux.png",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 25,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Poussière de fée",
+                image: "images/poussiere-de-fee.png",
+                biome: "Montagnes de Florespérance",
+                obtention: "Retirer les fleurs fanées (Dead Wishblossoms)",
+                prix: 15,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Terre perlée",
+                image: "images/terre-perlee.png",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 30,
+                dlc: "wishblossom-ranch"
+            },
+                        {
+                nom: "Arme brisée",
+                image: "images/arme-brisee.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 25,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Bois pétrifié",
+                image: "images/bois-petrifie.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique, Bibliothèque du savoir, Reliure",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 20,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Boue",
+                image: "images/boue.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique, Reliure",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 10,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Bulles féeriques",
+                image: "images/bulles-feeriques.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 15,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Dent de monstre marin",
+                image: "images/dent-de-monstre-marin.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Pêcher dans les cercles bleus",
+                prix: 550,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Gravier",
+                image: "images/gravier.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 20,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Jonc des tonneliers",
+                image: "images/jonc-des-tonneliers.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Cueillette",
+                prix: 45,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Marbre",
+                image: "images/marbre.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 30,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Mousse",
+                image: "images/mousse.png",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique, Reliure",
+                obtention: "Sur les rondins moussus (pelle après Mérida niveau 2)",
+                prix: 70,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Pomme de pin",
+                image: "images/pomme-de-pin.png",
+                biome: "Reliure",
+                obtention: "Tombe des arbres",
+                prix: 80,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Posidonie",
+                image: "images/posidonie.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette",
+                prix: 20,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Roche volcanique",
+                image: "images/roche-volcanique.png",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe, Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 30,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Bois flotté",
+                image: "images/bois-flotte.png",
+                biome: "Bois de Lumiel",
+                obtention: "Pêcher hors des cercles ou creuser les souches avec la pelle",
+                prix: 25,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Chardon blanc",
+                image: "images/chardon-blanc.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 20,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Chardon jaune",
+                image: "images/chardon-jaune.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 26,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Chardon rouge",
+                image: "images/chardon-rouge.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 50,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Chardon violet",
+                image: "images/chardon-violet.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 35,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Digitale blanc et rose",
+                image: "images/digitale-blanc-et-rose.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 52,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Digitale jaune et orange",
+                image: "images/digitale-jaune-et-orange.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 35,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Digitale rose et crème",
+                image: "images/digitale-rose-et-creme.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 27,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Digitale violet et blanc",
+                image: "images/digitale-violet-et-blanc.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 73,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Feuilles de chêne",
+                image: "images/feuilles-de-chene.png",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 15,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Pierre calcaire tendre",
+                image: "images/pierre-calcaire-tendre.png",
+                biome: "Bois de Lumiel",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 20,
+                dlc: "honeyglow-woods"
+            },
+                        {
+                nom: "Coquillages irisés",
+                image: "images/coquillages-irises.png",
+                biome: "Coral Coast, Grand Garden, Saltwater Square, Forgotten Lagoon",
+                obtention: "Cueillette",
+                prix: 20,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Galets sucrés",
+                image: "images/galets-sucres.png",
+                biome: "Frosted Fjord, Shortcake Summit, Peppermint Plaza, Sweetwater Wharf",
+                obtention: "Cueillette",
+                prix: 15,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Morceau de nougat",
+                image: "images/morceau-de-nougat.png",
+                biome: "Frosted Fjord, Shortcake Summit, Peppermint Plaza, Sweetwater Wharf",
+                obtention: "Cueillette",
+                prix: 25,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Pierre ponce",
+                image: "images/pierre-ponce.png",
+                biome: "Barnacle Bay, Peddler's Post, Infernal Fortress, Galleon Gulf",
+                obtention: "Affleurements rocheux (pioche)",
+                prix: 20,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Pièces d'épave",
+                image: "images/pieces-depave.png",
+                biome: "Barnacle Bay, Peddler's Post, Infernal Fortress, Galleon Gulf",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 10,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Sable d'or",
+                image: "images/sable-dor.png",
+                biome: "Coral Coast, Grand Garden, Saltwater Square, Forgotten Lagoon",
+                obtention: "Creuser le sol avec la pelle",
+                prix: 30,
+                dlc: "keepsake-sea"
+            }
+        ];
+
+        const liste = document.getElementById("liste-cueillette");
+
+        // 1. Récupère les DLC cochés dans dlc.html
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        // 2. Cache automatiquement d'éventuels boutons de filtres des DLC non cochés
+        document.querySelectorAll(".cueillette-filtres button[data-dlc]").forEach(btn => {
+            const dlcDuBouton = btn.getAttribute("data-dlc");
+            if (!dlcsActifs.includes(dlcDuBouton)) {
+                btn.style.display = "none";
+            }
+        });
+
+        // 3. Garde uniquement les éléments du jeu de base + ceux des DLC cochés
+        function getCueilletteDisponible() {
+            return cueillette.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+        }
+
+        // 4. Met à jour la barre de progression en haut
+        function mettreAJourProgression() {
+            const disponibles = getCueilletteDisponible();
+            const total = disponibles.length;
+            let obtenus = 0;
+
+            disponibles.forEach(item => {
+                const indexReel = cueillette.indexOf(item);
+                if (localStorage.getItem("ddv-cueillette-" + indexReel) === "true") {
+                    obtenus++;
+                }
+            });
+
+            const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+            const barre = document.getElementById("progression-cueillette");
+            const texte = document.getElementById("pourcentage-cueillette");
+
+            if (barre) barre.style.width = pourcentage + "%";
+            if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+        }
+
+        function afficherCueillette(filtre = "tous") {
+            liste.innerHTML = "";
+            const disponibles = getCueilletteDisponible();
+
+            disponibles.forEach(item => {
+                const index = cueillette.indexOf(item);
+                const obtenu = localStorage.getItem("ddv-cueillette-" + index) === "true";
+                const stock = parseInt(localStorage.getItem("ddv-cueillette-stock-" + index)) || 0;
+
+                                const texteObtention = (item.obtention || "").toLowerCase();
+
+                if (filtre === "non-obtenus") {
+                    if (obtenu) return;
+                } else if (filtre === "creuser") {
+                    if (!texteObtention.includes("creuser") && !texteObtention.includes("pelle")) return;
+                } else if (filtre === "miner") {
+                    if (!texteObtention.includes("pioche") && !texteObtention.includes("affleurements")) return;
+                } else if (filtre === "ramasser") {
+                    if (!texteObtention.includes("cueillette") && !texteObtention.includes("arbres") && !texteObtention.includes("au sol")) return;
+                } else if (filtre === "pecher") {
+                    if (!texteObtention.includes("pêch")) return;
+                } else if (filtre === "speciaux") {
+                    if (!texteObtention.includes("événement") && !texteObtention.includes("quete") && !texteObtention.includes("quête") && !texteObtention.includes("fabriqué") && !texteObtention.includes("multijoueur") && !texteObtention.includes("mars") && !texteObtention.includes("fanées") && !texteObtention.includes("graines") && !texteObtention.includes("épines")) return;
+                } else if (filtre === "base") {
+                    if (item.dlc !== null) return;
+                } else if (filtre !== "tous") {
+                    if (item.dlc !== filtre) return;
+                }
+
+
+                const fiche = document.createElement("div");
+                fiche.className = "cueillette-fiche";
+                fiche.innerHTML =
+                    '<div class="cueillette-image">' +
+                        '<img src="' + item.image + '" alt="' + item.nom + '" class="photo-cueillette">' +
+                    '</div>' +
+                    '<div class="cueillette-infos">' +
+                        '<h3>' + item.nom + '</h3>' +
+                        '<p><strong>Biome :</strong> ' + item.biome + '</p>' +
+                        '<p><strong>Obtention :</strong> ' + item.obtention + '</p>' +
+                        '<p><strong>Vente :</strong> ' + item.prix + ' pièces</p>' +
+                        '<div class="ligne-actions">' +
+                            '<label class="cueillette-obtenu">' +
+                                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                                ' Obtenu' +
+                            '</label>' +
+                            '<div class="bloc-inventaire">' +
+                                '<span class="titre-inventaire">Stock :</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', -1)">-</button>' +
+                                '<span class="valeur-stock" id="stock-' + index + '">' + stock + '</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', 1)">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                liste.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        function modifierStock(index, variation) {
+            const cle = "ddv-cueillette-stock-" + index;
+            let actuel = parseInt(localStorage.getItem(cle)) || 0;
+            actuel = Math.max(0, actuel + variation);
+            localStorage.setItem(cle, actuel);
+
+            const affichage = document.getElementById("stock-" + index);
+            if (affichage) affichage.textContent = actuel;
+        }
+
+        function enregistrer(index, coche) {
+            localStorage.setItem("ddv-cueillette-" + index, coche);
+            mettreAJourProgression();
+        }
+
+        function filtrer(filtre) {
+            afficherCueillette(filtre);
+        }
+
+        afficherCueillette();
+
+        // Application des préférences d'affichage (preferences.html)
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-cueillette");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".cueillette-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+        }
+
+        const stylePrefs = document.createElement("style");
+        let reglesCSS = "";
+
+        if (!prefsActives.includes("images")) {
+            reglesCSS += ".cueillette-image { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("descriptions")) {
+            reglesCSS += ".cueillette-infos p { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("details")) {
+            reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+        }
+
+        stylePrefs.textContent = reglesCSS;
+        document.head.appendChild(stylePrefs);
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

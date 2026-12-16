@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements saisonniers - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='evenements.html'">←</button>
+
+    <main class="voie-container">
+
+        <section class="progression-voie" id="bloc-progression">
+            <div class="barre-progression">
+                <div class="progression" id="progression-saisonnier"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-saisonnier">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres" id="bloc-filtres">
+            <button class="actif" onclick="filtrer('a-faire', this)">À faire</button>
+            <button onclick="filtrer('toutes', this)">Toutes les énigmes</button>
+            <button onclick="filtrer('astuces', this)">Conseils & Astuces</button>
+        </div>
+
+        <div id="liste-enigmes"></div>
+    </main>
+
+    <script src="config-evenements.js"></script>
+    <script>
+        const evenementActif = (typeof CONFIG_EVENEMENTS !== "undefined") ? CONFIG_EVENEMENTS.evenementSaisonnierActive : true;
+        const cleSauvegarde = "ddv-saisonnier-actuel-";
+
+        // ============================================================
+        // ZONE DES ÉNIGMES ET ASTUCES À REMPLIR SELON L'ÉVÉNEMENT
+        // ============================================================
+                    const enigmes = [
+            {
+                titre: "Énigme 1 : Le lièvre festif",
+                indice: "Nourrissez le lièvre de l'île avec le chocolat chaud festif correspondant au jour de la semaine pendant 4 jours différents.",
+                explication: "Planning des saveurs selon le jour :",
+                etapes: [
+                    "Lundi et vendredi : Chocolat chaud festif à la menthe.",
+                    "Mardi, jeudi et dimanche : Chocolat chaud festif à la cerise.",
+                    "Mercredi et samedi : Chocolat chaud festif à la myrtille."
+                ],
+                recompense: "Récompense : Complète un souvenir qui débloque un coffre derrière le carrousel contenant le Chapeau hivernal taupe",
+                dlc: null
+            },
+            {
+                titre: "Énigme 2 : La fontaine de chocolat chaud",
+                indice: "Déposez un total de 45 chocolats chauds festifs dans la fontaine centrale de l'île.",
+                explication: "Quantités exactes à déposer :",
+                etapes: [
+                    "15 chocolats chauds festifs à la myrtille.",
+                    "10 chocolats chauds festifs à la cerise.",
+                    "20 chocolats chauds festifs à la menthe."
+                ],
+                recompense: "Récompense : Fontaine de chocolat hivernale",
+                dlc: null
+            },
+            {
+                titre: "Énigme 3 : La porte à symboles et chiffres",
+                indice: "Comptez les bonshommes de neige sur l'île selon leur couvre-chef pour entrer le code sur les piliers devant la porte.",
+                explication: "Combinaison à entrer sur les piliers :",
+                etapes: [
+                    "Pilier I : 1 (ruban)",
+                    "Pilier II : 2 (chapeau haut-de-forme)",
+                    "Pilier III : 3 (casquette)",
+                    "Pilier IV : 4 (bonnet)"
+                ],
+                recompense: "Récompense : Bonhomme de neige raffiné",
+                dlc: null
+            },
+            {
+                titre: "Énigme 4 : Les 12 lampadaires défaillants",
+                indice: "Insérez 1 gemme brillante correspondant à la couleur du halo entourant chacun des 12 lampadaires cassés de l'île (3 par couleur).",
+                explication: "Gemmes brillantes acceptées par couleur :",
+                etapes: [
+                    "Lampadaires rouges (x3) : Grenat, rubis ou spinelle brillants.",
+                    "Lampadaires verts (x3) : Émeraude, péridot ou jade brillants.",
+                    "Lampadaires jaunes (x3) : Citrine, topaze ou miellite brillantes.",
+                    "Lampadaires bleus (x3) : Aigue-marine, zircon bleu, glace pure ou saphir étoile brillants."
+                ],
+                recompense: "Récompense : Legging hivernal imprimé",
+                dlc: null
+            },
+            {
+                titre: "Énigme 5 : Le quiz du bonhomme de neige",
+                indice: "Entrez dans la grande maison de l'île et répondez correctement aux 5 questions posées par le bonhomme de neige.",
+                explication: "Réponses dans l'ordre :",
+                etapes: [
+                    "1. Combien de bonshommes de neige sur l'île ? 10.",
+                    "2. Quel jour le lièvre veut-il du chocolat chaud à la cerise ? Le dimanche.",
+                    "3. Quel animal ne figure pas sur le manège ? Un renne.",
+                    "4. À qui appartiennent les patins en haut à gauche ? Blanche-Neige.",
+                    "5. Combien de Julbocks (boucs en paille) y a-t-il sur l'île ? 8."
+                ],
+                recompense: "Récompense : Manteau d'hiver taupe",
+                dlc: null
+            },
+            {
+                titre: "Énigme 6 : L'arche « Joie des fêtes ! » (Disponible depuis le 9 déc.)",
+                indice: "Interagissez avec l'arche en fer forgé près de l'entrée et reconstituez le puzzle de 30 pièces représentant Mickey et Minnie.",
+                explication: "Complétez l'assemblage des 30 pièces sur l'arche près de l'entrée.",
+                etapes: [],
+                recompense: "Récompense : Ouvre l'accès vers Toonville + 1 kit de décorations festif",
+                dlc: null
+            },
+            {
+                titre: "Énigme 7 : Les piliers à combinaison de Toonville (Disponible depuis le 9 déc.)",
+                indice: "Reproduisez sur les 4 piliers de Toonville l'ordre des symboles visibles sur les maisons de Mickey, Daisy, Minnie et Dingo (dicté par les figurines Scramblecoin devant chez Mickey).",
+                explication: "Combinaison à entrer sur les 4 piliers :",
+                etapes: [
+                    "Pilier I : Tour médiévale",
+                    "Pilier II : Tête de loup",
+                    "Pilier III : Fleur",
+                    "Pilier IV : Dragon"
+                ],
+                recompense: "Récompense : 1 kit de décorations festif",
+                dlc: null
+            }
+        ];
+
+        const astuces = [
+            "Les événements saisonniers sont limités dans le temps : pense à vérifier les dates de fin.",
+            "Clique sur « Voir la solution / explication » sur chaque carte pour afficher les étapes détaillées sans te spoiler.",
+            "Gardez toujours au moins un emplacement libre dans votre inventaire avant de valider une énigme de Toonville pour éviter le bug de disparition des kits de décorations.",
+            "Accès à l'île : Parlez à Merlin dans votre Vallée pour activer la quête et empruntez le portail sur l'Esplanade (ou téléportez-vous via la carte).",
+            "Recettes des chocolats chauds festifs : Ouvrez les 3 coffres rouges sur l'île : près du puits à souhaits (menthe), près du comptoir rouge en face du puits (myrtille) et près du carrousel/rails du train (cerise).",
+            "Récolte des ingrédients (repoussent toutes les 5 minutes) : Fèves de cacao festives (couverture de pique-nique derrière les maisons), canne à sucre (bord de l'étang), menthe (près de la maison du lièvre), myrtilles et cerises (autour du puits).",
+            "Ingrédient manquant sur l'île : Achetez du lait chez Rémy ou au Palais de Tiana (il n'y en a pas sur l'île).",
+            "Les nouvelles énigmes de Toonville (Édition décembre 2026) : Chaque énigme de cette zone rapporte un kit de décorations festif permettant de rénover l'un des 6 chantiers de Toonville (Château d'eau de Mickey, Lampadaire, Horloge, Sapin de Noël de Minnie, Boîte aux lettres, Kiosque floral) et d'obtenir son plan de fabrication."
+        ];
+        // ============================================================
+
+        const conteneur = document.getElementById("liste-enigmes");
+        const blocProgression = document.getElementById("bloc-progression");
+        const blocFiltres = document.getElementById("bloc-filtres");
+
+        if (!evenementActif) {
+            blocProgression.style.display = "none";
+            blocFiltres.style.display = "none";
+            conteneur.innerHTML = '<div class="message-vide">Aucun événement saisonnier n\'est en cours pour le moment.<br>Reviens bientôt pour découvrir le prochain !</div>';
+            localStorage.setItem("ddv-prog-saisonnier", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+        } else {
+            const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+            const listeEnigmes = enigmes
+                .filter(e => !e.dlc || dlcsActifs.includes(e.dlc))
+                .map((e, i) => ({ ...e, id: "en-" + i }));
+
+            let filtreActuel = "a-faire";
+
+            function mettreAJourProgression() {
+                const total = listeEnigmes.length;
+                const coches = listeEnigmes.filter(e => localStorage.getItem(cleSauvegarde + e.id) === "true").length;
+                const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+
+                document.getElementById("progression-saisonnier").style.width = pourcent + "%";
+                document.getElementById("pourcentage-saisonnier").textContent = pourcent + " % complété";
+
+                localStorage.setItem("ddv-prog-saisonnier", JSON.stringify({ actif: true, coches: coches, total: total }));
+            }
+
+            window.basculerSolution = function(id, bouton) {
+                const bloc = document.getElementById("sol-" + id);
+                if (!bloc) return;
+                const ouvert = bloc.classList.toggle("ouvert");
+                bouton.textContent = ouvert ? "Masquer l'explication ▲" : "Voir la solution / explication ▼";
+            };
+
+            window.enregistrer = function(id, coche) {
+                localStorage.setItem(cleSauvegarde + id, coche);
+                mettreAJourProgression();
+                if (filtreActuel === "a-faire") {
+                    afficherEnigmes("a-faire");
+                } else {
+                    const fiche = document.getElementById("fiche-" + id);
+                    if (fiche) fiche.classList.toggle("cochee", coche);
+                }
+            };
+
+            function afficherEnigmes(filtre) {
+                filtreActuel = filtre;
+                conteneur.innerHTML = "";
+
+                if (filtre === "astuces") {
+                    if (astuces.length === 0) {
+                        conteneur.innerHTML = '<div class="message-vide">Aucune astuce disponible pour le moment.</div>';
+                        return;
+                    }
+                    astuces.forEach(texte => {
+                        const div = document.createElement("div");
+                        div.className = "astuce-fiche";
+                        div.textContent = texte;
+                        conteneur.appendChild(div);
+                    });
+                    return;
+                }
+
+                let liste = [];
+                if (filtre === "a-faire") {
+                    liste = listeEnigmes.filter(e => localStorage.getItem(cleSauvegarde + e.id) !== "true");
+                } else {
+                    liste = listeEnigmes;
+                }
+
+                if (liste.length === 0) {
+                    const msg = filtre === "a-faire"
+                        ? "Bravo ! Tu as résolu toutes les énigmes de cet événement !"
+                        : "Aucune énigme enregistrée.";
+                    conteneur.innerHTML = '<div class="message-vide">' + msg + '</div>';
+                    return;
+                }
+
+                liste.forEach(item => {
+                    const estCoche = localStorage.getItem(cleSauvegarde + item.id) === "true";
+                    const fiche = document.createElement("div");
+                    fiche.id = "fiche-" + item.id;
+                    fiche.className = estCoche ? "enigme-fiche cochee" : "enigme-fiche";
+
+                    const htmlEtapes = (item.etapes && item.etapes.length > 0)
+                        ? '<ul>' + item.etapes.map(et => '<li>' + et + '</li>').join('') + '</ul>'
+                        : '';
+
+                    fiche.innerHTML = '<h3>' + item.titre + '</h3>' +
+                        (item.indice ? '<p class="enigme-indice">' + item.indice + '</p>' : '') +
+                        '<button type="button" class="btn-solution" onclick="basculerSolution(\'' + item.id + '\', this)">Voir la solution / explication ▼</button>' +
+                        '<div class="bloc-solution" id="sol-' + item.id + '">' +
+                            (item.explication ? '<div>' + item.explication + '</div>' : '') +
+                            htmlEtapes +
+                            (item.recompense ? '<div class="recompense-tag">' + item.recompense + '</div>' : '') +
+                        '</div>' +
+                        '<div class="ligne-bas-enigme">' +
+                            '<label class="enigme-obtenu"><input type="checkbox" ' + (estCoche ? 'checked' : '') + ' onchange="enregistrer(\'' + item.id + '\', this.checked)"> Terminée</label>' +
+                        '</div>';
+                    conteneur.appendChild(fiche);
+                });
+
+                mettreAJourProgression();
+            }
+
+            window.filtrer = function(filtre, bouton) {
+                document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+                if (bouton) bouton.classList.add("actif");
+                afficherEnigmes(filtre);
+            };
+
+            mettreAJourProgression();
+            afficherEnigmes("a-faire");
+
+            const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+            const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+            if (!prefsActives.includes("progression")) {
+                blocProgression.style.display = "none";
+            }
+            if (!prefsActives.includes("filtres")) {
+                blocFiltres.style.display = "none";
+            }
+            if (!prefsActives.includes("descriptions")) {
+                const stylePrefs = document.createElement("style");
+                stylePrefs.textContent = ".enigme-indice { display: none !important; }";
+                document.head.appendChild(stylePrefs);
+            }
+            if (!prefsActives.includes("details")) {
+                const stylePrefsDetails = document.createElement("style");
+                stylePrefsDetails.textContent = ".btn-solution, .bloc-solution { display: none !important; }";
+                document.head.appendChild(stylePrefsDetails);
+            }
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

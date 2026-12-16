@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esplanade - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='exposition.html'">←</button>
+
+    <main class="voie-container">
+        <h1 style="color:#E60073;font-size:18px;font-weight:bold;text-align:center;margin:12px 0 10px;text-shadow:0 1px 3px rgba(255,255,255,0.9);">Esplanade</h1>
+
+        <section class="progression-voie">
+            <div class="barre-progression">
+                <div class="progression" id="progression-voie"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-voie">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres">
+            <button class="actif" onclick="filtrer('tout', this)">Tout</button>
+            <button onclick="filtrer('presentoirs', this)">Présentoirs</button>
+            <button onclick="filtrer('dioramas', this)">Dioramas</button>
+            <button onclick="filtrer('panneau', this)">Panneau à restaurer</button>
+        </div>
+
+        <div id="liste-missions"></div>
+    </main>
+
+    <script>
+        const cleSauvegarde = "ddv-expo-esplanade-";
+
+        const fichesSalle = [
+            // 1. PRÉSENTOIRS (3 fiches)
+            {
+                id: "pres-gemmes",
+                categorie: "presentoirs",
+                titre: "Présentoir — Gemmes",
+                detail: "Débloque : Diorama & Panneaux à restaurer",
+                dlc: null,
+                items: [
+                    { id: "es-g1", nom: "Grenat", quantite: 1 },
+                    { id: "es-g2", nom: "Grenat brillant", quantite: 1 },
+                    { id: "es-g3", nom: "Topaze", quantite: 1 },
+                    { id: "es-g4", nom: "Topaze brillante", quantite: 1 },
+                    { id: "es-g5", nom: "Onyx", quantite: 1 }
+                ]
+            },
+            {
+                id: "pres-fleurs",
+                categorie: "presentoirs",
+                titre: "Présentoir — Fleurs",
+                detail: "Débloque : Diorama & Panneaux à restaurer",
+                dlc: null,
+                items: [
+                    { id: "es-f1", nom: "Penstémon tombant bleu", quantite: 1 },
+                    { id: "es-f2", nom: "Penstémon tombant violet", quantite: 1 },
+                    { id: "es-f3", nom: "Penstémon tombant blanc et rose", quantite: 1 },
+                    { id: "es-f4", nom: "Penstémon tombant rouge", quantite: 1 },
+                    { id: "es-f5", nom: "Pissenlit", quantite: 1 }
+                ]
+            },
+            {
+                id: "pres-aliments",
+                categorie: "presentoirs",
+                titre: "Présentoir — Aliments",
+                detail: "Débloque : Diorama & Panneaux à restaurer",
+                dlc: null,
+                items: [
+                    { id: "es-a1", nom: "Pomme", quantite: 1 },
+                    { id: "es-a2", nom: "Framboise", quantite: 1 },
+                    { id: "es-a3", nom: "Basilic", quantite: 1 }
+                ]
+            },
+
+            // 2. DIORAMAS (1 fiche)
+            {
+                id: "dio-animaux",
+                categorie: "dioramas",
+                titre: "Diorama — Écureuils",
+                detail: "Compagnons de l'Esplanade",
+                dlc: null,
+                items: [
+                    { id: "es-an1", nom: "Écureuil classique", quantite: 1 },
+                    { id: "es-an2", nom: "Écureuil noir", quantite: 1 },
+                    { id: "es-an3", nom: "Écureuil gris", quantite: 1 },
+                    { id: "es-an4", nom: "Écureuil rouge", quantite: 1 },
+                    { id: "es-an5", nom: "Écureuil blanc", quantite: 1 }
+                ]
+            },
+
+            // 3. PANNEAUX À RESTAURER (6 fiches - 2 séries)
+            {
+                id: "pan-s1-gauche",
+                categorie: "panneau",
+                titre: "1re série (Gauche) — Panneau gauche",
+                detail: "Emplacement gauche (1/3)",
+                dlc: null,
+                items: [
+                    { id: "es-s1g1", nom: "Charbons", quantite: 10 },
+                    { id: "es-s1g2", nom: "Éclats nocturnes", quantite: 10 },
+                    { id: "es-s1g3", nom: "Onyx", quantite: 5 }
+                ]
+            },
+            {
+                id: "pan-s1-central",
+                categorie: "panneau",
+                titre: "1re série (Gauche) — Panneau central",
+                detail: "Emplacement gauche (2/3)",
+                dlc: null,
+                items: [
+                    { id: "es-s1c1", nom: "Pierres", quantite: 15 },
+                    { id: "es-s1c2", nom: "Penstémons tombants violets", quantite: 7 },
+                    { id: "es-s1c3", nom: "Pissenlits", quantite: 8 }
+                ]
+            },
+            {
+                id: "pan-s1-droit",
+                categorie: "panneau",
+                titre: "1re série (Gauche) — Panneau droit",
+                detail: "Emplacement gauche (3/3)",
+                dlc: null,
+                items: [
+                    { id: "es-s1d1", nom: "Origans", quantite: 25 },
+                    { id: "es-s1d2", nom: "Bois tendres", quantite: 20 },
+                    { id: "es-s1d3", nom: "Éclats nocturnes purifiés", quantite: 5 }
+                ]
+            },
+            {
+                id: "pan-s2-gauche",
+                categorie: "panneau",
+                titre: "2e série (Central) — Panneau gauche",
+                detail: "Emplacement central (1/3)",
+                dlc: null,
+                items: [
+                    { id: "es-s2g1", nom: "Pierres", quantite: 40 },
+                    { id: "es-s2g2", nom: "Grenats", quantite: 5 },
+                    { id: "es-s2g3", nom: "Éclats nocturnes purifiés", quantite: 5 }
+                ]
+            },
+            {
+                id: "pan-s2-central",
+                categorie: "panneau",
+                titre: "2e série (Central) — Panneau central",
+                detail: "Emplacement central (2/3)",
+                dlc: null,
+                items: [
+                    { id: "es-s2c1", nom: "Pierres", quantite: 18 },
+                    { id: "es-s2c2", nom: "Charbons", quantite: 5 },
+                    { id: "es-s2c3", nom: "Penstémons tombants blancs et roses", quantite: 3 }
+                ]
+            },
+            {
+                id: "pan-s2-droit",
+                categorie: "panneau",
+                titre: "2e série (Central) — Panneau droit",
+                detail: "Emplacement central (3/3)",
+                dlc: null,
+                items: [
+                    { id: "es-s2d1", nom: "Pommes", quantite: 25 },
+                    { id: "es-s2d2", nom: "Topazes", quantite: 5 },
+                    { id: "es-s2d3", nom: "Éclats nocturnes purifiés", quantite: 5 }
+                ]
+            }
+        ];
+
+        const conteneur = document.getElementById("liste-missions");
+        const blocProgression = document.querySelector(".progression-voie");
+        const blocFiltres = document.querySelector(".voie-filtres");
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+        const fichesVisibles = fichesSalle.filter(f => !f.dlc || dlcsActifs.includes(f.dlc));
+
+        let filtreActuel = "tout";
+
+        function estValide(id) {
+            return localStorage.getItem(cleSauvegarde + "val-" + id) === "true";
+        }
+
+        function getStock(id) {
+            const v = parseInt(localStorage.getItem(cleSauvegarde + "stk-" + id), 10);
+            return isNaN(v) ? 0 : v;
+        }
+
+        function mettreAJourProgression() {
+            let total = 0;
+            let coches = 0;
+            fichesVisibles.forEach(f => {
+                f.items.forEach(it => {
+                    total++;
+                    if (estValide(it.id)) coches++;
+                });
+            });
+            const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+            document.getElementById("progression-voie").style.width = pourcent + "%";
+            document.getElementById("pourcentage-voie").textContent = pourcent + " % complété";
+            localStorage.setItem("ddv-prog-expo-esplanade", JSON.stringify({ actif: true, coches: coches, total: total }));
+        }
+
+        window.enregistrerItem = function(id, max, coche) {
+            localStorage.setItem(cleSauvegarde + "val-" + id, coche);
+            if (coche && getStock(id) < max) {
+                localStorage.setItem(cleSauvegarde + "stk-" + id, max);
+            }
+            mettreAJourProgression();
+            afficherFiches(filtreActuel);
+        };
+
+        window.enregistrerFiche = function(ficheId, coche) {
+            const fiche = fichesVisibles.find(f => f.id === ficheId);
+            if (!fiche) return;
+            fiche.items.forEach(it => {
+                localStorage.setItem(cleSauvegarde + "val-" + it.id, coche);
+                if (coche) {
+                    localStorage.setItem(cleSauvegarde + "stk-" + it.id, it.quantite);
+                }
+            });
+            mettreAJourProgression();
+            afficherFiches(filtreActuel);
+        };
+
+        window.changerStock = function(id, max, delta) {
+            let s = getStock(id) + delta;
+            if (s < 0) s = 0;
+            if (s > max) s = max;
+            localStorage.setItem(cleSauvegarde + "stk-" + id, s);
+            afficherFiches(filtreActuel);
+        };
+
+        function afficherFiches(filtre) {
+            filtreActuel = filtre;
+            conteneur.innerHTML = "";
+
+            const liste = filtre === "tout" ? fichesVisibles : fichesVisibles.filter(f => f.categorie === filtre);
+
+            if (liste.length === 0) {
+                conteneur.innerHTML = '<div class="message-vide">Aucun élément dans cette catégorie.</div>';
+                return;
+            }
+
+            liste.forEach(fiche => {
+                const toutValide = fiche.items.every(it => estValide(it.id));
+                const bloc = document.createElement("div");
+                bloc.className = toutValide ? "mission-fiche cochee" : "mission-fiche";
+
+                let htmlItems = "";
+                fiche.items.forEach(it => {
+                    const ok = estValide(it.id);
+                    const stk = getStock(it.id);
+                    const manque = Math.max(0, it.quantite - stk);
+
+                    let ligneStock = "";
+                    if (it.quantite > 1) {
+                        const statut = ok
+                            ? '<span style="color:#4b8b3b;font-weight:bold;">Validé ✓</span>'
+                            : (manque === 0
+                                ? '<span style="color:#b98524;font-weight:bold;">Prêt !</span>'
+                                : '<span style="color:#fc3945;font-weight:bold;">Manque ' + manque + '</span>');
+
+                        ligneStock = '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:12px;color:#594452;">' +
+                            '<div style="display:flex;align-items:center;gap:6px;">' +
+                                '<span>Stock :</span>' +
+                                '<button type="button" onclick="changerStock(\'' + it.id + '\', ' + it.quantite + ', -1)" style="width:24px;height:24px;border:1px solid #d6ad55;border-radius:6px;background:rgba(255,255,255,0.9);color:#594452;font-weight:bold;cursor:pointer;padding:0;">-</button>' +
+                                '<span style="font-weight:bold;min-width:44px;text-align:center;">' + stk + ' / ' + it.quantite + '</span>' +
+                                '<button type="button" onclick="changerStock(\'' + it.id + '\', ' + it.quantite + ', 1)" style="width:24px;height:24px;border:1px solid #d6ad55;border-radius:6px;background:rgba(255,255,255,0.9);color:#594452;font-weight:bold;cursor:pointer;padding:0;">+</button>' +
+                            '</div>' +
+                            statut +
+                        '</div>';
+                    }
+
+                    htmlItems += '<div style="background:rgba(255,255,255,0.65);border:1px solid rgba(214,173,85,0.45);border-radius:10px;padding:7px 9px;margin-bottom:7px;">' +
+                        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                            '<span style="font-size:13.5px;color:#594452;' + (ok ? 'text-decoration:line-through;opacity:0.65;' : '') + '">' + it.nom + ' <strong>(×' + it.quantite + ')</strong></span>' +
+                            '<label class="mission-obtenu" style="margin:0;font-size:12px;white-space:nowrap;"><input type="checkbox" ' + (ok ? 'checked' : '') + ' onchange="enregistrerItem(\'' + it.id + '\', ' + it.quantite + ', this.checked)"> Validé au musée</label>' +
+                        '</div>' +
+                        ligneStock +
+                    '</div>';
+                });
+
+                bloc.innerHTML = '<div class="mission-infos" style="width:100%;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
+                        '<h3 style="margin:0;">' + fiche.titre + '</h3>' +
+                        '<label class="mission-obtenu" style="margin:0;font-size:12px;font-weight:bold;color:#fc3945;white-space:nowrap;"><input type="checkbox" ' + (toutValide ? 'checked' : '') + ' onchange="enregistrerFiche(\'' + fiche.id + '\', this.checked)"> Tout validé</label>' +
+                    '</div>' +
+                    (fiche.detail ? '<p style="margin:0 0 8px 0;font-style:italic;">' + fiche.detail + '</p>' : '') +
+                    htmlItems + '</div>';
+                conteneur.appendChild(bloc);
+            });
+            mettreAJourProgression();
+        }
+
+        window.filtrer = function(filtre, bouton) {
+            document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+            if (bouton) bouton.classList.add("actif");
+            afficherFiches(filtre);
+        };
+
+        mettreAJourProgression();
+        afficherFiches("tout");
+
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+        if (!prefsActives.includes("progression") && blocProgression) {
+            blocProgression.style.display = "none";
+        }
+        if (!prefsActives.includes("filtres") && blocFiltres) {
+            blocFiltres.style.display = "none";
+        }
+        if (!prefsActives.includes("descriptions") && !prefsActives.includes("details")) {
+            const stylePrefs = document.createElement("style");
+            stylePrefs.textContent = ".mission-infos p { display: none !important; }";
+            document.head.appendChild(stylePrefs);
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artisanat - DDV By Lovah</title>
+  <link rel="stylesheet" href="artisanat.css">
+</head>
+
+<body>
+  <button class="retour-accueil" onclick="window.location.href='collections.html'"></button>
+
+  <main class="artisanat-container">
+    <section class="progression-artisanat">
+      <div class="barre-progression">
+        <div class="progression" id="progression-artisanat"></div>
+      </div>
+
+      <p class="pourcentage" id="pourcentage-artisanat">
+        0 % complété
+      </p>
+    </section>
+
+    <div class="artisanat-recherche" style="margin-bottom: 12px; text-align: center;">
+      <input
+        type="text"
+        id="recherche-artisanat"
+        placeholder="Rechercher un objet ou un ingrédient..."
+        oninput="rechercherArtisanat(this.value)"
+        style="width: 100%; max-width: 380px; padding: 10px 14px; border-radius: 20px; border: 1.5px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.85); color: #594452; font-size: 14px; outline: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);"
+      >
+    </div>
+
+    <div class="artisanat-filtres">
+      <!-- Statut -->
+      <button type="button" id="btn-tous" class="actif" onclick="basculerStatut('tous')">Tous</button>
+      <button type="button" id="btn-non-obtenus" onclick="basculerStatut('non-obtenus')">Non obtenus</button>
+      <!-- Catégories -->
+      <button type="button" data-categorie="Matériaux raffinés" onclick="basculerCategorie('Matériaux raffinés')">Matériaux raffinés</button>
+      <button type="button" data-categorie="Potions et enchantements" onclick="basculerCategorie('Potions et enchantements')">Potions et enchantements</button>
+      <button type="button" data-categorie="Objets fonctionnels" onclick="basculerCategorie('Objets fonctionnels')">Objets fonctionnels</button>
+      <button type="button" data-categorie="Meubles" onclick="basculerCategorie('Meubles')">Meubles</button>
+      <button type="button" data-categorie="Clôtures et chemins" onclick="basculerCategorie('Clôtures et chemins')">Clôtures et chemins</button>
+      <button type="button" data-categorie="Animagie" onclick="basculerCategorie('Animagie')">Animagie</button>
+    </div>
+
+    <div id="liste-artisanat"></div>
+  </main>
+
+  <script>
+    const artisanats = [
+          {
+        nom: "Algues",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Algue rouge",
+        dlc: null
+      },
+      {
+        nom: "Brique",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Argile, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Cadeau brillant",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Papier cadeau festif, 1x Émeraude brillante, 1x Rubis brillant",
+        dlc: null
+      },
+      {
+        nom: "Cadeau délicieux",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Papier cadeau festif, 1x Chocolat chaud, 1x Gâteaux au pain d'épices de Minnie",
+        dlc: null
+      },
+      {
+        nom: "Cadeau fabriqué à la main",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Papier cadeau festif, 1x Chaise du festin des fêtes",
+        dlc: null
+      },
+      {
+        nom: "Cadeau vilain",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Papier cadeau festif, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Corde",
+        categorie: "Matériaux raffinés",
+        ingredients: "8x Fibre",
+        dlc: null
+      },
+      {
+        nom: "Duplicata d'éclat de pixel",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Éclat de pixel",
+        dlc: null
+      },
+      {
+        nom: "Fibre",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Algues",
+        dlc: null
+      },
+      {
+        nom: "Fiole vide",
+        categorie: "Matériaux raffinés",
+        ingredients: "3x Verre",
+        dlc: null
+      },
+      {
+        nom: "Lingot d'or",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Pépite d'or, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Lingot de fer",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Minerai de fer, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+  nom: "Minerai de charbon",
+  categorie: "Matériaux raffinés",
+  ingredients: "1x Éclat nocturne, 1x Éclat de rêve",
+  dlc: null
+},
+      {
+        nom: "Pièces de bricolage",
+        categorie: "Matériaux raffinés",
+        ingredients: "2x Lingot de fer",
+        dlc: null
+      },
+      {
+  nom: "Pépite d'or",
+  categorie: "Matériaux raffinés",
+  ingredients: "3x Lingot d'or",
+  dlc: null
+},
+      {
+        nom: "Terre",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Terre enrichie",
+        dlc: null
+      },
+      {
+        nom: "Tissu",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Coton",
+        dlc: null
+      },
+      {
+        nom: "Trèfle à quatre feuilles",
+        categorie: "Matériaux raffinés",
+        ingredients: "10x Trèfle à trois feuilles, 500x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Verre",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Sable, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Éclat nocturne",
+        categorie: "Matériaux raffinés",
+        ingredients: "1x Onyx",
+        dlc: null
+      },
+      {
+  nom: "Éclat nocturne purifié",
+  categorie: "Matériaux raffinés",
+  ingredients: "5x Éclat nocturne, 1x Éclat de rêve",
+  dlc: null
+},
+      {
+        nom: "Éclat nocturne purifié",
+        categorie: "Matériaux raffinés",
+        ingredients: "5x Éclat nocturne, 1x Éclat de rêve",
+        dlc: null
+      },
+      {
+        nom: "Appât de pêche miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "10x Cristal de vitalys, 5x Algue rouge, 500x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Cirage pour pioche miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "10x Cristal de vitalys, 5x Onyx, 500x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Encore plus d'appâts de pêche miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "20x Cristal de vitalys, 10x Algue rouge, 1000x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Encore plus d'élixir de croissance miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "20x Cristal de vitalys, 20x Terre enrichie, 1000x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Encore plus de cirage pour pioche miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "20x Cristal de vitalys, 10x Onyx, 1000x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Encore plus de vernis de pelle miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "20x Cristal de vitalys, 20x Bois sec, 1000x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Flamme de cuisson pixelisée",
+        categorie: "Potions et enchantements",
+        ingredients: "5x Éclat de pixel",
+        dlc: null
+      },
+      {
+        nom: "Flamme de cuisson supérieure pixelisée",
+        categorie: "Potions et enchantements",
+        ingredients: "10x Éclat de pixel",
+        dlc: null
+      },
+      {
+        nom: "Manuel d'entraînement au jardinage",
+        categorie: "Potions et enchantements",
+        ingredients: "5000x Dreamlight, 40x Maïs, 60x Tomate, 20x Carotte",
+        dlc: null
+      },
+      {
+        nom: "Manuel d'entraînement à l'excavation",
+        categorie: "Potions et enchantements",
+        ingredients: "5000x Dreamlight, 20x Galets, 20x Sable, 30x Terre",
+        dlc: null
+      },
+      {
+        nom: "Manuel d'entraînement à l'extraction minière",
+        categorie: "Potions et enchantements",
+        ingredients: "5000x Dreamlight, 2x Topaze, 2x Aigue-marine, 2x Péridot",
+        dlc: null
+      },
+      {
+        nom: "Manuel d'entraînement à la cueillette",
+        categorie: "Potions et enchantements",
+        ingredients: "5000x Dreamlight, 30x Banane, 20x Myrtille, 10x Basilic",
+        dlc: null
+      },
+      {
+        nom: "Manuel d'entraînement à la pêche",
+        categorie: "Potions et enchantements",
+        ingredients: "5000x Dreamlight, 2x Espadon, 5x Brème, 10x Hareng",
+        dlc: null
+      },
+      {
+        nom: "Vernis de pelle miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "10x Cristal de vitalys, 10x Bois sec, 500x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Élixir de croissance miraculeux",
+        categorie: "Potions et enchantements",
+        ingredients: "10x Cristal de vitalys, 10x Terre enrichie, 500x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Asphalte",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Sable, 1x Galets, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Asphalte avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Sable, 1x Galets, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Chemin antique",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Galets, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Chemin boueux avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Terre, 1x Bois dur",
+        dlc: null
+      },
+      {
+        nom: "Chemin d'or et d'opale",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Lingot d'or",
+        dlc: null
+      },
+      {
+        nom: "Chemin d'or et d'opale avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Lingot d'or",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Pierre",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Pierre",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques enneigé",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Boule de neige",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques enneigées avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Boule de neige",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques jaunes",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Lingot d'or",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques jaunes avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Lingot d'or",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques sinistre",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Terre",
+        dlc: null
+      },
+      {
+        nom: "Chemin de briques sinistre avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Terre",
+        dlc: null
+      },
+      {
+        nom: "Chemin de feuilles mortes avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Bois dur, 1x Terre",
+        dlc: null
+      },
+      {
+        nom: "Chemin de gemmes et d'opale",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Aigue-marine, 1x Tourmaline",
+        dlc: null
+      },
+      {
+        nom: "Chemin de gemmes et d'opale avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Aigue-marine, 1x Tourmaline",
+        dlc: null
+      },
+      {
+        nom: "Chemin de gravier avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Terre, 1x Galets",
+        dlc: null
+      },
+      {
+        nom: "Chemin de terre aride avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Terre, 1x Argile",
+        dlc: null
+      },
+      {
+        nom: "Chemin de terre aride",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Terre, 1x Argile",
+        dlc: null
+      },
+      {
+        nom: "Clôture blanche élégante",
+        categorie: "Clôtures et chemins",
+        ingredients: "4x Bois, 1x Penstemon tombant blanc et rose",
+        dlc: null
+      },
+      {
+        nom: "Clôture de bois sombre",
+        categorie: "Clôtures et chemins",
+        ingredients: "5x Bois sombre",
+        dlc: null
+      },
+      {
+        nom: "Clôture de briques avec pointes métalliques — Basique",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Lingot de fer, 3x Brique",
+        dlc: null
+      },
+      {
+        nom: "Clôture en bambou blanche",
+        categorie: "Clôtures et chemins",
+        ingredients: "5x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Clôture en bambou verte",
+        categorie: "Clôtures et chemins",
+        ingredients: "5x Bois tendre, 5x Fibre",
+        dlc: null
+      },
+      {
+        nom: "Clôture en bois de la savane",
+        categorie: "Clôtures et chemins",
+        ingredients: "5x Bois dur",
+        dlc: null
+      },
+      {
+        nom: "Clôture en bois pâle",
+        categorie: "Clôtures et chemins",
+        ingredients: "3x Bois tendre, 2x Bois dur",
+        dlc: null
+      },
+      {
+        nom: "Clôture en fer forgé",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Fer forgé",
+        dlc: null
+      },
+      {
+        nom: "Clôture en grillage",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Clôture en grillage sombre",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Clôture à pointes de métal",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Brique, 3x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Pavement de biscuits au sucre",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Bonbon",
+        dlc: null
+      },
+      {
+        nom: "Pavement de biscuits au sucre de luxe",
+        categorie: "Clôtures et chemins",
+        ingredients: "2x Bonbon",
+        dlc: null
+      },
+      {
+        nom: "Pavés de Main Street",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Argile, 1x Galets, 1x Sable",
+        dlc: null
+      },
+      {
+        nom: "Route antique",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Pierre, 1x Galets, 1x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Sentier rocheux naturel avec bordures",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Galets, 1x Sable",
+        dlc: null
+      },
+      {
+        nom: "Voie boueuse",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Terre, 1x Bois dur",
+        dlc: null
+      },
+      {
+        nom: "Voie de graviers",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Terre, 1x Galets",
+        dlc: null
+      },
+      {
+        nom: "Voie en pierres naturelles",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Galets, 1x Sable",
+        dlc: null
+      },
+      {
+        nom: "Voie parsemée de feuilles",
+        categorie: "Clôtures et chemins",
+        ingredients: "1x Bois dur, 1x Terre",
+        dlc: null
+      },
+            {
+        nom: "Abondance d'œufs printanière",
+        categorie: "Meubles",
+        ingredients: "15x Œuf printanier sauvage, 15x Fruit délici-œuf, 15x L-ŒUF-gumes de printemps, 50x Pierre",
+        dlc: null
+      },
+      {
+        nom: "Angle de tour de château de sable",
+        categorie: "Meubles",
+        ingredients: "8x Sable, 2x Argile, 2x Algues",
+        dlc: null
+      },
+      {
+        nom: "Arbre à œufs printaniers en pot",
+        categorie: "Meubles",
+        ingredients: "10x Œuf printanier violet, 5x Œuf printanier sauvage, 5x Fruit délici-œuf, 5x L-ŒUF-gumes de printemps, 1x Terre enrichie",
+        dlc: null
+      },
+      {
+        nom: "Arche de ballons blancs, jaunes et noirs",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 20x Tournesol, 20x Lys de la passion noir, 20x Asclépiade blanche",
+        dlc: null
+      },
+      {
+        nom: "Arche de ballons bleus et argentés",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 20x Penstemon tombant bleu, 20x Lys étoilé bleu, 20x Asclépiade bleue",
+        dlc: null
+      },
+      {
+        nom: "Arche de ballons bleus, jaunes et roses",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 20x Bromélia rose, 20x Penstemon tombant bleu, 20x Bromélia jaune",
+        dlc: null
+      },
+      {
+        nom: "Arche de ballons jaune, rouge et noire",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 20x Capucine rouge, 20x Lys de la passion noir, 20x Capucine jaune",
+        dlc: null
+      },
+      {
+        nom: "Arche de ballons jaunes, noirs et blancs",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 20x Penstemon montant vert, 20x Pissenlit, 20x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Arche de parade de La Nouvelle-Orléans",
+        categorie: "Meubles",
+        ingredients: "10x Lingot d'or, 15x Lys de la passion vert, 15x Marguerite jaune, 15x Asclépiade violette",
+        dlc: null
+      },
+      {
+        nom: "Arche de trèfles porte-bonheur",
+        categorie: "Meubles",
+        ingredients: "1x Trèfle à quatre feuilles, 9x Trèfle à trois feuilles, 5x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Arche en fer forgé",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 4x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Arche en pierre de sorcière",
+        categorie: "Meubles",
+        ingredients: "5x Lys étoilé orange, 5x Campanule violette, 5x Campanule blanche, 5x Campanule rouge",
+        dlc: null
+      },
+      {
+        nom: "Arche en treillis",
+        categorie: "Meubles",
+        ingredients: "15x Bois tendre, 3x Terre, 3x Penstemon tombant blanc et rose",
+        dlc: null
+      },
+      {
+        nom: "Arche florale féerique des bois",
+        categorie: "Meubles",
+        ingredients: "4x Marguerite jaune, 4x Penstemon tombant violet, 4x Penstemon tombant rouge, 4x Marguerite rouge, 4x Penstemon tombant blanc et rose",
+        dlc: null
+      },
+      {
+        nom: "Arche Œuf-orique",
+        categorie: "Meubles",
+        ingredients: "25x Œuf printanier sauvage, 25x Fruit délici-œuf, 25x L-ŒUF-gumes de printemps, 10x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Assiette et couverts du festin des fêtes",
+        categorie: "Meubles",
+        ingredients: "5x Argile, 1x Lingot d'or, 1x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Bacs à fleurs",
+        categorie: "Meubles",
+        ingredients: "6x Bois sec, 2x Pissenlit, 2x Hydrangée rose, 2x Asclépiade bleue",
+        dlc: null
+      },
+      {
+        nom: "Balle de compagnon Pixar",
+        categorie: "Meubles",
+        ingredients: "3x Campanule rouge, 5x Marguerite jaune, 5x Hydrangée bleue",
+        dlc: null
+      },
+      {
+        nom: "Ballons de parc Disney",
+        categorie: "Meubles",
+        ingredients: "5x Corde, 1x Hydrangée blanche et rouge, 1x Hydrangée violette, 1x Marguerite jaune",
+        dlc: null
+      },
+      {
+        nom: "Ballons de parc Mickey",
+        categorie: "Meubles",
+        ingredients: "5x Corde, 1x Impatientes violettes, 1x Pissenlit, 1x Hydrangée bleue",
+        dlc: null
+      },
+      {
+        nom: "Ballons délici-œufs",
+        categorie: "Meubles",
+        ingredients: "10x Œuf printanier violet, 5x Œuf printanier sauvage, 5x Fruit délici-œuf, 5x L-ŒUF-gumes de printemps, 5x Corde",
+        dlc: null
+      },
+      {
+        nom: "Ballot de foin",
+        categorie: "Meubles",
+        ingredients: "10x Fibre, 10x Blé",
+        dlc: null
+      },
+      {
+  nom: "Ballots de foin",
+  categorie: "Meubles",
+  ingredients: "25x Blé, 10x Fibre",
+  dlc: null
+},
+      {
+        nom: "Banc",
+        categorie: "Meubles",
+        ingredients: "5x Bois tendre, 1x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Banc de parc coloré",
+        categorie: "Meubles",
+        ingredients: "5x Lingot de fer, 2x Penstemon tombant rouge, 3x Penstemon montant vert, 1x Tournesol",
+        dlc: null
+      },
+      {
+        nom: "Bannière de trèfle porte-bonheur",
+        categorie: "Meubles",
+        ingredients: "1x Trèfle à quatre feuilles, 1x Verre, 2x Fibre, 5x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Bannière œuf",
+        categorie: "Meubles",
+        ingredients: "5x Œuf vert aquatique, 5x Œuf printanier violet, 5x Œuf printanier sauvage, 5x Fruit délici-œuf, 5x L-ŒUF-gumes de printemps",
+        dlc: null
+      },
+      {
+        nom: "Base de pilier cassé",
+        categorie: "Meubles",
+        ingredients: "25x Terre, 50x Pierre, 15x Argile",
+        dlc: null
+      },
+      {
+        nom: "Base de pilier sculpté cassé",
+        categorie: "Meubles",
+        ingredients: "25x Terre, 50x Pierre, 15x Argile",
+        dlc: null
+      },
+      {
+        nom: "Base moussue",
+        categorie: "Meubles",
+        ingredients: "25x Terre, 50x Pierre, 15x Argile",
+        dlc: null
+      },
+      {
+        nom: "Belvédère élégant",
+        categorie: "Meubles",
+        ingredients: "200x Bois sec, 50x Verre, 10x Diamant, 10x Cristal",
+        dlc: null
+      },
+      {
+        nom: "Bibliothèque gouvernail",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Bonhomme de neige classique",
+        categorie: "Meubles",
+        ingredients: "10x Boule de neige, 1x Carotte, 2x Tissu, 3x Galets",
+        dlc: null
+      },
+      {
+        nom: "Bonhomme de neige malicieux",
+        categorie: "Meubles",
+        ingredients: "10x Boule de neige, 1x Cristal, 2x Tissu, 2x Rubis",
+        dlc: null
+      },
+      {
+        nom: "Boulette de viande géante",
+        categorie: "Meubles",
+        ingredients: "2x Tomate, 2x Piment, 3x Argile",
+        dlc: null
+      },
+      {
+        nom: "Boîte aux lettres",
+        categorie: "Meubles",
+        ingredients: "4x Bois dur, 2x Pierre, 2x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Boîte aux lettres grise",
+        categorie: "Meubles",
+        ingredients: "2x Lingot de fer, 10x Bois dur, 1x Campanule blanche",
+        dlc: null
+      },
+      {
+        nom: "Boîte aux lettres rouge",
+        categorie: "Meubles",
+        ingredients: "2x Lingot de fer, 10x Bois dur, 1x Bromélia rouge",
+        dlc: null
+      },
+      {
+        nom: "Boîte en bois rustique",
+        categorie: "Meubles",
+        ingredients: "10x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Brasero en granit",
+        categorie: "Meubles",
+        ingredients: "1x Grès brisé, 20x Sable, 25x Pierre, 10x Minerai de charbon, 3x Penstemon tombant rouge",
+        dlc: null
+      },
+      {
+        nom: "Buisson de nénuphars en pot",
+        categorie: "Meubles",
+        ingredients: "1x Pots de fleurs, 3x Attrape-mouches verte",
+        dlc: null
+      },
+      {
+        nom: "Bureau basique",
+        categorie: "Meubles",
+        ingredients: "20x Bois dur",
+        dlc: null
+      },
+      {
+        nom: "Bûche en carton",
+        categorie: "Meubles",
+        ingredients: "4x Bois sec, 2x Impatientes blanches, 1x Asclépiade orange",
+        dlc: null
+      },
+            {
+        nom: "Cabane au fond du jardin",
+        categorie: "Meubles",
+        ingredients: "20x Bois tendre, 20x Bois dur, 10x Terre, 3x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Cabine de DJ",
+        categorie: "Meubles",
+        ingredients: "100x Lingot de fer, 6x Topaze, 6x Aigue-marine, 6x Tourmaline",
+        dlc: null
+      },
+      {
+        nom: "Cabine de DJ bleue stellaire",
+        categorie: "Meubles",
+        ingredients: "100x Bois sec, 50x Lingot de fer, 10x Hydrangée bleue",
+        dlc: null
+      },
+      {
+        nom: "Cabine de DJ rose stellaire",
+        categorie: "Meubles",
+        ingredients: "100x Bois sec, 50x Lingot de fer, 10x Hydrangée rose",
+        dlc: null
+      },
+      {
+        nom: "Caisse",
+        categorie: "Meubles",
+        ingredients: "10x Bois dur",
+        dlc: null
+      },
+      {
+        nom: "Canapé basique",
+        categorie: "Meubles",
+        ingredients: "20x Bois dur, 20x Fibre",
+        dlc: null
+      },
+      {
+        nom: "Canapé à thématique nautique",
+        categorie: "Meubles",
+        ingredients: "10x Bois sombre, 10x Lingot de fer, 2x Corde, 15x Pièces de bricolage, 10x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Carte de pirate sur le mur",
+        categorie: "Meubles",
+        ingredients: "2x Bois sombre, 2x Pépite d'or, 8x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Chaise de plage basique",
+        categorie: "Meubles",
+        ingredients: "10x Bois tendre, 10x Fibre, 10x Sable",
+        dlc: null
+      },
+      {
+        nom: "Chaise du festin des fêtes",
+        categorie: "Meubles",
+        ingredients: "5x Bois dur, 3x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Chaise longue d'extérieur",
+        categorie: "Meubles",
+        ingredients: "5x Guimauves grillées, 25x Tissu, 5x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Chaise parisienne",
+        categorie: "Meubles",
+        ingredients: "3x Fer forgé",
+        dlc: null
+      },
+      {
+        nom: "Chaise parisienne ornée",
+        categorie: "Meubles",
+        ingredients: "5x Fer forgé",
+        dlc: null
+      },
+      {
+        nom: "Chaise solide",
+        categorie: "Meubles",
+        ingredients: "10x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Chaise suspendue œuf",
+        categorie: "Meubles",
+        ingredients: "25x Œuf printanier violet, 20x Œuf printanier sauvage, 20x Fruit délici-œuf, 20x L-ŒUF-gumes de printemps",
+        dlc: null
+      },
+      {
+        nom: "Charette",
+        categorie: "Meubles",
+        ingredients: "20x Bois sombre, 5x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Charrette de vendeur de potions",
+        categorie: "Meubles",
+        ingredients: "10x Bois dur, 6x Lys étoilé bleu, 2x Aigue-marine, 2x Émeraude",
+        dlc: null
+      },
+      {
+        nom: "Chaudron \"pied de l'arc-en-ciel\"",
+        categorie: "Meubles",
+        ingredients: "10x Trèfle à quatre feuilles, 10x Lingot de fer, 10x Lingot d'or",
+        dlc: null
+      },
+      {
+        nom: "Château d'eau Mickey",
+        categorie: "Meubles",
+        ingredients: "100x Lingot de fer, 10x Topaze, 5x Campanule blanche",
+        dlc: null
+      },
+      {
+        nom: "Chèvre de Noël",
+        categorie: "Meubles",
+        ingredients: "50x Blé, 2x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Chêne en carton",
+        categorie: "Meubles",
+        ingredients: "4x Bois sec, 2x Asclépiade orange, 2x Lys de la passion vert",
+        dlc: null
+      },
+      {
+        nom: "Citrouille à sculpter",
+        categorie: "Meubles",
+        ingredients: "5x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Clôture en pierre de sorcière",
+        categorie: "Meubles",
+        ingredients: "1x Lys étoilé orange, 1x Campanule violette",
+        dlc: null
+      },
+      {
+        nom: "Coffre moyen",
+        categorie: "Meubles",
+        ingredients: "25x Bois dur, 5x Lingot de fer, 1000x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Coffre moyen blanc",
+        categorie: "Meubles",
+        ingredients: "25x Bois dur, 5x Lingot de fer, 1000x Dreamlight, 6x Asclépiade blanche",
+        dlc: null
+      },
+      {
+        nom: "Coffre moyen bleu",
+        categorie: "Meubles",
+        ingredients: "25x Bois dur, 5x Lingot de fer, 1000x Dreamlight, 3x Lys étoilé bleu",
+        dlc: null
+      },
+      {
+        nom: "Coffre moyen jaune",
+        categorie: "Meubles",
+        ingredients: "25x Bois dur, 5x Lingot de fer, 1000x Dreamlight, 6x Tournesol",
+        dlc: null
+      },
+      {
+        nom: "Coffre moyen rouge",
+        categorie: "Meubles",
+        ingredients: "25x Bois dur, 5x Lingot de fer, 1000x Dreamlight, 10x Campanule rouge",
+        dlc: null
+      },
+      {
+        nom: "Coffre moyen vert",
+        categorie: "Meubles",
+        ingredients: "25x Bois dur, 5x Lingot de fer, 1000x Dreamlight, 5x Penstemon montant vert",
+        dlc: null
+      },
+      {
+        nom: "Coffre à rafraîchissements",
+        categorie: "Meubles",
+        ingredients: "15x Bois sombre, 10x Lingot de fer, 2x Pépite d'or",
+        dlc: null
+      },
+      {
+        nom: "Colonne fleurie royale",
+        categorie: "Meubles",
+        ingredients: "8x Rose rouge, 8x Argile, 40x Pierre",
+        dlc: null
+      },
+      {
+        nom: "Commode basique",
+        categorie: "Meubles",
+        ingredients: "25x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Comptoir de glace",
+        categorie: "Meubles",
+        ingredients: "50x Boule de neige, 15x Cristal",
+        dlc: null
+      },
+      {
+        nom: "Corps de dragon modulaire",
+        categorie: "Meubles",
+        ingredients: "5x Bois dur, 4x Brique, 1x Rubis",
+        dlc: null
+      },
+      {
+        nom: "Couronne d'automne",
+        categorie: "Meubles",
+        ingredients: "2x Tournesol, 1x Corde, 3x Terre",
+        dlc: null
+      },
+      {
+        nom: "Cruche avec herbes de la pampa",
+        categorie: "Meubles",
+        ingredients: "2x Lingot de fer, 5x Terre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière au gaz blanche",
+        categorie: "Meubles",
+        ingredients: "12x Lingot de fer, 2x Verre, 1x Lys de la passion noir",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière au gaz gris pâle",
+        categorie: "Meubles",
+        ingredients: "12x Lingot de fer, 2x Verre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière au gaz grise",
+        categorie: "Meubles",
+        ingredients: "12x Lingot de fer, 2x Verre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière au gaz noire",
+        categorie: "Meubles",
+        ingredients: "12x Lingot de fer, 2x Verre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière au gaz rose",
+        categorie: "Meubles",
+        ingredients: "12x Lingot de fer, 2x Verre, 1x Joubarbe rose",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière blanche",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 3x Verre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière gris pâle",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 3x Verre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière grise",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 3x Verre",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière noire",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 3x Verre, 1x Lys de la passion noir",
+        dlc: null
+      },
+      {
+        nom: "Cuisinière rose",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 3x Verre, 1x Joubarbe rose",
+        dlc: null
+      },
+      {
+        nom: "Dalle en fer forgé",
+        categorie: "Meubles",
+        ingredients: "2x Fer forgé",
+        dlc: null
+      },
+            {
+        nom: "Demi-tonneau",
+        categorie: "Meubles",
+        ingredients: "5x Bois sombre, 1x Lingot de fer",
+        dlc: null
+      },
+      {
+        nom: "Disque floral blanc, rouge et violet",
+        categorie: "Meubles",
+        ingredients: "1x Surface au sol ronde, 2x Impatientes blanches, 2x Penstemon montant violet, 3x Asclépiade orange et rouge",
+        dlc: null
+      },
+      {
+        nom: "Disque floral jaune, rouge et bleu",
+        categorie: "Meubles",
+        ingredients: "1x Surface au sol ronde, 4x Lys de la passion bleu, 2x Campanule rouge, 4x Tournesol",
+        dlc: null
+      },
+      {
+        nom: "Disque floral rose et bleu",
+        categorie: "Meubles",
+        ingredients: "1x Surface au sol ronde, 2x Impatientes violettes, 2x Lys étoilé bleu, 1x Bromélia rose",
+        dlc: null
+      },
+      {
+        nom: "Disque floral rose, jaune et noir",
+        categorie: "Meubles",
+        ingredients: "1x Surface au sol ronde, 1x Joubarbe rose, 2x Lys étoilé orange, 1x Capucine rouge",
+        dlc: null
+      },
+      {
+        nom: "Disque floral rouge et jaune",
+        categorie: "Meubles",
+        ingredients: "1x Surface au sol ronde, 2x Pissenlit, 1x Marguerite blanche, 2x Penstemon tombant rouge",
+        dlc: null
+      },
+      {
+        nom: "Disque floral violet, rose et jaune",
+        categorie: "Meubles",
+        ingredients: "1x Surface au sol ronde, 2x Hydrangée rose, 2x Campanule violette, 1x Marguerite jaune",
+        dlc: null
+      },
+      {
+        nom: "Décor photographique",
+        categorie: "Meubles",
+        ingredients: "20x Bois dur, 9x Pièces de bricolage, 10x Tissu, 10x Verre",
+        dlc: null
+      },
+      {
+        nom: "Enfant en neige",
+        categorie: "Meubles",
+        ingredients: "8x Boule de neige, 1x Carotte, 2x Tissu, 3x Galets",
+        dlc: null
+      },
+      {
+        nom: "Extrait de saucellerie",
+        categorie: "Meubles",
+        ingredients: "1x Blé, 3x Tomate, 2x Piment, 3x Argile",
+        dlc: null
+      },
+      {
+        nom: "Fanions de récolte d'automne",
+        categorie: "Meubles",
+        ingredients: "10x Bois sombre, 5x Tissu, 10x Maïs, 4x Citrouille",
+        dlc: null
+      },
+      {
+        nom: "Fanions festifs",
+        categorie: "Meubles",
+        ingredients: "5x Bois dur, 5x Fibre, 2x Tissu",
+        dlc: null
+      },
+      {
+        nom: "Fauteuil basique",
+        categorie: "Meubles",
+        ingredients: "10x Bois dur, 10x Fibre",
+        dlc: null
+      },
+      {
+        nom: "Fauteuil Coco",
+        categorie: "Meubles",
+        ingredients: "5x Œuf printanier sauvage, 5x Fruit délici-œuf",
+        dlc: null
+      },
+      {
+        nom: "Femme en neige",
+        categorie: "Meubles",
+        ingredients: "10x Boule de neige, 1x Carotte, 2x Tissu, 3x Galets",
+        dlc: null
+      },
+      {
+        nom: "Feu de camp",
+        categorie: "Meubles",
+        ingredients: "10x Lingot de fer, 7x Bois sec, 3x Minerai de charbon",
+        dlc: null
+      },
+      {
+        nom: "Feu de joie avec rondins empilés",
+        categorie: "Meubles",
+        ingredients: "4x Minerai de charbon, 4x Galets, 2x Lys étoilé bleu",
+        dlc: null
+      },
+      {
+        nom: "Fontaine",
+        categorie: "Meubles",
+        ingredients: "50x Pierre, 20x Galets, 10x Lingot d'or",
+        dlc: null
+      },
+      {
+        nom: "Foyer de compagnon confortable",
+        categorie: "Meubles",
+        ingredients: "15x Bois tendre, 5x Tournesol, 5x Hydrangée blanche et rouge, 1x Topaze",
+        dlc: null
+      },
+      {
+        nom: "Foyer de compagnon du bayou",
+        categorie: "Meubles",
+        ingredients: "15x Bois dur, 5x Asclépiade bleue, 1x Asclépiade orange et rouge, 10x Argile, 1x Graine d'okra",
+        dlc: null
+      },
+      {
+        nom: "Foyer de feu de joie",
+        categorie: "Meubles",
+        ingredients: "15x Guimauves grillées, 50x Bois dur, 50x Pierre, 10x Minerai de charbon",
+        dlc: null
+      },
+            {
+        nom: "Galerie vitrée aux roses arc-en-ciel",
+        categorie: "Meubles",
+        ingredients: "4x Bois tendre, 4x Bouquet de roses arc-en-ciel, 3x Pièces de bricolage",
+        dlc: null
+      },
+      {
+        nom: "Gamelle de compagnon à poils",
+        categorie: "Meubles",
+        ingredients: "5x Argile, 5x Blé, 2x Campanule rouge",
+        dlc: null
+      },
+      {
+        nom: "Garde-robe basique",
+        categorie: "Meubles",
+        ingredients: "30x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Glacière vintage",
+        categorie: "Meubles",
+        ingredients: "15x S'mores, 5x Lingot de fer, 100x Boule de neige",
+        dlc: null
+      },
+      {
+        nom: "Grand coffre",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot d'or, 5000x Dreamlight",
+        dlc: null
+      },
+      {
+        nom: "Grand coffre blanc",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot d'or, 5000x Dreamlight, 10x Impatientes blanches",
+        dlc: null
+      },
+      {
+        nom: "Grand coffre bleu",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot d'or, 5000x Dreamlight, 5x Lys de la passion bleu",
+        dlc: null
+      },
+      {
+        nom: "Grand coffre jaune",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot d'or, 5000x Dreamlight, 3x Capucine jaune",
+        dlc: null
+      },
+      {
+        nom: "Grand coffre rouge",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot d'or, 5000x Dreamlight, 6x Capucine rouge",
+        dlc: null
+      },
+      {
+        nom: "Grand coffre vert",
+        categorie: "Meubles",
+        ingredients: "25x Bois sombre, 5x Lingot d'or, 5000x Dreamlight, 10x Lys de la passion vert",
+        dlc: null
+      },
+      {
+        nom: "Grand nichoir",
+        categorie: "Meubles",
+        ingredients: "8x Bois tendre, 3x Penstemon tombant bleu, 3x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Grand paquet cadeau carré",
+        categorie: "Meubles",
+        ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Grand paquet cadeau rond",
+        categorie: "Meubles",
+        ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Grande fenêtre voûtée",
+        categorie: "Meubles",
+        ingredients: "20x Bois sombre, 12x Verre, 10x Pépite d'or",
+        dlc: null
+      },
+      {
+        nom: "Grande table basique",
+        categorie: "Meubles",
+        ingredients: "15x Bois tendre",
+        dlc: null
+      },
+      {
+        nom: "Grande torche de plage à lumière bleue",
+        categorie: "Meubles",
+        ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Aigue-marine",
+        dlc: null
+      },
+      {
+        nom: "Grande torche de plage à lumière jaune",
+        categorie: "Meubles",
+        ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Topaze",
+        dlc: null
+      },
+      {
+        nom: "Grande torche de plage à lumière rouge",
+        categorie: "Meubles",
+        ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Rubis",
+        dlc: null
+      },
+      {
+        nom: "Grande torche de plage à lumière verte",
+        categorie: "Meubles",
+        ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Péridot",
+        dlc: null
+      },
+      {
+        nom: "Grappe de ballons blancs, jaunes et noirs",
+        categorie: "Meubles",
+        ingredients: "5x Lingot de fer, 8x Tournesol, 8x Lys de la passion noir, 8x Asclépiade blanche",
+        dlc: null
+      },
+      {
+        nom: "Grappe de ballons bleus et argentés",
+        categorie: "Meubles",
+        ingredients: "5x Lingot de fer, 8x Penstemon tombant bleu, 8x Lys étoilé bleu, 8x Asclépiade bleue",
+        dlc: null
+      },
+      {
+        nom: "Grappe de ballons bleus, jaunes et roses",
+        categorie: "Meubles",
+        ingredients: "5x Lingot de fer, 8x Bromélia rose, 8x Penstemon tombant bleu, 8x Bromélia jaune",
+        dlc: null
+      },
+      {
+        nom: "Grappe de ballons rouges, noirs, et jaunes",
+        categorie: "Meubles",
+        ingredients: "5x Lingot de fer, 8x Capucine rouge, 8x Capucine jaune, 8x Lys de la passion noir",
+        dlc: null
+      },
+      {
+        nom: "Grappe de ballons verts, jaunes et blancs",
+        categorie: "Meubles",
+        ingredients: "5x Lingot de fer, 8x Penstemon montant vert, 8x Pissenlit, 8x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Gros paquet cadeau carré",
+        categorie: "Meubles",
+        ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Gros paquet cadeau rond",
+        categorie: "Meubles",
+        ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+        dlc: null
+      },
+      {
+        nom: "Guirlandes lumineuses féeriques des bois",
+        categorie: "Meubles",
+        ingredients: "2x Corde, 1x Péridot, 1x Grenat",
+        dlc: null
+      },
+      {
+        nom: "Horloge rustique",
+        categorie: "Meubles",
+        ingredients: "100x Pierre, 100x Bois dur, 30x Lingot de fer, 200x Argile",
+        dlc: null
+      },
+      {
+  nom: "Horloge élégante de place du village",
+  categorie: "Meubles",
+  ingredients: "200x Pierre, 100x Bois dur, 30x Lingot d'or, 10x Lys de la passion bleu",
+  dlc: null
+},
+{
+  nom: "Igloo",
+  categorie: "Meubles",
+  ingredients: "100x Boule de neige",
+  dlc: null
+},
+{
+  nom: "Jardin zen",
+  categorie: "Meubles",
+  ingredients: "100x Pierre, 100x Galets, 200x Sable",
+  dlc: null
+},
+{
+  nom: "Kinara",
+  categorie: "Meubles",
+  ingredients: "3x Bois tendre, 7x Soja",
+  dlc: null
+},
+{
+  nom: "Lampadaire en fer forgé bleu",
+  categorie: "Meubles",
+  ingredients: "5x Lingot de fer, 2x Verre, 1x Aigue-marine",
+  dlc: null
+},
+{
+  nom: "Lampadaire en fer forgé noir",
+  categorie: "Meubles",
+  ingredients: "5x Lingot de fer, 2x Verre, 1x Topaze",
+  dlc: null
+},
+{
+  nom: "Lampadaire en fer forgé vert",
+  categorie: "Meubles",
+  ingredients: "5x Lingot de fer, 2x Verre, 1x Émeraude",
+  dlc: null
+},
+{
+  nom: "Lampadaire en fer forgé violet",
+  categorie: "Meubles",
+  ingredients: "5x Lingot de fer, 2x Verre, 1x Améthyste",
+  dlc: null
+},
+{
+  nom: "Lampadaire triple rond blanc",
+  categorie: "Meubles",
+  ingredients: "4x Lingot de fer, 3x Verre, 3x Diamant",
+  dlc: null
+},
+{
+  nom: "Lampadaire triple rond bleu",
+  categorie: "Meubles",
+  ingredients: "4x Lingot de fer, 3x Verre, 3x Saphir",
+  dlc: null
+},
+{
+  nom: "Lampadaire triple rond orange",
+  categorie: "Meubles",
+  ingredients: "4x Lingot de fer, 3x Verre, 3x Citrine",
+  dlc: null
+},
+{
+  nom: "Lampadaire triple rond rose",
+  categorie: "Meubles",
+  ingredients: "4x Lingot de fer, 3x Verre, 3x Tourmaline",
+  dlc: null
+},
+{
+  nom: "Lampadaire à bannière de parc",
+  categorie: "Meubles",
+  ingredients: "5x Lingot de fer, 1x Topaze, 10x Fibre",
+  dlc: null
+},
+{
+  nom: "Lampe basique",
+  categorie: "Meubles",
+  ingredients: "10x Bois sec, 3x Tissu, 1x Verre",
+  dlc: null
+},
+{
+  nom: "Lit double basique",
+  categorie: "Meubles",
+  ingredients: "20x Bois dur, 5x Tissu",
+  dlc: null
+},
+{
+  nom: "Lièvre en carton",
+  categorie: "Meubles",
+  ingredients: "6x Bois sec, 2x Impatientes blanches, 2x Bromélia rouge, 2x Asclépiade orange",
+  dlc: null
+},
+{
+  nom: "Luminaire œuf bleu",
+  categorie: "Meubles",
+  ingredients: "1x Saphir, 5x Œuf vert aquatique, 1x Verre, 2x Lingot d'or, 1x Pierre",
+  dlc: null
+},
+{
+  nom: "Luminaire œuf jaune",
+  categorie: "Meubles",
+  ingredients: "1x Citrine, 5x Œuf vert aquatique, 1x Verre, 2x Lingot d'or, 1x Pierre",
+  dlc: null
+},
+{
+  nom: "Luminaire œuf rouge",
+  categorie: "Meubles",
+  ingredients: "1x Rubis, 5x Œuf vert aquatique, 1x Verre, 2x Lingot d'or, 1x Pierre",
+  dlc: null
+},
+{
+  nom: "Luminaire œuf vert",
+  categorie: "Meubles",
+  ingredients: "1x Émeraude, 5x Œuf vert aquatique, 1x Verre, 2x Lingot d'or, 1x Pierre",
+  dlc: null
+},
+{
+  nom: "Luminaire œuf violet",
+  categorie: "Meubles",
+  ingredients: "1x Améthyste, 5x Œuf vert aquatique, 1x Verre, 2x Lingot d'or, 1x Pierre",
+  dlc: null
+},
+{
+  nom: "Mangeoire de compagnon volant",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 5x Argile, 5x Blé, 2x Campanule rouge",
+  dlc: null
+},
+{
+  nom: "Mannequin d'entraînement",
+  categorie: "Meubles",
+  ingredients: "20x Bois dur, 3x Campanule rouge, 3x Penstemon tombant rouge",
+  dlc: null
+},
+{
+  nom: "Mannequin d'entraînement en bois",
+  categorie: "Meubles",
+  ingredients: "2x Lingot d'or, 4x Bois sec, 6x Bois dur, 15x Pierre",
+  dlc: null
+},
+{
+  nom: "Mijoteuse",
+  categorie: "Meubles",
+  ingredients: "2500x Dreamlight, 6x Lingot de fer, 2x Pièces de bricolage, 20x Bois dur",
+  dlc: null
+},
+{
+  nom: "Moulin de compagnon espiègle",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 5x Fibre, 5x Hydrangée rose",
+  dlc: null
+},
+{
+  nom: "Mur de château de sable",
+  categorie: "Meubles",
+  ingredients: "5x Sable, 2x Argile, 1x Algues",
+  dlc: null
+},
+{
+  nom: "Mur de spaghetti crus",
+  categorie: "Meubles",
+  ingredients: "3x Blé, 2x Tomate, 1x Piment, 3x Argile",
+  dlc: null
+},
+{
+  nom: "Mur de tour de château de sable",
+  categorie: "Meubles",
+  ingredients: "8x Sable, 2x Argile, 2x Algues",
+  dlc: null
+},
+{
+  nom: "Ménorah",
+  categorie: "Meubles",
+  ingredients: "1x Lingot d'or, 9x Soja",
+  dlc: null
+},
+{
+  nom: "Nappe de pique-nique féerique florale",
+  categorie: "Meubles",
+  ingredients: "4x Corde, 2x Penstemon tombant violet, 2x Pissenlit, 2x Marguerite rouge",
+  dlc: null
+},
+{
+  nom: "Ottoman boussole",
+  categorie: "Meubles",
+  ingredients: "8x Bois sombre, 8x Lingot de fer, 12x Tissu, 15x Pièces de bricolage, 2x Corde",
+  dlc: null
+},
+{
+  nom: "Palmier en carton",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 2x Impatientes blanches, 3x Lys de la passion vert",
+  dlc: null
+},
+{
+  nom: "Panier",
+  categorie: "Meubles",
+  ingredients: "6x Fibre, 1x Hydrangée rose",
+  dlc: null
+},
+{
+  nom: "Panier \"Ne pas tout mettre dans le même panier\"",
+  categorie: "Meubles",
+  ingredients: "10x Œuf printanier sauvage, 10x Fruit délici-œuf, 10x L-ŒUF-gumes de printemps, 20x Fibre",
+  dlc: null
+},
+{
+  nom: "Panier débordant de fleurs de souci",
+  categorie: "Meubles",
+  ingredients: "1x Lingot de fer, 10x Terre, 5x Bois dur",
+  dlc: null
+},
+{
+  nom: "Panneau \"Magasin de Picsou\"",
+  categorie: "Meubles",
+  ingredients: "3x Bois tendre",
+  dlc: null
+},
+{
+  nom: "Panneau d'affichage vierge",
+  categorie: "Meubles",
+  ingredients: "15x Pierre, 20x Bois dur, 10x Blé, 5x Œuf",
+  dlc: null
+},
+{
+  nom: "Panneau d'audition des enfants perdus",
+  categorie: "Meubles",
+  ingredients: "10x Bois tendre, 5x Bois sec, 1x Lys de la passion rouge, 1x Lys de la passion vert",
+  dlc: null
+},
+{
+  nom: "Panneau d'ogre en carton",
+  categorie: "Meubles",
+  ingredients: "15x Bois tendre, 3x Minerai de charbon, 5x Penstemon montant vert, 1x Campanule blanche",
+  dlc: null
+},
+{
+  nom: "Panneau de cyclope en carton",
+  categorie: "Meubles",
+  ingredients: "15x Bois tendre, 5x Lys de la passion bleu, 1x Lys de la passion blanc, 1x Hydrangée violette",
+  dlc: null
+},
+{
+  nom: "Panneau de dragon en carton",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 5x Lys de la passion vert, 1x Campanule blanche, 1x Tournesol",
+  dlc: null
+},
+{
+  nom: "Panneau de monstre de feu en carton",
+  categorie: "Meubles",
+  ingredients: "15x Bois tendre, 4x Asclépiade orange et rouge, 3x Bromélia jaune",
+  dlc: null
+},
+{
+  nom: "Panneau de monstre effrayant en carton",
+  categorie: "Meubles",
+  ingredients: "15x Bois tendre, 4x Minerai de charbon, 3x Campanule blanche",
+  dlc: null
+},
+{
+  nom: "Panneau de porte en carton",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 3x Minerai de charbon, 3x Lys de la passion blanc",
+  dlc: null
+},
+{
+  nom: "Panneau personnalisé",
+  categorie: "Meubles",
+  ingredients: "10x Bois tendre",
+  dlc: null
+},
+{
+  nom: "Panneau vers la droite",
+  categorie: "Meubles",
+  ingredients: "5x Bois dur, 1x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Panneau vers la gauche",
+  categorie: "Meubles",
+  ingredients: "5x Bois dur, 1x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Paquet cadeau carré",
+  categorie: "Meubles",
+  ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+  dlc: null
+},
+{
+  nom: "Paquet cadeau raffiné",
+  categorie: "Meubles",
+  ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+  dlc: null
+},
+{
+  nom: "Paquet cadeau rond",
+  categorie: "Meubles",
+  ingredients: "2x Papier cadeau festif, 1x Marguerite blanche",
+  dlc: null
+},
+{
+  nom: "Parasol et serviette basiques",
+  categorie: "Meubles",
+  ingredients: "10x Fibre, 10x Sable",
+  dlc: null
+},
+{
+  nom: "Parasol féerique floral",
+  categorie: "Meubles",
+  ingredients: "4x Penstemon tombant rouge, 3x Bois tendre, 2x Penstemon tombant blanc et rose, 1x Corde",
+  dlc: null
+},
+{
+  nom: "Partie de tonneau",
+  categorie: "Meubles",
+  ingredients: "5x Bois sombre, 1x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Petit coffre",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 25x Pierre",
+  dlc: null
+},
+{
+  nom: "Petit coffre blanc",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 25x Pierre, 6x Marguerite blanche",
+  dlc: null
+},
+{
+  nom: "Petit coffre bleu",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 25x Pierre, 6x Penstemon tombant bleu",
+  dlc: null
+},
+{
+  nom: "Petit coffre jaune",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 25x Pierre, 6x Pissenlit",
+  dlc: null
+},
+{
+  nom: "Petit coffre rouge",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 25x Pierre, 10x Penstemon tombant rouge",
+  dlc: null
+},
+{
+  nom: "Petit coffre vert",
+  categorie: "Meubles",
+  ingredients: "25x Bois tendre, 25x Pierre, 5x Penstemon montant vert",
+  dlc: null
+},
+{
+  nom: "Petit nichoir",
+  categorie: "Meubles",
+  ingredients: "8x Bois tendre, 3x Bromélia jaune, 3x Hydrangée rose",
+  dlc: null
+},
+{
+  nom: "Peuplier en carton",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 3x Impatientes blanches, 3x Lys de la passion vert",
+  dlc: null
+},
+{
+  nom: "Pierre moussue avec cercle gravé",
+  categorie: "Meubles",
+  ingredients: "25x Terre, 50x Pierre, 15x Argile",
+  dlc: null
+},
+{
+  nom: "Pierre moussue avec œil gravé",
+  categorie: "Meubles",
+  ingredients: "25x Terre, 50x Pierre, 15x Argile",
+  dlc: null
+},
+{
+  nom: "Pile de caisses",
+  categorie: "Meubles",
+  ingredients: "2x Caisse",
+  dlc: null
+},
+{
+  nom: "Pile de caisses",
+  categorie: "Meubles",
+  ingredients: "2x Caisse",
+  dlc: null
+},
+{
+  nom: "Pilier sculpté court",
+  categorie: "Meubles",
+  ingredients: "25x Terre, 50x Pierre, 15x Argile",
+  dlc: null
+},
+{
+  nom: "Piscine",
+  categorie: "Meubles",
+  ingredients: "300x Pierre, 50x Bois tendre, 10x Marguerite blanche",
+  dlc: null
+},
+{
+  nom: "Porte de château de sable",
+  categorie: "Meubles",
+  ingredients: "5x Sable, 2x Argile, 1x Algues",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — bromélia et asclépiade",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 3x Bromélia rose, 2x Asclépiade bleue",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — capucine et asclépiade",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Capucine jaune, 1x Asclépiade violette",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — hydrangées et campanule",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Hydrangée bleue, 2x Campanule violette",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — impatiente et bromélia",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Impatientes violettes, 2x Bromélia jaune",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — lys de la passion et joubarbe",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Joubarbe orange, 1x Lys de la passion blanc",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — lys de la passion rouge et noir",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Lys de la passion rouge, 1x Lys de la passion noir",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — lys étoilé et penstemon tombant",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Lys étoilé bleu, 1x Penstemon tombant blanc et rose",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — marguerite et asclépiade",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Marguerite rouge, 2x Asclépiade blanche",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — penstemon tombant et campanule",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Penstemon tombant bleu, 2x Campanule blanche",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — pissenlit et penstemon montant",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 1x Pissenlit, 1x Penstemon montant violet",
+  dlc: null
+},
+{
+  nom: "Pot de fleurs — tournesol et marguerite",
+  categorie: "Meubles",
+  ingredients: "1x Pots de fleurs, 2x Marguerite jaune, 1x Tournesol",
+  dlc: null
+},
+{
+  nom: "Pots de fleurs",
+  categorie: "Meubles",
+  ingredients: "6x Argile, 2x Terre",
+  dlc: null
+},
+{
+  nom: "Poubelle de recyclage de parc",
+  categorie: "Meubles",
+  ingredients: "15x Bois tendre",
+  dlc: null
+},
+{
+  nom: "Puits en pierre",
+  categorie: "Meubles",
+  ingredients: "20x Bois tendre, 50x Pierre, 10x Fibre",
+  dlc: null
+},
+{
+  nom: "Queue de dragon modulaire",
+  categorie: "Meubles",
+  ingredients: "5x Bois dur, 4x Brique, 1x Rubis",
+  dlc: null
+},
+{
+  nom: "Radio portative rétro bleue",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 1x Lingot de fer, 1x Lys étoilé bleu",
+  dlc: null
+},
+{
+  nom: "Radio portative rétro marron",
+  categorie: "Meubles",
+  ingredients: "10x Bois tendre, 1x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Radio portative rétro noire",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 2x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Raton laveur en carton",
+  categorie: "Meubles",
+  ingredients: "6x Bois sec, 3x Impatientes blanches",
+  dlc: null
+},
+{
+  nom: "Rectangle floral jaune et blanc",
+  categorie: "Meubles",
+  ingredients: "1x Surface au sol rectangulaire, 2x Marguerite blanche, 1x Bromélia jaune, 3x Lys étoilé orange",
+  dlc: null
+},
+{
+  nom: "Rectangle floral jaune, vert et violet",
+  categorie: "Meubles",
+  ingredients: "1x Surface au sol rectangulaire, 2x Penstemon tombant violet, 2x Pissenlit, 2x Penstemon montant vert",
+  dlc: null
+},
+{
+  nom: "Rectangle floral rose, bleu et violet",
+  categorie: "Meubles",
+  ingredients: "1x Surface au sol rectangulaire, 1x Joubarbe rose, 2x Asclépiade bleue, 2x Impatientes violettes",
+  dlc: null
+},
+{
+  nom: "Rectangle floral rose, rouge et violet",
+  categorie: "Meubles",
+  ingredients: "1x Surface au sol rectangulaire, 2x Hydrangée violette, 3x Asclépiade orange, 3x Campanule rouge",
+  dlc: null
+},
+{
+  nom: "Rectangle floral rouge, blanc et violet",
+  categorie: "Meubles",
+  ingredients: "1x Surface au sol rectangulaire, 2x Bromélia rouge, 2x Impatientes blanches, 2x Penstemon montant violet",
+  dlc: null
+},
+{
+  nom: "Rectangle floral rouge, bleu et vert",
+  categorie: "Meubles",
+  ingredients: "1x Surface au sol rectangulaire, 2x Lys de la passion vert, 2x Penstemon tombant bleu, 4x Capucine orange",
+  dlc: null
+},
+{
+  nom: "Renard en carton",
+  categorie: "Meubles",
+  ingredients: "6x Bois sec, 3x Asclépiade orange",
+  dlc: null
+},
+{
+  nom: "Rocher en carton",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 2x Impatientes blanches",
+  dlc: null
+},
+{
+  nom: "Rocher et fougères en carton",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 3x Lys de la passion vert, 1x Impatientes blanches",
+  dlc: null
+},
+{
+  nom: "Rocher moussu en carton",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 2x Impatientes blanches, 2x Lys de la passion vert",
+  dlc: null
+},
+{
+  nom: "Réfrigérateur basique",
+  categorie: "Meubles",
+  ingredients: "10x Lingot de fer, 10x Boule de neige",
+  dlc: null
+},
+{
+  nom: "Réverbère avec lumière bleue",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Saphir",
+  dlc: null
+},
+{
+  nom: "Réverbère avec lumière jaune",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Topaze",
+  dlc: null
+},
+{
+  nom: "Réverbère avec lumière rouge",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Grenat",
+  dlc: null
+},
+{
+  nom: "Réverbère avec lumière verte",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Émeraude",
+  dlc: null
+},
+{
+  nom: "Réverbère en bois avec lumière bleue",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 1x Verre, 2x Lingot de fer, 1x Saphir",
+  dlc: null
+},
+{
+  nom: "Réverbère en bois avec lumière jaune",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 1x Verre, 2x Lingot de fer, 1x Topaze",
+  dlc: null
+},
+{
+  nom: "Réverbère en bois avec lumière rose",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 1x Verre, 2x Lingot de fer, 1x Tourmaline",
+  dlc: null
+},
+{
+  nom: "Réverbère en bois avec lumière verte",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 1x Verre, 2x Lingot de fer, 1x Émeraude",
+  dlc: null
+},
+{
+  nom: "Réverbère rond avec lumière blanche",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Diamant",
+  dlc: null
+},
+{
+  nom: "Réverbère rond avec lumière bleue",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Saphir",
+  dlc: null
+},
+{
+  nom: "Réverbère rond avec lumière orange",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Citrine",
+  dlc: null
+},
+{
+  nom: "Réverbère rond avec lumière rose",
+  categorie: "Meubles",
+  ingredients: "3x Lingot de fer, 1x Verre, 1x Tourmaline",
+  dlc: null
+},
+{
+  nom: "Sac",
+  categorie: "Meubles",
+  ingredients: "15x Fibre, 5x Terre",
+  dlc: null
+},
+{
+  nom: "Sacs en toile de jute",
+  categorie: "Meubles",
+  ingredients: "10x Terre, 20x Fibre",
+  dlc: null
+},
+{
+  nom: "Sapin des joies des fêtes",
+  categorie: "Meubles",
+  ingredients: "15x Verre, 10x Tissu, 25x Canne à sucre, 3x Topaze",
+  dlc: null
+},
+{
+  nom: "Sapin en carton",
+  categorie: "Meubles",
+  ingredients: "4x Bois sec, 1x Asclépiade orange, 3x Lys de la passion vert",
+  dlc: null
+},
+{
+  nom: "Scène enchantée",
+  categorie: "Meubles",
+  ingredients: "15x Palourde, 1x Pétoncle, 35x Argile, 20x Bois dur",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn Cendrillon",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 5x Badge violet, 15x Badge bleu, 10x Badge rouge",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn Chariot de mine",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 15x Badge bleu, 10x Badge rouge, 5x Badge violet",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn Doug",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 15x Badge bleu, 20x Badge floral, 5x Badge violet",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn Figment",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 20x Badge floral, 5x Badge violet, 10x Badge rouge",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn métallique Mickey",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 15x Badge bleu, 5x Badge violet, 20x Badge floral",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn Stitch",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 15x Badge bleu, 20x Badge floral, 5x Badge violet",
+  dlc: null
+},
+{
+  nom: "Seau de pop-corn Winnie",
+  categorie: "Meubles",
+  ingredients: "40x Badge vert, 20x Badge floral, 10x Badge rouge, 15x Badge bleu",
+  dlc: null
+},
+{
+  nom: "Seau en bois",
+  categorie: "Meubles",
+  ingredients: "3x Bois tendre, 1x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Siège basique",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre",
+  dlc: null
+},
+{
+  nom: "Siège de bistro",
+  categorie: "Meubles",
+  ingredients: "4x Bois dur, 1x Penstemon montant vert",
+  dlc: null
+},
+{
+  nom: "Sièges botaniques de sorcière",
+  categorie: "Meubles",
+  ingredients: "2x Bois dur, 2x Campanule rouge, 3x Émeraude",
+  dlc: null
+},
+{
+  nom: "Stand",
+  categorie: "Meubles",
+  ingredients: "20x Bois dur, 3x Lingot de fer, 3x Tissu",
+  dlc: null
+},
+{
+  nom: "Stand printanier",
+  categorie: "Meubles",
+  ingredients: "10x Œuf printanier sauvage, 10x Fruit délici-œuf, 10x L-ŒUF-gumes de printemps, 20x Bois dur",
+  dlc: null
+},
+{
+  nom: "Station d'artisanat d'été",
+  categorie: "Meubles",
+  ingredients: "20x S'mores, 20x Tissu, 20x Bois dur",
+  dlc: null
+},
+{
+  nom: "Station d'artisanat en bois",
+  categorie: "Meubles",
+  ingredients: "10x Lingot de fer, 10x Bois dur, 1x Topaze, 3x Penstemon tombant rouge",
+  dlc: null
+},
+{
+  nom: "Station d'artisanat en fer",
+  categorie: "Meubles",
+  ingredients: "10x Lingot de fer, 10x Bois dur, 1x Topaze",
+  dlc: null
+},
+{
+  nom: "Station de cuisine de barbecue grésillant",
+  categorie: "Meubles",
+  ingredients: "20x S'mores, 10x Minerai de charbon, 20x Minerai de fer",
+  dlc: null
+},
+{
+  nom: "Station de défabrication",
+  categorie: "Meubles",
+  ingredients: "28x Champignon, 17x Verre, 6x Campanule violette, 4x Lys de la passion bleu, 35x Bois dur",
+  dlc: null
+},
+{
+  nom: "Statue parisienne ornée",
+  categorie: "Meubles",
+  ingredients: "100x Fer forgé",
+  dlc: null
+},
+{
+  nom: "Support à outils",
+  categorie: "Meubles",
+  ingredients: "10x Bois sombre, 4x Lingot de fer, 3x Terre",
+  dlc: null
+},
+{
+  nom: "Surface au sol rectangulaire",
+  categorie: "Meubles",
+  ingredients: "8x Pierre, 8x Terre",
+  dlc: null
+},
+{
+  nom: "Surface au sol ronde",
+  categorie: "Meubles",
+  ingredients: "5x Pierre, 5x Terre",
+  dlc: null
+},
+{
+  nom: "Table basse navire",
+  categorie: "Meubles",
+  ingredients: "10x Bois sombre, 10x Lingot de fer, 10x Pièces de bricolage, 2x Pépite d'or",
+  dlc: null
+},
+{
+  nom: "Table botanique de sorcière",
+  categorie: "Meubles",
+  ingredients: "5x Bois dur, 2x Campanule blanche, 2x Campanule violette, 1x Aigue-marine",
+  dlc: null
+},
+{
+  nom: "Table d'appoint basique",
+  categorie: "Meubles",
+  ingredients: "10x Bois tendre",
+  dlc: null
+},
+{
+  nom: "Table de bistro",
+  categorie: "Meubles",
+  ingredients: "10x Bois tendre, 1x Penstemon montant vert, 6x Fibre",
+  dlc: null
+},
+{
+  nom: "Table de pique-nique basique",
+  categorie: "Meubles",
+  ingredients: "10x Bois tendre, 20x Bois dur",
+  dlc: null
+},
+{
+  nom: "Table de pique-nique féerique des bois",
+  categorie: "Meubles",
+  ingredients: "5x Penstemon montant violet, 3x Marguerite rouge, 1x Corde, 1x Grenat",
+  dlc: null
+},
+{
+  nom: "Table en bois",
+  categorie: "Meubles",
+  ingredients: "20x Bois tendre, 2x Tissu",
+  dlc: null
+},
+{
+  nom: "Table en bois lourde",
+  categorie: "Meubles",
+  ingredients: "20x Bois tendre",
+  dlc: null
+},
+{
+  nom: "Table en bois peinte",
+  categorie: "Meubles",
+  ingredients: "10x Bois sec, 5x Lys de la passion bleu",
+  dlc: null
+},
+{
+  nom: "Table parisienne",
+  categorie: "Meubles",
+  ingredients: "5x Fer forgé",
+  dlc: null
+},
+{
+  nom: "Table parisienne ornée",
+  categorie: "Meubles",
+  ingredients: "9x Fer forgé",
+  dlc: null
+},
+{
+  nom: "Tapis basique",
+  categorie: "Meubles",
+  ingredients: "20x Fibre",
+  dlc: null
+},
+{
+  nom: "Tapis de cartographe",
+  categorie: "Meubles",
+  ingredients: "20x Tissu",
+  dlc: null
+},
+{
+  nom: "Tas de bois à brûler",
+  categorie: "Meubles",
+  ingredients: "5x Bois sec",
+  dlc: null
+},
+{
+  nom: "Topiaire cuivre féerique des bois",
+  categorie: "Meubles",
+  ingredients: "2x Terre, 1x Penstemon montant vert, 1x Péridot",
+  dlc: null
+},
+{
+  nom: "Topiaire en liesse",
+  categorie: "Meubles",
+  ingredients: "5x Argile, 5x Terre, 3x Joubarbe rose",
+  dlc: null
+},
+{
+  nom: "Torche de plage basse à lumière bleue",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Aigue-marine",
+  dlc: null
+},
+{
+  nom: "Torche de plage basse à lumière jaune",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Topaze",
+  dlc: null
+},
+{
+  nom: "Torche de plage basse à lumière rouge",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Rubis",
+  dlc: null
+},
+{
+  nom: "Torche de plage basse à lumière verte",
+  categorie: "Meubles",
+  ingredients: "5x Bois tendre, 5x Fibre, 3x Sable, 1x Péridot",
+  dlc: null
+},
+{
+  nom: "Tour de château de sable",
+  categorie: "Meubles",
+  ingredients: "8x Sable, 2x Argile, 2x Algues",
+  dlc: null
+},
+{
+  nom: "Treillis",
+  categorie: "Meubles",
+  ingredients: "15x Bois tendre, 3x Terre, 2x Penstemon tombant blanc et rose",
+  dlc: null
+},
+{
+  nom: "Télévision de Stitch",
+  categorie: "Meubles",
+  ingredients: "12x Pièces de bricolage, 5x Lingot d'or, 5x Verre",
+  dlc: null
+},
+{
+  nom: "Tête de dragon modulaire",
+  categorie: "Meubles",
+  ingredients: "5x Bois dur, 4x Brique, 1x Rubis, 1x Lingot d'or",
+  dlc: null
+},
+{
+  nom: "Vieux tonneau",
+  categorie: "Meubles",
+  ingredients: "5x Bois sombre, 1x Lingot de fer",
+  dlc: null
+},
+{
+  nom: "Écureuil en carton",
+  categorie: "Meubles",
+  ingredients: "6x Bois sec, 3x Asclépiade orange",
+  dlc: null
+},
+{
+  nom: "Épouvantail citrouille espiègle",
+  categorie: "Meubles",
+  ingredients: "10x Bois sombre, 10x Tissu, 20x Blé, 1x Citrouille",
+  dlc: null
+},
+      
+    ];
+
+    const liste = document.getElementById("liste-artisanat");
+
+    // État des filtres cumulatifs
+    let filtreStatut = "tous";
+    let filtreCategorie = null;
+    let filtreRecherche = "";
+
+    // 1. Récupère les DLC cochés dans dlc.html
+    const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+    // 2. Garde uniquement l'artisanat du jeu de base + celui des DLC cochés
+    function getArtisanatsDisponibles() {
+      return artisanats.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+    }
+
+    // 3. Met à jour la barre de progression en haut
+    function mettreAJourProgression() {
+      const disponibles = getArtisanatsDisponibles();
+      const total = disponibles.length;
+      let obtenus = 0;
+
+      disponibles.forEach(item => {
+        const indexReel = artisanats.indexOf(item);
+        if (localStorage.getItem("ddv-artisanat-" + indexReel) === "true") {
+          obtenus++;
+        }
+      });
+
+      const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+      const barre = document.getElementById("progression-artisanat");
+      const texte = document.getElementById("pourcentage-artisanat");
+
+      if (barre) barre.style.width = pourcentage + "%";
+      if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+    }
+
+    function mettreAJourBoutonsFiltres() {
+      document.getElementById("btn-tous").classList.toggle("actif", filtreStatut === "tous");
+      document.getElementById("btn-non-obtenus").classList.toggle("actif", filtreStatut === "non-obtenus");
+
+      document.querySelectorAll("[data-categorie]").forEach(btn => {
+        btn.classList.toggle("actif", btn.getAttribute("data-categorie") === filtreCategorie);
+      });
+    }
+
+    function afficherArtisanats() {
+      liste.innerHTML = "";
+      const disponibles = getArtisanatsDisponibles();
+
+      disponibles.forEach(item => {
+        const index = artisanats.indexOf(item);
+        const obtenu = localStorage.getItem("ddv-artisanat-" + index) === "true";
+        const stock = parseInt(localStorage.getItem("ddv-artisanat-stock-" + index)) || 0;
+
+        if (filtreStatut === "non-obtenus" && obtenu) return;
+        if (filtreCategorie !== null && item.categorie !== filtreCategorie) return;
+        if (filtreRecherche !== "") {
+          const correspondNom = item.nom.toLowerCase().includes(filtreRecherche);
+          const correspondIng = item.ingredients.toLowerCase().includes(filtreRecherche);
+          if (!correspondNom && !correspondIng) return;
+        }
+
+        const fiche = document.createElement("div");
+        fiche.className = "artisanat-fiche";
+        fiche.innerHTML =
+          '<div class="artisanat-infos">' +
+            '<div class="artisanat-entete">' +
+              '<h3>' + item.nom + '</h3>' +
+            '</div>' +
+            '<p><strong>Catégorie :</strong> ' + item.categorie + '</p>' +
+            '<p><strong>Ingrédients :</strong> ' + item.ingredients + '</p>' +
+            '<div class="ligne-actions">' +
+              '<label class="artisanat-obtenu">' +
+                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                'Obtenu' +
+              '</label>' +
+              '<div class="bloc-inventaire">' +
+                '<span class="titre-inventaire">Stock :</span>' +
+                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', -1)">-</button>' +
+                '<span class="valeur-stock" id="stock-' + index + '">' + stock + '</span>' +
+                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        liste.appendChild(fiche);
+      });
+
+      mettreAJourProgression();
+    }
+
+    function basculerStatut(statut) {
+      filtreStatut = statut;
+      mettreAJourBoutonsFiltres();
+      afficherArtisanats();
+    }
+
+    function basculerCategorie(categorie) {
+      filtreCategorie = (filtreCategorie === categorie) ? null : categorie;
+      mettreAJourBoutonsFiltres();
+      afficherArtisanats();
+    }
+
+    function rechercherArtisanat(valeur) {
+      filtreRecherche = valeur.trim().toLowerCase();
+      afficherArtisanats();
+    }
+
+    function modifierStock(index, variation) {
+      const cle = "ddv-artisanat-stock-" + index;
+      let actuel = parseInt(localStorage.getItem(cle)) || 0;
+      actuel = Math.max(0, actuel + variation);
+      localStorage.setItem(cle, actuel);
+
+      const affichage = document.getElementById("stock-" + index);
+      if (affichage) affichage.textContent = actuel;
+    }
+
+    function enregistrer(index, coche) {
+      localStorage.setItem("ddv-artisanat-" + index, coche);
+      mettreAJourProgression();
+    }
+
+    afficherArtisanats();
+
+    // Application des préférences d'affichage (preferences.html)
+    const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+    const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+    if (!prefsActives.includes("progression")) {
+      const sectionProg = document.querySelector(".progression-artisanat");
+      if (sectionProg) sectionProg.style.display = "none";
+    }
+
+    if (!prefsActives.includes("filtres")) {
+      const barreFiltres = document.querySelector(".artisanat-filtres");
+      if (barreFiltres) barreFiltres.style.display = "none";
+    }
+
+    const stylePrefs = document.createElement("style");
+    let reglesCSS = "";
+
+    if (!prefsActives.includes("descriptions")) {
+      reglesCSS += ".artisanat-infos p { display: none !important; }\n";
+    }
+    if (!prefsActives.includes("details")) {
+      reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+    }
+
+    stylePrefs.textContent = reglesCSS;
+    document.head.appendChild(stylePrefs);
+  </script>
+  <script src="themes.js"></script>
+</body>
+</html>

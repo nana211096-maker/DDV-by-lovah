@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choisir mon thème - DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-theme">
+
+    <header class="entete-theme">
+       <button class="retour-accueil" onclick="window.location.href='accueil.html'">
+        ←
+    </button>
+        <h1>Mon univers magique</h1>
+    </header>
+
+    <main class="contenu-theme">
+
+        <p class="introduction-theme">
+            Choisis l'univers magique qui te ressemble !
+        </p>
+
+        <section class="liste-themes">
+
+    <div class="element-theme theme-actuel">
+        <div class="logo-theme">
+    <img src="images/logo-belle-endormie.png" alt="Belle endormie">
+</div>
+        <h2>Belle endormie</h2>
+        <button class="bouton-selection-theme" onclick="selectionnerTheme('belle-endormie')">
+    Sélectionner ce thème
+</button>
+    </div>
+
+    <div class="element-theme theme-indisponible">
+        <div class="logo-theme">
+    <img src="images/logo-terre-lions.png" alt="Terre des lions">
+</div>
+        <h2>Terre des lions</h2>
+        <span class="statut-a-venir">À venir</span>
+    </div>
+
+    <div class="element-theme theme-indisponible">
+        <div class="logo-theme">
+    <img src="images/logo-aloha-tropical.png" alt="Aloha Tropical">
+</div>
+        <h2>Aloha Tropical</h2>
+        <span class="statut-a-venir">À venir</span>
+    </div>
+
+</section>
+
+<div class="actions-theme">
+    <button onclick="window.enregistrerTheme()">Enregistrer mon thème</button>
+<button onclick="window.annulerTheme()">Annuler</button>
+</div>
+
+</main>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

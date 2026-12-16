@@ -1,0 +1,389 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+  font-family: Arial, sans-serif;
+  color: #594452;
+  min-height: 100vh;
+}
+
+/* Fond fixe compatible iPhone / Safari sans zoom */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+   left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("images/fond-rose.jpg") center center / cover no-repeat;
+  z-index: -1;
+}
+
+.retour-accueil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 10px auto 15px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #fc3945;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.retour-accueil::before {
+  content: "←";
+}
+
+
+.personnages-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+/* LES DEUX BARRES DE PROGRESSION */
+.progression-personnages {
+  width: 85%;
+  max-width: 650px;
+  margin: 15px auto 20px;
+  text-align: center;
+}
+
+.bloc-barre {
+  margin-bottom: 12px;
+}
+
+.barre-progression {
+  width: 100%;
+  height: 17px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #dead55;
+  border-radius: 20px;
+   overflow: hidden;
+}
+
+.progression {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #b98524,
+    #f5d477,
+    #fff4c2,
+    #d6a33d
+  );
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+.pourcentage {
+  font-family: "Candara", sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  color: #38233f;
+  margin: 5px 0 0 0;
+  text-align: left;
+  padding-left: 83px;
+}
+
+/* BARRE DE FILTRES DÉFILANTE */
+.personnages-filtres {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 15px;
+   scrollbar-width: none;
+}
+
+.personnages-filtres::-webkit-scrollbar {
+  display: none;
+}
+
+.personnages-filtres button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.75);
+  color: #fc3945;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.personnages-filtres button:hover,
+.personnages-filtres button.actif {
+  background: #d997b9;
+  color: #ffffff;
+}
+
+/* CARTE PERSONNAGE */
+.personnage-fiche {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 12px auto;
+  max-width: 380px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+}
+
+/* COLONNE GAUCHE : PHOTO + DÉBLOQUÉ + NIVEAU */
+.personnage-gauche {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 82px;
+  gap: 6px;
+}
+
+.personnage-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 12px;
+  background: #f9e6ef;
+  overflow: hidden;
+}
+
+.photo-personnage {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  }
+
+.personnage-obtenu {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #FC3945;
+  cursor: pointer;
+}
+
+.personnage-obtenu input[type="checkbox"] {
+  accent-color: #D6AD55;
+  cursor: pointer;
+}
+/* SÉLECTEUR DE NIVEAU D'AMITIÉ (0 à 10) */
+.niveau-controle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d997b9;
+  border-radius: 12px;
+  padding: 2px 6px;
+}
+
+.niveau-controle button {
+  background: #f9e6ef;
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #594452;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.niveau-controle button:hover {
+  background: #d997b9;
+  color: white;
+}
+
+.niveau-valeur {
+  font-size: 11px;
+  font-weight: bold;
+  color: #594452;
+  min-width: 36px;
+   text-align: center;
+}
+
+/* COLONNE DROITE : INFOS + HORAIRES + ACTIONS QUOTIDIENNES */
+.personnage-infos {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.personnage-infos h3 {
+  margin: 0 0 6px 0;
+  font-size: 17px;
+  color: #d6ad55;
+}
+.personnage-infos p {
+  margin: 3px 0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* BLOC ACTIONS DU JOUR (masqué au niveau 10) */
+.bloc-quotidien {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #d997b9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quotidien-ligne {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #594452;
+}
+
+.case-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.case-action input[type="checkbox"] {
+  accent-color: #ff7eb3;
+  cursor: pointer;
+}
+/* CASES CADEAUX 1, 2, 3 */
+.bloc-cadeaux {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.titre-cadeaux {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.case-cadeau {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.case-cadeau input {
+  display: none;
+}
+
+.case-cadeau span {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #8e7cc3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #2c1e38;
+  transition: all 0.2s ease;
+}
+.case-cadeau input:checked + span {
+  background-color: #ff7eb3;
+  border-color: #ff758c;
+  color: white;
+}
+/* SÉLECTEUR DE MÉTIER / RÔLE */
+.metier-ligne {
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #594452;
+}
+
+/* SÉLECTEUR DE MÉTIER / RÔLE */
+.metier-ligne {
+  margin: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #594452;
+}
+
+.select-metier {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #d997b9;
+  border-radius: 12px;
+  padding: 2px 22px 2px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  color: #594452;
+  background-color: #f9e6ef;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23fc3945' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  background-size: 8px 5px;
+  box-shadow: 0 1px 3px rgba(217, 151, 185, 0.25);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.select-metier:focus {
+  border-color: #fc3945;
+  background-color: #ffffff;
+}
+
+
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .personnages-container {
+    max-width: 100%;
+  }
+
+  .personnage-fiche {
+    gap: 9px;
+     padding: 10px;
+  }
+
+  .personnage-infos h3 {
+    font-size: 15px;
+  }
+
+    .personnage-infos p,
+  .metier-ligne {
+    font-size: 11px;
+  }
+
+}

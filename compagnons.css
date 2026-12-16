@@ -1,0 +1,322 @@
+ *{
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+  font-family: Arial, sans-serif;
+  color: #594452;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("images/fond-rose.jpg") center center / cover no-repeat;
+  z-index: -1;
+}
+
+.compagnons-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.compagnons-filtres {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.compagnons-filtres button {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #fc3945;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.compagnons-filtres button:hover {
+    background: #d997b9;
+}
+
+.compagnon-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 88%;
+    margin: 0 auto 7px;
+    padding: 3px 10px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(80, 40, 65, 0.10);
+}
+
+.compagnon-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+    background: #f9e6ef;
+    font-size: 30px;
+}
+
+.compagnon-infos {
+    flex: 1;
+    min-width: 0;
+}
+
+.compagnon-infos h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: #d6ad55;
+}
+
+.compagnon-infos p {
+    margin: 3px 0;
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.compagnon-obtenu {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px 8px;
+    }
+
+    .compagnons-container {
+        max-width: 100%;
+    }
+
+    .compagnon-card {
+        gap: 9px;
+        padding: 8px;
+    }
+
+    .compagnon-image {
+        width: 55px;
+        height: 55px;
+        font-size: 26px;
+    }
+
+    .compagnon-infos h2 {
+        font-size: 15px;
+    }
+
+    .compagnon-infos p {
+        font-size: 11px;
+    }
+}
+.entete-compagnons {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 20px;
+    padding-top: 25px;
+}
+
+.retour-accueil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 10px auto 15px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.retour-accueil::before {
+  content: "←";
+  font-size: 20px;
+  font-weight: bold;
+  color: #fc3945;
+  line-height: 1;
+}
+
+/* BARRE DE PROGRESSION DES COMPAGNONS */
+
+.progression-compagnons {
+    width: 85%;
+    max-width: 650px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.barre-progression {
+    width: 100%;
+    height: 17px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #d6ad55;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progression {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #b98524,
+        #f5d477,
+        #fff4c2,
+        #d6a33d
+    );
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.pourcentage {
+    font-family: "Candara", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #38233f;
+    margin-top: 8px;
+    text-align: left;
+    padding-left: 85px;
+}
+.compagnon-card label {
+    color: #FC3945;
+}
+.compagnon-card input[type="checkbox"] {
+    accent-color: #D6AD55;
+}
+.compagnon-card input[type="checkbox"] {
+    accent-color: #D6AD55;
+    color: #FFFFFF;
+}
+.photo-compagnon {
+  width: 60px !important;
+  height: 60px !important;
+  object-fit: contain !important;
+  margin-right: 12px;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+/* Ligne du bas avec Obtenu à gauche et Repas à droite */
+.ligne-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bloc-repas {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.titre-repas {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Style des petites cases numérotées 1, 2, 3... */
+.case-repas {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.case-repas input {
+  display: none;
+}
+
+.case-repas span {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #8e7cc3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #2c1e38;
+  transition: all 0.2s ease;
+}
+
+/* Couleur quand le repas est coché */
+.case-repas input:checked + span {
+  background-color: #ff7eb3;
+  border-color: #ff758c;
+  color: white;
+}
+.compagnons-filtres {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  justify-content: flex-start !important;
+  gap: 8px;
+  padding: 5px 10px;
+  scrollbar-width: none;
+}
+
+.compagnons-filtres::-webkit-scrollbar {
+  display: none;
+}
+
+.compagnons-filtres button {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+/* Remet le cadre blanc semi-transparent et aligne l'image à gauche du texte */
+.compagnon-fiche {
+  display: flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(5px);
+  border-radius: 16px !important;
+  padding: 12px !important;
+  margin: 12px auto !important;
+  max-width: 380px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+}
+
+.compagnon-infos {
+  flex: 1 !important;
+  text-align: left !important;
+}
+
+.compagnon-infos h3 {
+  margin: 0 0 6px 0 !important;
+  font-size: 17px !important;
+  color: #d6ad55 !important;
+}
+
+.compagnon-infos p {
+  margin: 3px 0 !important;
+  font-size: 12px !important;
+}

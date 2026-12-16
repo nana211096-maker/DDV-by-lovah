@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes DLC - DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-dlc">
+
+    <header class="entete-dlc">
+        <button class="retour-accueil" onclick="window.location.href='parametres.html'">←</button>
+        <h1>Mes DLC</h1>
+    </header>
+
+    <main class="contenu-dlc">
+
+
+        <section class="liste-dlc">
+
+            <label class="carte-dlc">
+                <input type="checkbox" checked disabled>
+                <span>
+                    <strong>Jeu de base</strong>
+                    <small>Toujours inclus dans l'application</small>
+                </span>
+            </label>
+
+            <label class="carte-dlc">
+                <input type="checkbox" name="dlc" value="rift-in-time">
+                <span><strong>A Rift in Time</strong></span>
+            </label>
+
+            <label class="carte-dlc">
+                <input type="checkbox" name="dlc" value="storybook-vale">
+                <span><strong>The Storybook Vale</strong></span>
+            </label>
+
+            <label class="carte-dlc">
+                <input type="checkbox" name="dlc" value="wishblossom-ranch">
+                <span><strong>Wishblossom Ranch</strong></span>
+            </label>
+
+            <label class="carte-dlc">
+          <input type="checkbox" name="dlc" value="honeyglow-woods">
+          <span><strong>Honeyglow Woods</strong></span>
+        </label>
+
+            <label class="carte-dlc">
+                <input type="checkbox" name="dlc" value="keepsake-sea">
+                <span><strong>The Keepsake Sea</strong></span>
+            </label>
+
+        </section>
+
+        <button class="bouton-enregistrer-dlc">Enregistrer mes choix</button>
+
+    </main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const casesDlc = document.querySelectorAll('input[name="dlc"]');
+    const bouton = document.querySelector(".bouton-enregistrer-dlc");
+
+    const sauvegarde = JSON.parse(localStorage.getItem("ddv-dlcs") || "[]");
+
+    casesDlc.forEach(function (caseDlc) {
+        caseDlc.checked = sauvegarde.includes(caseDlc.value);
+    });
+
+    bouton.addEventListener("click", function () {
+        const choix = [];
+
+        casesDlc.forEach(function (caseDlc) {
+            if (caseDlc.checked) {
+                choix.push(caseDlc.value);
+            }
+        });
+
+        localStorage.setItem("ddv-dlcs", JSON.stringify(choix));
+
+        alert("Tes choix de DLC ont bien été enregistrés !");
+    });
+
+});
+</script>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

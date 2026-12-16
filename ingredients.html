@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingrédients - DDV By Lovah</title>
+    <link rel="stylesheet" href="ingredients.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="ingredients-container">
+        <section class="progression-ingredients">
+            <div class="barre-progression">
+                <div class="progression" id="progression-ingredients"></div>
+            </div>
+
+            <p class="pourcentage" id="pourcentage-ingredients">
+                0 % complété
+            </p>
+        </section>
+
+            <div class="ingredients-filtres">
+        <button type="button" onclick="filtrer('tous')">Tous</button>
+        <button type="button" onclick="filtrer('non-obtenus')">Non obtenus</button>
+        <button type="button" onclick="filtrer('Légume')">Légume</button>
+        <button type="button" onclick="filtrer('Fruit')">Fruit</button>
+        <button type="button" onclick="filtrer('Céréale')">Céréale</button>
+        <button type="button" onclick="filtrer('Épice/Herbe')">Épice et herbe</button>
+        <button type="button" onclick="filtrer('Chez Rémy')">Chez Rémy</button>
+        <button type="button" onclick="filtrer('Protéine')">Protéine</button>
+        <button type="button" onclick="filtrer('Fruits de mer')">Fruit de mer</button>
+    </div>
+
+
+        <div id="liste-ingredients"></div>
+    </main>
+
+    <script>
+        const ingredients = [
+            {
+                nom: "Asperge",
+                image: "images/asperge.png",
+                categorie: "Légume",
+                biome: "Hauteurs Glacées",
+                obtention: "Pousse en 2h 15 min (2 arrosages, donne 3) — Graines : 150 pièces",
+                prix: 133,
+                energie: 42,
+                dlc: null
+            },
+            {
+                nom: "Aubergine",
+                image: "images/aubergine.png",
+                categorie: "Légume",
+                biome: "Hauteurs Glacées",
+                obtention: "Pousse en 3h (2 arrosages, donne 1) — Graines : 95 pièces",
+                prix: 308,
+                energie: 451,
+                dlc: null
+            },
+            {
+                nom: "Carotte",
+                image: "images/carotte.png",
+                categorie: "Légume",
+                biome: "Prairie Tranquille, Plateau Haute Couture, Marécage de la mode, Rivière du podium, Parcs du cachemire",
+                obtention: "Pousse en 15 min (1 arrosage, donne 1) — Graines : 10 pièces",
+                prix: 44,
+                energie: 57,
+                dlc: null
+            },
+            {
+                nom: "Citrouille",
+                image: "images/citrouille.png",
+                categorie: "Légume",
+                biome: "Terres Oubliées, Chutes du Miel, Champs des Rêves Bleus, Plaine des fées, Rivages de la coupe glacée",
+                obtention: "Pousse en 4h (2 arrosages, donne 1) — Graines : 275 pièces",
+                prix: 664,
+                energie: 187,
+                dlc: null
+            },
+            {
+                nom: "Concombre",
+                image: "images/concombre.png",
+                categorie: "Légume",
+                biome: "Hauteurs Glacées, Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Pousse en 1h 15 min (1 arrosage, donne 1) — Graines : 40 pièces",
+                prix: 159,
+                energie: 145,
+                dlc: null
+            },
+            {
+                nom: "Courgette",
+                image: "images/courgette.png",
+                categorie: "Légume",
+                biome: "Plateau Ensoleillé",
+                obtention: "Pousse en 40 min (2 arrosages, donne 2) — Graines : 30 pièces",
+                prix: 52,
+                energie: 48,
+                dlc: null
+            },
+            {
+                nom: "Laitue",
+                image: "images/laitue.png",
+                categorie: "Légume",
+                biome: "Prairie Tranquille, Plateau Haute Couture, Marécage de la mode, Rivière du podium, Parcs du cachemire",
+                obtention: "Pousse en 3 min (1 arrosage, donne 1) — Graines : 3 pièces",
+                prix: 8,
+                energie: 56,
+                dlc: null
+            },
+            {
+                nom: "Oignon",
+                image: "images/oignon.png",
+                categorie: "Légume",
+                biome: "Forêt du Courage, Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Pousse en 1h 15 min (3 arrosages, donne 1) — Graines : 50 pièces",
+                prix: 170,
+                energie: 146,
+                dlc: null
+            },
+            {
+                nom: "Okra",
+                image: "images/okra.png",
+                categorie: "Légume",
+                biome: "Bayou de la Confiance",
+                obtention: "Pousse en 2h (1 arrosage, donne 3) — Graines : 135 pièces",
+                prix: 114,
+                energie: 31,
+                dlc: null
+            },
+            {
+                nom: "Piment",
+                image: "images/piment.png",
+                categorie: "Légume",
+                biome: "Plateau Ensoleillé, Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 45 min (1 arrosage, donne 1) — Graines : 20 pièces",
+                prix: 78,
+                energie: 140,
+                dlc: null
+            },
+                        {
+                nom: "Poireau",
+                image: "images/poireau.png",
+                categorie: "Légume",
+                biome: "Terres Oubliées",
+                obtention: "Pousse en 2h (2 arrosages, donne 1) — Graines : 120 pièces",
+                prix: 309,
+                energie: 228,
+                dlc: null
+            },
+                        {
+                nom: "Poivron",
+                image: "images/poivron.png",
+                categorie: "Légume",
+                biome: "Forêt du Courage",
+                obtention: "Pousse en 15 min (1 arrosage, donne 1) — Graines : 12 pièces",
+                prix: 33,
+                energie: 79,
+                dlc: null
+            },
+            {
+                nom: "Pomme de terre",
+                image: "images/pomme-de-terre.png",
+                categorie: "Légume",
+                biome: "Terres Oubliées, Les Prés, La Promenade, Le Bosquet, Le Lagon, Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Pousse en 35 min (3 arrosages, donne 1) — Graines : 55 pièces",
+                prix: 126,
+                energie: 113,
+                dlc: null
+            },
+            {
+                nom: "Tomate",
+                image: "images/tomate.png",
+                categorie: "Légume",
+                biome: "Plage Enchantée, Les Prés, La Promenade, Le Bosquet, Le Lagon, Plateau Haute Couture, Champs des Rêves Bleus, Plaine des fées, Rivages de la coupe glacée",
+                obtention: "Pousse en 25 min (2 arrosages, donne 3) — Graines : 8 pièces",
+                prix: 22,
+                energie: 21,
+                dlc: null
+            },
+            {
+                nom: "Épinards",
+                image: "images/epinards.png",
+                categorie: "Légume",
+                biome: "Bayou de la Confiance, Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Pousse en 1h (2 arrosages, donne 3) — Graines : 45 pièces",
+                prix: 41,
+                energie: 60,
+                dlc: null
+            },
+            {
+                nom: "Banane",
+                image: "images/banane.png",
+                categorie: "Fruit",
+                biome: "Prairie Tranquille, Plage Enchantée",
+                obtention: "Pousse en 23 min (donne 3)",
+                prix: 29,
+                energie: 350,
+                dlc: null
+            },
+            {
+                nom: "Cerise",
+                image: "images/cerise.png",
+                categorie: "Fruit",
+                biome: "Hauteurs Glacées, Plateau Ensoleillé",
+                obtention: "Pousse en 33 min (donne 3)",
+                prix: 42,
+                energie: 500,
+                dlc: null
+            },
+            {
+                nom: "Citron",
+                image: "images/citron.png",
+                categorie: "Fruit",
+                biome: "Forêt du Courage, Bayou de la Confiance",
+                obtention: "Pousse en 27 min (donne 3)",
+                prix: 33,
+                energie: 400,
+                dlc: null
+            },
+            {
+                nom: "Framboise",
+                image: "images/framboise.png",
+                categorie: "Fruit",
+                biome: "Esplanade, Prairie Tranquille",
+                obtention: "Pousse en 17 min (donne 3)",
+                prix: 21,
+                energie: 250,
+                dlc: null
+            },
+            {
+                nom: "Fruit de Dreamlight",
+                image: "images/fruit-de-dreamlight.png",
+                categorie: "Fruit",
+                biome: "Plateau Ensoleillé, Terres Oubliées, Hauteurs Glacées, Bayou de la Confiance",
+                obtention: "Pousse en 24h (donne 3) — Quêtes de Simba niveau 7 et 10",
+                prix: 40,
+                energie: 500,
+                dlc: null
+            },
+            {
+                nom: "Fève de cacao",
+                image: "images/feve-de-cacao.png",
+                categorie: "Fruit",
+                biome: "Bayou de la Confiance, Plateau Ensoleillé",
+                obtention: "Pousse en 30 min (donne 3)",
+                prix: 38,
+                energie: 450,
+                dlc: null
+            },
+            {
+                nom: "Fève de cacao festive",
+                image: "images/feve-de-cacao-festive.png",
+                categorie: "Fruit",
+                biome: "Dreamlight Valley, Île de l'Éternité, Vallon des contes, Montagnes de Florespérance",
+                obtention: "Événement",
+                prix: 50,
+                energie: 100,
+                dlc: null
+            },
+            {
+                nom: "Grain de café",
+                image: "images/grain-de-cafe.png",
+                categorie: "Fruit",
+                biome: "Bayou de la Confiance",
+                obtention: "Pousse en 40 min (donne 3) — Quête de Stitch niveau 4",
+                prix: 36,
+                energie: 425,
+                dlc: null
+            },
+            {
+                nom: "Groseille",
+                image: "images/groseille.png",
+                categorie: "Fruit",
+                biome: "Hauteurs Glacées, Terres Oubliées",
+                obtention: "Pousse en 40 min (donne 3)",
+                prix: 50,
+                energie: 600,
+                dlc: null
+            },
+            {
+                nom: "Myrtille",
+                image: "images/myrtille.png",
+                categorie: "Fruit",
+                biome: "Forêt du Courage, Plage Enchantée",
+                obtention: "Pousse en 23 min (donne 3)",
+                prix: 29,
+                energie: 350,
+                dlc: null
+            },
+            {
+                nom: "Noix de coco",
+                image: "images/noix-de-coco.png",
+                categorie: "Fruit",
+                biome: "Plage Enchantée",
+                obtention: "Pousse en 33 min (donne 3)",
+                prix: 42,
+                energie: 500,
+                dlc: null
+            },
+            {
+                nom: "Pomme",
+                image: "images/pomme.png",
+                categorie: "Fruit",
+                biome: "Terres Oubliées, Esplanade",
+                obtention: "Pousse en 20 min (donne 3)",
+                prix: 25,
+                energie: 300,
+                dlc: null
+            },
+            {
+                nom: "Blé",
+                image: "images/ble.png",
+                categorie: "Céréale",
+                biome: "Prairie Tranquille, Les Quais, La Cour, Le Belvédère, Les Ruines, Reliure, Highlands du Ranch, Combe du fouilleur, Sommet argenté, Voie des souhaits, Ranch de Florespérance",
+                obtention: "Pousse en 1 min (1 arrosage, donne 2) — Graines : 1 pièce",
+                prix: 2,
+                energie: 19,
+                dlc: null
+            },
+            {
+                nom: "Canne à sucre",
+                image: "images/canne-a-sucre.png",
+                categorie: "Céréale",
+                biome: "Plage Enchantée, Highlands du Ranch, Combe du fouilleur, Sommet argenté, Voie des souhaits, Ranch de Florespérance",
+                obtention: "Pousse en 7 min (1 arrosage, donne 1) — Graines : 5 pièces",
+                prix: 19,
+                energie: 46,
+                dlc: null
+            },
+            {
+                nom: "Colza",
+                image: "images/colza.png",
+                categorie: "Céréale",
+                biome: "Forêt du Courage, Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Pousse en 35 min (4 arrosages, donne 1) — Graines : 25 pièces",
+                prix: 109,
+                energie: 59,
+                dlc: null
+            },
+            {
+                nom: "Maïs",
+                image: "images/mais.png",
+                categorie: "Céréale",
+                biome: "Plage Enchantée, Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 12 min (1 arrosage, donne 2) — Graines : 15 pièces",
+                prix: 16,
+                energie: 30,
+                dlc: null
+            },
+            {
+                nom: "Riz",
+                image: "images/riz.png",
+                categorie: "Céréale",
+                biome: "Bayou de la Confiance, Reliure",
+                obtention: "Pousse en 50 min (1 arrosage, donne 2) — Graines : 35 pièces",
+                prix: 61,
+                energie: 59,
+                dlc: null
+            },
+            {
+                nom: "Soja",
+                image: "images/soja.png",
+                categorie: "Céréale",
+                biome: "Plateau Ensoleillé",
+                obtention: "Pousse en 90 min (2 arrosages, donne 3) — Graines : 60 pièces",
+                prix: 69,
+                energie: 58,
+                dlc: null
+            },
+            {
+                nom: "Beurre",
+                image: "images/beurre.png",
+                categorie: "Chez Rémy",
+                biome: "Chez Rémy",
+                obtention: "Acheté Chez Rémy (190 pièces)",
+                prix: 190,
+                energie: 285,
+                dlc: null
+            },
+            {
+                nom: "Cacahuète",
+                image: "images/cacahuete.png",
+                categorie: "Chez Rémy",
+                biome: "Chez Rémy",
+                obtention: "Acheté Chez Rémy (200 pièces)",
+                prix: 200,
+                energie: 300,
+                dlc: null
+            },
+            {
+                nom: "Fromage",
+                image: "images/fromage.png",
+                categorie: "Chez Rémy",
+                biome: "Chez Rémy",
+                obtention: "Acheté Chez Rémy (180 pièces)",
+                prix: 180,
+                energie: 270,
+                dlc: null
+            },
+            {
+                nom: "Glace pilée",
+                image: "images/glace-pilee.png",
+                categorie: "Chez Rémy",
+                biome: "Chez Rémy",
+                obtention: "Acheté Chez Rémy (150 pièces)",
+                prix: 150,
+                energie: 225,
+                dlc: null
+            },
+            {
+                nom: "Lait",
+                image: "images/lait.png",
+                categorie: "Chez Rémy",
+                biome: "Chez Rémy",
+                obtention: "Acheté Chez Rémy (230 pièces)",
+                prix: 230,
+                energie: 345,
+                dlc: null
+            },
+            {
+                nom: "Œuf",
+                image: "images/oeuf.png",
+                categorie: "Chez Rémy",
+                biome: "Chez Rémy",
+                obtention: "Acheté Chez Rémy (220 pièces)",
+                prix: 220,
+                energie: 330,
+                dlc: null
+            },
+            {
+                nom: "Ail",
+                image: "images/ail.png",
+                categorie: "Épices et Herbes",
+                biome: "Forêt du Courage, Le Bosquet, Le Lagon, Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique, Arpents ronfleuris, Mornelande",
+                obtention: "Cueillette au sol",
+                prix: 60,
+                energie: 135,
+                dlc: null
+            },
+            {
+                nom: "Basilic",
+                image: "images/basilic.png",
+                categorie: "Épices et Herbes",
+                biome: "Prairie Tranquille",
+                obtention: "Cueillette au sol",
+                prix: 25,
+                energie: 100,
+                dlc: null
+            },
+            {
+                nom: "Champignon",
+                image: "images/champignon.png",
+                categorie: "Épices et Herbes",
+                biome: "Bayou de la Confiance, Prairie Tranquille, Plateau Ensoleillé",
+                obtention: "Cueillette au sol",
+                prix: 30,
+                energie: 105,
+                dlc: null
+            },
+            {
+                nom: "Feuilles de thé au chrysanthème",
+                image: "images/feuilles-de-the-au-chrysantheme.png",
+                categorie: "Épices et Herbes",
+                biome: "Dreamlight Valley",
+                obtention: "Stand de thé de Mulan",
+                prix: 25,
+                energie: 0,
+                dlc: null
+            },
+            {
+                nom: "Feuilles de thé au jasmin",
+                image: "images/feuilles-de-the-au-jasmin.png",
+                categorie: "Épices et Herbes",
+                biome: "Dreamlight Valley",
+                obtention: "Stand de thé de Mulan",
+                prix: 25,
+                energie: 0,
+                dlc: null
+            },
+            {
+                nom: "Feuilles de thé oolong",
+                image: "images/feuilles-de-the-oolong.png",
+                categorie: "Épices et Herbes",
+                biome: "Dreamlight Valley",
+                obtention: "Stand de thé de Mulan",
+                prix: 25,
+                energie: 0,
+                dlc: null
+            },
+            {
+                nom: "Gingembre",
+                image: "images/gingembre.png",
+                categorie: "Épices et Herbes",
+                biome: "Terres Oubliées",
+                obtention: "Cueillette au sol",
+                prix: 100,
+                energie: 175,
+                dlc: null
+            },
+            {
+                nom: "Menthe",
+                image: "images/menthe.png",
+                categorie: "Épices et Herbes",
+                biome: "Hauteurs Glacées",
+                obtention: "Cueillette au sol",
+                prix: 80,
+                energie: 155,
+                dlc: null
+            },
+            {
+                nom: "Origan",
+                image: "images/origan.png",
+                categorie: "Épices et Herbes",
+                biome: "Esplanade",
+                obtention: "Cueillette au sol",
+                prix: 20,
+                energie: 95,
+                dlc: null
+            },
+            {
+                nom: "Vanille",
+                image: "images/vanille.png",
+                categorie: "Épices et Herbes",
+                biome: "Plateau Ensoleillé, Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette au sol",
+                prix: 60,
+                energie: 135,
+                dlc: null
+            },
+            {
+                nom: "Huître",
+                image: "images/huitre.png",
+                categorie: "Fruits de mer",
+                biome: "Plage Enchantée",
+                obtention: "Cueillette sur le sable",
+                prix: 250,
+                energie: 250,
+                dlc: null
+            },
+            {
+                nom: "Palourde",
+                image: "images/palourde.png",
+                categorie: "Fruits de mer",
+                biome: "Plage Enchantée",
+                obtention: "Cueillette sur le sable",
+                prix: 45,
+                energie: 120,
+                dlc: null
+            },
+            {
+                nom: "Pétoncle",
+                image: "images/petoncle.png",
+                categorie: "Fruits de mer",
+                biome: "Plage Enchantée",
+                obtention: "Cueillette sur le sable",
+                prix: 50,
+                energie: 125,
+                dlc: null
+            },
+            {
+                nom: "Bambou",
+                image: "images/bambou.png",
+                categorie: "Légume",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Cueillette au sol",
+                prix: 140,
+                energie: 155,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Brocoli",
+                image: "images/brocoli.png",
+                categorie: "Légume",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 40 min (donne 1) — Graines : 60 pièces",
+                prix: 152,
+                energie: 73,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chou",
+                image: "images/chou.png",
+                categorie: "Légume",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Pousse en 1h (donne 1) — Graines : 150 pièces",
+                prix: 256,
+                energie: 142,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Céleri",
+                image: "images/celeri.png",
+                categorie: "Légume",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Pousse en 10 min (donne 1) — Graines : 20 pièces",
+                prix: 65,
+                energie: 60,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Haricots",
+                image: "images/haricots.png",
+                categorie: "Légume",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 1h (donne 3) — Graines : 50 pièces",
+                prix: 49,
+                energie: 41,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Igname",
+                image: "images/igname.png",
+                categorie: "Légume",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Pousse en 15 min (donne 1) — Graines : 15 pièces",
+                prix: 36,
+                energie: 83,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Lentilles corail",
+                image: "images/lentilles-corail.png",
+                categorie: "Légume",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Pousse en 2h (donne 3) — Graines : 250 pièces",
+                prix: 156,
+                energie: 37,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Navet",
+                image: "images/navet.png",
+                categorie: "Légume",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Pousse en 4h (donne 2) — Graines : 100 pièces",
+                prix: 187,
+                energie: 263,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Yuccarina",
+                image: "images/yuccarina.png",
+                categorie: "Légume",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 1h 15 min (donne 2) — Graines : 70 pièces",
+                prix: 112,
+                energie: 46,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Amandes",
+                image: "images/amandes.png",
+                categorie: "Fruit",
+                biome: "Les Prés, La Promenade, Le Bosquet",
+                obtention: "Pousse en 50 min (donne 2)",
+                prix: 42,
+                energie: 500,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Ananas",
+                image: "images/ananas.png",
+                categorie: "Fruit",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon",
+                obtention: "Pousse en 3h (donne 1) — Graines : 200 pièces",
+                prix: 532,
+                energie: 168,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Cactibaies",
+                image: "images/cactibaies.png",
+                categorie: "Fruit",
+                biome: "L'Oasis, La Lisière",
+                obtention: "Pousse en 45 min (donne 2)",
+                prix: 34,
+                energie: 400,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Dattes",
+                image: "images/dattes.png",
+                categorie: "Fruit",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 55 min (donne 3)",
+                prix: 29,
+                energie: 350,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fantasmangue",
+                image: "images/fantasmangue.png",
+                categorie: "Fruit",
+                biome: "Le Bosquet, Le Lagon",
+                obtention: "Pousse en 1h (donne 2)",
+                prix: 50,
+                energie: 600,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Figues cosmiques",
+                image: "images/figues-cosmiques.png",
+                categorie: "Fruit",
+                biome: "Les Quais, Le Belvédère, Les Ruines, La Cour",
+                obtention: "Pousse en 25 min (donne 2) — Graines : 10 pièces",
+                prix: 22,
+                energie: 52,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fraise",
+                image: "images/fraise.png",
+                categorie: "Fruit",
+                biome: "Les Quais, Le Belvédère, Les Ruines",
+                obtention: "Pousse en 30 min (donne 2)",
+                prix: 23,
+                energie: 275,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Melon",
+                image: "images/melon.png",
+                categorie: "Fruit",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Pousse en 30 min (donne 1) — Graines : 40 pièces",
+                prix: 93,
+                energie: 88,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Poires nichées",
+                image: "images/poires-nichees.png",
+                categorie: "Fruit",
+                biome: "Le Belvédère, Les Ruines",
+                obtention: "Pousse en 35 min (donne 2)",
+                prix: 25,
+                energie: 300,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Raisin",
+                image: "images/raisin.png",
+                categorie: "Fruit",
+                biome: "Les Quais, Le Belvédère, Les Ruines, La Cour",
+                obtention: "Pousse en 20 min (donne 3) — Graines : 5 pièces",
+                prix: 9,
+                energie: 21,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Agave",
+                image: "images/agave.png",
+                categorie: "Épices et Herbes",
+                biome: "Les Plaines, Le Désert, L'Oasis, La Lisière",
+                obtention: "Cueillette au sol",
+                prix: 25,
+                energie: 100,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Cannelle",
+                image: "images/cannelle.png",
+                categorie: "Épices et Herbes",
+                biome: "Les Prés, La Promenade, Le Bosquet, Le Lagon, Reliure",
+                obtention: "Cueillette au sol",
+                prix: 30,
+                energie: 155,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Cumin",
+                image: "images/cumin.png",
+                categorie: "Épices et Herbes",
+                biome: "Les Quais, La Cour, Le Belvédère, Les Ruines",
+                obtention: "Cueillette au sol",
+                prix: 15,
+                energie: 90,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Majesthé",
+                image: "images/majesthe.png",
+                categorie: "Épices et Herbes",
+                biome: "Le Belvédère, Les Ruines",
+                obtention: "Cueillette au sol",
+                prix: 30,
+                energie: 105,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Paprika",
+                image: "images/paprika.png",
+                categorie: "Épices et Herbes",
+                biome: "L'Oasis, La Lisière",
+                obtention: "Cueillette au sol",
+                prix: 50,
+                energie: 125,
+                dlc: "rift-in-time"
+            },
+                        {
+                nom: "Gibier",
+                image: "images/gibier.png",
+                categorie: "Protéine",
+                biome: "Stand de Gaston",
+                obtention: "Acheté au Stand de Gaston",
+                prix: 1000,
+                energie: 250,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Porc",
+                image: "images/porc.png",
+                categorie: "Protéine",
+                biome: "Stand de Gaston",
+                obtention: "Acheté au Stand de Gaston",
+                prix: 250,
+                energie: 250,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Volaille",
+                image: "images/volaille.png",
+                categorie: "Protéine",
+                biome: "Stand de Gaston",
+                obtention: "Acheté au Stand de Gaston",
+                prix: 500,
+                energie: 250,
+                dlc: "rift-in-time"
+            },
+            // --- MONTAGNES DE FLORESPÉRANCE (12 éléments) ---
+            {
+                nom: "Betterave",
+                image: "images/betterave.png",
+                categorie: "Légume",
+                biome: "Ranch de Florespérance, Voie des souhaits",
+                obtention: "Graines (10 pièces)",
+                prix: 21,
+                energie: 56,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Chou frisé écarlate",
+                image: "images/chou-frise-ecarlate.png",
+                categorie: "Légume",
+                biome: "Ranch de Florespérance, Voie des souhaits",
+                obtention: "Graines (15 pièces)",
+                prix: 29,
+                energie: 69,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Carambole",
+                image: "images/carambole.png",
+                categorie: "Fruit",
+                biome: "Chutes du Miel, Plaine des fées, Rivages de la coupe glacée",
+                obtention: "Cueillette",
+                prix: 40,
+                energie: 450,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Fruit sucette",
+                image: "images/fruit-sucette.png",
+                categorie: "Fruit",
+                biome: "Rivages de la coupe glacée",
+                obtention: "Cueillette",
+                prix: 115,
+                energie: 73,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Grains de café chocolat foncé",
+                image: "images/grains-de-cafe-chocolat-fonce.png",
+                categorie: "Fruit",
+                biome: "Ranch de Florespérance, Voie des souhaits",
+                obtention: "Cueillette",
+                prix: 66,
+                energie: 33,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Groseilles rouges",
+                image: "images/groseilles-rouges.png",
+                categorie: "Fruit",
+                biome: "Highlands du Ranch, Voie des souhaits, Combe du fouilleur, Ranch de Florespérance, Sommet argenté",
+                obtention: "Cueillette",
+                prix: 33,
+                energie: 350,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Pêche à aiguilles",
+                image: "images/peche-a-aiguilles.png",
+                categorie: "Fruit",
+                biome: "Plateau Haute Couture, Marécage de la mode, Parcs du cachemire, Rivière du podium",
+                obtention: "Cueillette",
+                prix: 38,
+                energie: 400,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Blé khorasan féerique",
+                image: "images/ble-khorasan-feerique.png",
+                categorie: "Céréale",
+                biome: "Rivages de la coupe glacée",
+                obtention: "Agriculture",
+                prix: 107,
+                energie: 28,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Orge perlé",
+                image: "images/orge-perle.png",
+                categorie: "Céréale",
+                biome: "Ranch de Florespérance, Voie des souhaits",
+                obtention: "Agriculture",
+                prix: 45,
+                energie: 39,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Aneth",
+                image: "images/aneth.png",
+                categorie: "Épice/Herbe",
+                biome: "Ranch de Florespérance, Voie des souhaits, Combe du fouilleur, Sommet argenté, Highlands du Ranch",
+                obtention: "Cueillette",
+                prix: 40,
+                energie: 115,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Champignon bouton",
+                image: "images/champignon-bouton.png",
+                categorie: "Épice/Herbe",
+                biome: "Rivière du podium, Marécage de la mode, Parcs du cachemire, Plateau Haute Couture",
+                obtention: "Cueillette",
+                prix: 60,
+                energie: 135,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Paillettes féeriques",
+                image: "images/paillettes-feeriques.png",
+                categorie: "Épice/Herbe",
+                biome: "Rivages de la coupe glacée, Chutes du Miel, Plaine des fées, Champs des Rêves Bleus",
+                obtention: "Cueillette",
+                prix: 80,
+                energie: 155,
+                dlc: "wishblossom-ranch"
+            },
+            // --- VALLON DES CONTES (13 premiers éléments) ---
+            {
+                nom: "Chou de Bruxelles",
+                image: "images/chou-de-bruxelles.png",
+                categorie: "Légume",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Agriculture (4 par récolte, 30min)",
+                prix: 30,
+                energie: 400,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Chou-fleur",
+                image: "images/chou-fleur.png",
+                categorie: "Légume",
+                biome: "Reliure",
+                obtention: "Graines (10 pièces, 10min)",
+                prix: 25,
+                energie: 72,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Courgerond",
+                image: "images/courgerond.png",
+                categorie: "Légume",
+                biome: "Reliure",
+                obtention: "Graines (20 pièces, 30min)",
+                prix: 41,
+                energie: 32,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Haricots verts",
+                image: "images/haricots-verts.png",
+                categorie: "Légume",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Graines (250 pièces, 4h)",
+                prix: 209,
+                energie: 59,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Porcinis",
+                image: "images/porcinis.png",
+                categorie: "Légume",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Cueillette",
+                prix: 55,
+                energie: 130,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Radicchio",
+                image: "images/radicchio.png",
+                categorie: "Légume",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Agriculture (1h)",
+                prix: 127,
+                energie: 186,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Radis",
+                image: "images/radis.png",
+                categorie: "Légume",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Graines (100 pièces, 1h 45min)",
+                prix: 133,
+                energie: 97,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Baies acidulées",
+                image: "images/baies-acidulees.png",
+                categorie: "Fruit",
+                biome: "Reliure",
+                obtention: "Cueillette (3 par récolte, 30min)",
+                prix: 40,
+                energie: 400,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Caviar vert",
+                image: "images/caviar-vert.png",
+                categorie: "Fruit",
+                biome: "Reliure",
+                obtention: "Pêche hors des cercles",
+                prix: 20,
+                energie: 25,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Fraises spirales",
+                image: "images/fraises-spirales.png",
+                categorie: "Fruit",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Cueillette (3 par récolte, 40min)",
+                prix: 50,
+                energie: 500,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Kaki",
+                image: "images/kaki.png",
+                categorie: "Fruit",
+                biome: "Reliure",
+                obtention: "Cueillette (4 par récolte, 25min)",
+                prix: 25,
+                energie: 300,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Melon miel",
+                image: "images/melon-miel.png",
+                categorie: "Fruit",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette (1 par récolte, 45min)",
+                prix: 125,
+                energie: 123,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Physalis",
+                image: "images/physalis.png",
+                categorie: "Fruit",
+                biome: "Reliure",
+                obtention: "Trouvé en cueillant",
+                prix: 55,
+                energie: 130,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Pomme d'or",
+                image: "images/pomme-d-or.png",
+                categorie: "Fruit",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Acheté au stand de Dingo (niveau 2)",
+                prix: 110,
+                energie: 250,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Rhubarbe",
+                image: "images/rhubarbe.png",
+                categorie: "Fruit",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Graines (200 pièces, 3h)",
+                prix: 229,
+                energie: 145,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Avoine",
+                image: "images/avoine.png",
+                categorie: "Céréale",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Graines (150 pièces, 2h)",
+                prix: 99,
+                energie: 100,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Grain élyséen",
+                image: "images/grain-elyseen.png",
+                categorie: "Céréale",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Agriculture",
+                prix: 130,
+                energie: 50,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Orge",
+                image: "images/orge.png",
+                categorie: "Céréale",
+                biome: "Reliure",
+                obtention: "Graines (15 pièces, 15min)",
+                prix: 15,
+                energie: 19,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Seigle féerique",
+                image: "images/seigle-feerique.png",
+                categorie: "Céréale",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Graines (60 pièces, 1h 15min)",
+                prix: 62,
+                energie: 48,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Ambroisie",
+                image: "images/ambroisie.png",
+                categorie: "Épice/Herbe",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette",
+                prix: 70,
+                energie: 350,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Cristal de sel",
+                image: "images/cristal-de-sel.png",
+                categorie: "Épice/Herbe",
+                biome: "Bois sauvages, Chutes de la Théière, Forteresse tombée, Marais du Haricot magique",
+                obtention: "Pêche hors des cercles",
+                prix: 20,
+                energie: 25,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Noix de muscade",
+                image: "images/noix-de-muscade.png",
+                categorie: "Épice/Herbe",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette (3 par récolte, 35min)",
+                prix: 45,
+                energie: 450,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Poivre noir",
+                image: "images/poivre-noir.png",
+                categorie: "Épice/Herbe",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette (1 par récolte, 1h 30m)",
+                prix: 83,
+                energie: 33,
+                dlc: "storybook-vale"
+            },
+
+            {
+                nom: "Épice foudroyante",
+                image: "images/epice-foudroyante.png",
+                categorie: "Épice/Herbe",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette",
+                prix: 65,
+                energie: 140,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Escargot trompette",
+                image: "images/escargot-trompette.png",
+                categorie: "Fruits de mer",
+                biome: "Reliure",
+                obtention: "Cueillette / Pêche",
+                prix: 60,
+                energie: 135,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Feta feuillet",
+                image: "images/feta-feuillet.png",
+                categorie: "Protéine",
+                biome: "Reliure",
+                obtention: "Acheté (150 pièces)",
+                prix: 75,
+                energie: 100,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Graines de chia",
+                image: "images/graines-de-chia.png",
+                categorie: "Protéine",
+                biome: "Reliure",
+                obtention: "Graines (5 pièces, 5min)",
+                prix: 6,
+                energie: 19,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Olives",
+                image: "images/olives.png",
+                categorie: "Protéine",
+                biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
+                obtention: "Cueillette (4 par récolte, 30min)",
+                prix: 35,
+                energie: 350,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Yaourt nature",
+                image: "images/yaourt-nature.png",
+                categorie: "Protéine",
+                biome: "Vallon des contes",
+                obtention: "Acheté",
+                prix: 120,
+                energie: 300,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Œufs d'oiseau-pelle",
+                image: "images/oeufs-d-oiseau-pelle.png",
+                categorie: "Protéine",
+                biome: "Reliure",
+                obtention: "Acheté (160 pièces)",
+                prix: 80,
+                energie: 200,
+                dlc: "storybook-vale"
+            },
+                        // --- BOIS DE LUMIEL (7 éléments) ---
+            {
+                nom: "Panais",
+                image: "images/panais.png",
+                categorie: "Légume",
+                biome: "Arpents ronfleuris",
+                obtention: "Graines (25 pièces, 5 min)",
+                prix: 33,
+                energie: 60,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Pâtisson doré",
+                image: "images/patisson-dore.png",
+                categorie: "Légume",
+                biome: "Arpents ronfleuris",
+                obtention: "Graines (50 pièces, 20 min, 2 par récolte)",
+                prix: 25,
+                energie: 300,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Baie de genièvre",
+                image: "images/baie-de-genievre.png",
+                categorie: "Fruit",
+                biome: "Bosquet du Bravecœur, Mornelande",
+                obtention: "Cueillette (4 par récolte, 25 min)",
+                prix: 25,
+                energie: 300,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Châtaigne",
+                image: "images/chataigne.png",
+                categorie: "Fruit",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette (3 par récolte, 30 min)",
+                prix: 48,
+                energie: 400,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Cosses de bourgeon-bouffi",
+                image: "images/cosses-de-bourgeon-bouffi.png",
+                categorie: "Fruit",
+                biome: "Arpents ronfleuris",
+                obtention: "Graines (150 pièces, 40 min, 3 par récolte)",
+                prix: 80,
+                energie: 24,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Truffe",
+                image: "images/truffe.png",
+                categorie: "Épice/Herbe",
+                biome: "Bois de Lumiel",
+                obtention: "Cueillette",
+                prix: 80,
+                energie: 155,
+                dlc: "honeyglow-woods"
+            },
+            {
+                nom: "Résine d'arbre",
+                image: "images/resine-d-arbre.png",
+                categorie: "Protéine",
+                biome: "Bois de Lumiel",
+                obtention: "Trouvé en creusant",
+                prix: 20,
+                energie: 75,
+                dlc: "honeyglow-woods"
+            },
+            // --- MER DES SOUVENIRS (12 éléments) ---
+            {
+                nom: "Avocat de Dreamlight",
+                image: "images/avocat-de-dreamlight.png",
+                categorie: "Légume",
+                biome: "Poste du colporteur, Forteresse infernale",
+                obtention: "Agriculture (1 par récolte, 5 min)",
+                prix: 32,
+                energie: 59,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Bonbon gélifié",
+                image: "images/bonbon-gelifie.png",
+                categorie: "Légume",
+                biome: "Fjord givré, Quai d'eau douce, Sommet du sablé, Place de la menthe poivrée",
+                obtention: "Agriculture",
+                prix: 120,
+                energie: 55,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Courge de sirène",
+                image: "images/courge-de-sirene.png",
+                categorie: "Légume",
+                biome: "Grand jardin, Place d'eau salée",
+                obtention: "Agriculture (1 par récolte, 40 min)",
+                prix: 285,
+                energie: 70,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Cœur de palmier sucré",
+                image: "images/coeur-de-palmier-sucre.png",
+                categorie: "Légume",
+                biome: "Poste du colporteur, Forteresse infernale",
+                obtention: "Agriculture (2 par récolte, 10 min)",
+                prix: 35,
+                energie: 31,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Lierre magique",
+                image: "images/lierre-magique.png",
+                categorie: "Légume",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                obtention: "Cueillette",
+                prix: 140,
+                energie: 75,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Maïs sucré",
+                image: "images/mais-sucre.png",
+                categorie: "Légume",
+                biome: "Sommet du sablé, Place de la menthe poivrée",
+                obtention: "Agriculture (1 par récolte, 20 min)",
+                prix: 145,
+                energie: 60,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Taro du crépuscule",
+                image: "images/taro-du-crepuscule.png",
+                categorie: "Légume",
+                biome: "Grand jardin, Place d'eau salée",
+                obtention: "Agriculture (2 par récolte, 50 min)",
+                prix: 158,
+                energie: 82,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Baie d'érable",
+                image: "images/baie-d-erable.png",
+                categorie: "Fruit",
+                biome: "Fjord givré, Quai d'eau douce, Sommet du sablé, Place de la menthe poivrée",
+                obtention: "Cueillette (2 par récolte, 25 min)",
+                prix: 38,
+                energie: 400,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Grenade",
+                image: "images/grenade.png",
+                categorie: "Fruit",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                obtention: "Cueillette (2 par récolte, 30 min)",
+                prix: 40,
+                energie: 450,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Litchi",
+                image: "images/litchi.png",
+                categorie: "Fruit",
+                biome: "Forteresse infernale, Poste du colporteur, Golfe du galion, Baie des bernacles",
+                obtention: "Cueillette (2 par récolte, 20 min)",
+                prix: 33,
+                energie: 350,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Paille à poudre acidulée",
+                image: "images/paille-a-poudre-acidulee.png",
+                categorie: "Céréale",
+                biome: "Sommet du sablé, Place de la menthe poivrée",
+                obtention: "Agriculture (2 par récolte, 30 min)",
+                prix: 103,
+                energie: 45,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Hibiscus lumineux",
+                image: "images/hibiscus-lumineux.png",
+                categorie: "Épice/Herbe",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                obtention: "Cueillette",
+                prix: 100,
+                energie: 35,
+                dlc: "keepsake-sea"
+            }
+        ];
+
+        const liste = document.getElementById("liste-ingredients");
+
+        // 1. Récupère les DLC cochés dans dlc.html
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        // 2. Garde uniquement les ingrédients du jeu de base + ceux des DLC cochés
+        function getIngredientsDisponibles() {
+            return ingredients.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+        }
+
+        // 3. Met à jour la barre de progression en haut
+        function mettreAJourProgression() {
+            const disponibles = getIngredientsDisponibles();
+            const total = disponibles.length;
+            let obtenus = 0;
+
+            disponibles.forEach(item => {
+                const indexReel = ingredients.indexOf(item);
+                if (localStorage.getItem("ddv-ingredient-" + indexReel) === "true") {
+                    obtenus++;
+                }
+            });
+
+            const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+            const barre = document.getElementById("progression-ingredients");
+            const texte = document.getElementById("pourcentage-ingredients");
+
+            if (barre) barre.style.width = pourcentage + "%";
+            if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+        }
+
+                let filtreActuel = "tous";
+
+        function afficherIngredients(filtre = "tous") {
+            filtreActuel = filtre;
+            liste.innerHTML = "";
+            const disponibles = getIngredientsDisponibles();
+
+            disponibles.forEach(item => {
+                const index = ingredients.indexOf(item);
+                const obtenu = localStorage.getItem("ddv-ingredient-" + index) === "true";
+                const stock = parseInt(localStorage.getItem("ddv-ingredient-stock-" + index)) || 0;
+
+                // Gestion des filtres
+                if (filtre === "non-obtenus") {
+                    if (obtenu) return;
+                } else if (filtre !== "tous") {
+                    if (item.categorie !== filtre) return;
+                }
+
+                const fiche = document.createElement("div");
+                fiche.className = "ingredient-fiche";
+                fiche.innerHTML =
+                    '<div class="ingredient-image">' +
+                        '<img src="' + item.image + '" alt="' + item.nom + '" class="photo-ingredient">' +
+                    '</div>' +
+                    '<div class="ingredient-infos">' +
+                        '<h3>' + item.nom + '</h3>' +
+                        '<p><strong>Catégorie :</strong> ' + item.categorie + '</p>' +
+                        '<p><strong>Biome :</strong> ' + item.biome + '</p>' +
+                        '<p><strong>Obtention :</strong> ' + item.obtention + '</p>' +
+                        '<p><strong>Vente :</strong> ' + item.prix + ' pièces</p>' +
+                        '<p><strong>Énergie :</strong> +' + item.energie + '</p>' +
+                        '<div class="ligne-actions">' +
+                            '<label class="ingredient-obtenu">' +
+                                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                                ' Obtenu' +
+                            '</label>' +
+                            '<div class="bloc-inventaire">' +
+                                '<span class="titre-inventaire">Stock :</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', -1)">-</button>' +
+                                '<span class="valeur-stock" id="stock-' + index + '">' + stock + '</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', 1)">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                liste.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        function modifierStock(index, variation) {
+            const cle = "ddv-ingredient-stock-" + index;
+            let actuel = parseInt(localStorage.getItem(cle)) || 0;
+            actuel = Math.max(0, actuel + variation);
+            localStorage.setItem(cle, actuel);
+
+            const affichage = document.getElementById("stock-" + index);
+            if (affichage) affichage.textContent = actuel;
+        }
+
+        function enregistrer(index, coche) {
+            localStorage.setItem("ddv-ingredient-" + index, coche);
+            mettreAJourProgression();
+
+            // Actualise l'affichage si le filtre "non-obtenus" est actif
+            if (filtreActuel === "non-obtenus") {
+                afficherIngredients("non-obtenus");
+            }
+        }
+
+        function filtrer(filtre) {
+            // Met en surbrillance le bouton actif
+            document.querySelectorAll(".ingredients-filtres button").forEach(btn => {
+                btn.classList.toggle("actif", btn.getAttribute("onclick") === `filtrer('${filtre}')`);
+            });
+            afficherIngredients(filtre);
+        }
+
+        afficherIngredients();
+
+        // Application des préférences d'affichage (preferences.html)
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-ingredients");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".ingredients-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+        }
+
+        const stylePrefs = document.createElement("style");
+        let reglesCSS = "";
+
+        if (!prefsActives.includes("images")) {
+            reglesCSS += ".ingredient-image { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("descriptions")) {
+            reglesCSS += ".ingredient-infos p { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("details")) {
+            reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+        }
+
+        stylePrefs.textContent = reglesCSS;
+        document.head.appendChild(stylePrefs);
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

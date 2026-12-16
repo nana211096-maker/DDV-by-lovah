@@ -1,0 +1,25 @@
+{
+  "name": "DDV By Lovah",
+  "short_name": "DDV By Lovah",
+  "description": "Ton compagnon magique pour Disney Dreamlight Valley",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7DCE9",
+  "theme_color": "#E60073",
+  "icons": [
+    {
+      "src": "./images/appli-belle-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./images/appli-belle-endormie.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

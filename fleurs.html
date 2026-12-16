@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fleurs - DDV By Lovah</title>
+    <link rel="stylesheet" href="fleurs.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="fleurs-container">
+        <section class="progression-fleurs">
+            <div class="barre-progression">
+                <div class="progression" id="progression-fleurs"></div>
+            </div>
+
+            <p class="pourcentage" id="pourcentage-fleurs">
+                0 % complété
+            </p>
+        </section>
+
+                <div class="fleurs-filtres">
+            <button type="button" onclick="filtrer('tous')">Tous</button>
+            <button type="button" onclick="filtrer('non-obtenus')">Non obtenus</button>
+            <button type="button" onclick="filtrer('Blanc')">Blanc</button>
+            <button type="button" onclick="filtrer('Bleu')">Bleu</button>
+            <button type="button" onclick="filtrer('Jaune')">Jaune</button>
+            <button type="button" onclick="filtrer('Noir')">Noir</button>
+            <button type="button" onclick="filtrer('Orange')">Orange</button>
+            <button type="button" onclick="filtrer('Rose')">Rose</button>
+            <button type="button" onclick="filtrer('Rouge')">Rouge</button>
+            <button type="button" onclick="filtrer('Vert')">Vert</button>
+            <button type="button" onclick="filtrer('Violet')">Violet</button>
+        </div>
+
+
+        <div id="liste-fleurs"></div>
+    </main>
+
+    <script>
+        const fleurs = [
+            {
+                nom: "Asclépiade blanche",
+                image: "images/asclepiade-blanche.png",
+                couleur: "Blanc",
+                biome: "Bayou de la Confiance",
+                prix: 33,
+                dlc: null
+            },
+            {
+                nom: "Asclépiade bleue",
+                image: "images/asclepiade-bleue.png",
+                couleur: "Bleu",
+                biome: "Bayou de la Confiance",
+                prix: 49,
+                dlc: null
+            },
+            {
+                nom: "Asclépiade orange",
+                image: "images/asclepiade-orange.png",
+                couleur: "Orange",
+                biome: "Bayou de la Confiance",
+                prix: 33,
+                dlc: null
+            },
+            {
+                nom: "Asclépiade orange et rouge",
+                image: "images/asclepiade-orange-et-rouge.png",
+                couleur: "Orange",
+                biome: "Bayou de la Confiance",
+                prix: 66,
+                dlc: null
+            },
+            {
+                nom: "Asclépiade violette",
+                image: "images/asclepiade-violette.png",
+                couleur: "Violet",
+                biome: "Bayou de la Confiance",
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Bromélia jaune",
+                image: "images/bromelia-jaune.png",
+                couleur: "Jaune",
+                biome: "Plateau Ensoleillé",
+                prix: 73,
+                dlc: null
+            },
+            {
+                nom: "Bromélia rose",
+                image: "images/bromelia-rose.png",
+                couleur: "Rose",
+                biome: "Plateau Ensoleillé",
+                prix: 27,
+                dlc: null
+            },
+            {
+                nom: "Bromélia rouge",
+                image: "images/bromelia-rouge.png",
+                couleur: "Rouge",
+                biome: "Plateau Ensoleillé",
+                prix: 27,
+                dlc: null
+            },
+            {
+                nom: "Campanule blanche",
+                image: "images/campanule-blanche.png",
+                couleur: "Blanc",
+                biome: "Forêt du Courage",
+                prix: 60,
+                dlc: null
+            },
+            {
+                nom: "Campanule rouge",
+                image: "images/campanule-rouge.png",
+                couleur: "Rouge",
+                biome: "Forêt du Courage",
+                prix: 23,
+                dlc: null
+            },
+            {
+                nom: "Campanule violette",
+                image: "images/campanule-violette.png",
+                couleur: "Violet",
+                biome: "Forêt du Courage",
+                prix: 30,
+                dlc: null
+            },
+            {
+                nom: "Capucine jaune",
+                image: "images/capucine-jaune.png",
+                couleur: "Jaune",
+                biome: "Terres Oubliées",
+                prix: 85,
+                dlc: null
+            },
+            {
+                nom: "Capucine orange",
+                image: "images/capucine-orange.png",
+                couleur: "Orange",
+                biome: "Terres Oubliées",
+                prix: 60,
+                dlc: null
+            },
+            {
+                nom: "Capucine rouge",
+                image: "images/capucine-rouge.png",
+                couleur: "Rouge",
+                biome: "Terres Oubliées",
+                prix: 40,
+                dlc: null
+            },
+            {
+                nom: "Hydrangée blanche et rouge",
+                image: "images/hydrangee-blanche-et-rouge.png",
+                couleur: "Blanc",
+                biome: "Plage Enchantée",
+                prix: 54,
+                dlc: null
+            },
+            {
+                nom: "Hydrangée bleue",
+                image: "images/hydrangee-bleue.png",
+                couleur: "Bleu",
+                biome: "Plage Enchantée",
+                prix: 28,
+                dlc: null
+            },
+            {
+                nom: "Hydrangée rose",
+                image: "images/hydrangee-rose.png",
+                couleur: "Rose",
+                biome: "Plage Enchantée",
+                prix: 22,
+                dlc: null
+            },
+            {
+                nom: "Hydrangée violette",
+                image: "images/hydrangee-violette.png",
+                couleur: "Violet",
+                biome: "Plage Enchantée",
+                prix: 39,
+                dlc: null
+            },
+            {
+                nom: "Impatientes blanches",
+                image: "images/impatientes-blanches.png",
+                couleur: "Blanc",
+                biome: "Terres Oubliées",
+                prix: 30,
+                dlc: null
+            },
+                        {
+                nom: "Impatientes violettes",
+                image: "images/impatientes-violettes.png",
+                couleur: "Violet",
+                biome: "Terres Oubliées",
+                prix: 40,
+                dlc: null
+            },
+            {
+                nom: "Joubarbe orange",
+                image: "images/joubarbe-orange.png",
+                couleur: "Orange",
+                biome: "Plateau Ensoleillé",
+                prix: 52,
+                dlc: null
+            },
+            {
+                nom: "Joubarbe rose",
+                image: "images/joubarbe-rose.png",
+                couleur: "Rose",
+                biome: "Plateau Ensoleillé",
+                prix: 35,
+                dlc: null
+            },
+            {
+                nom: "Lys de la passion blanc",
+                image: "images/lys-de-la-passion-blanc.png",
+                couleur: "Blanc",
+                biome: "Hauteurs Glacées",
+                prix: 38,
+                dlc: null
+            },
+            {
+                nom: "Lys de la passion bleu",
+                image: "images/lys-de-la-passion-bleu.png",
+                couleur: "Bleu",
+                biome: "Hauteurs Glacées",
+                prix: 56,
+                dlc: null
+            },
+            {
+                nom: "Lys de la passion noir",
+                image: "images/lys-de-la-passion-noir.png",
+                couleur: "Noir",
+                biome: "Hauteurs Glacées",
+                prix: 79,
+                dlc: null
+            },
+            {
+                nom: "Lys de la passion rouge",
+                image: "images/lys-de-la-passion-rouge.png",
+                couleur: "Rouge",
+                biome: "Hauteurs Glacées",
+                prix: 38,
+                dlc: null
+            },
+            {
+                nom: "Lys de la passion vert",
+                image: "images/lys-de-la-passion-vert.png",
+                couleur: "Vert",
+                biome: "Hauteurs Glacées",
+                prix: 28,
+                dlc: null
+            },
+            {
+                nom: "Lys étoilé bleu",
+                image: "images/lys-etoile-bleu.png",
+                couleur: "Bleu",
+                biome: "Forêt du Courage",
+                prix: 30,
+                dlc: null
+            },
+            {
+                nom: "Lys étoilé orange",
+                image: "images/lys-etoile-orange.png",
+                couleur: "Orange",
+                biome: "Forêt du Courage",
+                prix: 43,
+                dlc: null
+            },
+            {
+                nom: "Marguerite blanche",
+                image: "images/marguerite-blanche.png",
+                couleur: "Blanc",
+                biome: "Prairie Tranquille",
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Marguerite jaune",
+                image: "images/marguerite-jaune.png",
+                couleur: "Jaune",
+                biome: "Prairie Tranquille",
+                prix: 20,
+                dlc: null
+            },
+            {
+                nom: "Marguerite rouge",
+                image: "images/marguerite-rouge.png",
+                couleur: "Rouge",
+                biome: "Prairie Tranquille",
+                prix: 48,
+                dlc: null
+            },
+            {
+                nom: "Penstemon montant vert",
+                image: "images/penstemon-montant-vert.png",
+                couleur: "Vert",
+                biome: "Prairie Tranquille",
+                prix: 35,
+                dlc: null
+            },
+            {
+                nom: "Penstemon montant violet",
+                image: "images/penstemon-montant-violet.png",
+                couleur: "Violet",
+                biome: "Prairie Tranquille",
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Penstemon tombant blanc et rose",
+                image: "images/penstemon-tombant-blanc-et-rose.png",
+                couleur: "Blanc",
+                biome: "Esplanade",
+                prix: 41,
+                dlc: null
+            },
+            {
+                nom: "Penstemon tombant bleu",
+                image: "images/penstemon-tombant-bleu.png",
+                couleur: "Bleu",
+                biome: "Esplanade",
+                prix: 23,
+                dlc: null
+            },
+            {
+                nom: "Penstemon tombant rouge",
+                image: "images/penstemon-tombant-rouge.png",
+                couleur: "Rouge",
+                biome: "Esplanade",
+                prix: 18,
+                dlc: null
+            },
+            {
+                nom: "Penstemon tombant violet",
+                image: "images/penstemon-tombant-violet.png",
+                couleur: "Violet",
+                biome: "Esplanade",
+                prix: 23,
+                dlc: null
+            },
+            {
+                nom: "Pissenlit",
+                image: "images/pissenlit.png",
+                couleur: "Jaune",
+                biome: "Esplanade",
+                prix: 23,
+                dlc: null
+            },
+            {
+                nom: "Rose rouge",
+                image: "images/rose-rouge.png",
+                couleur: "Rouge",
+                biome: "La serre de la Bête (Quête niveau 10 de la Bête)",
+                prix: 35,
+                dlc: null
+            },
+            {
+                nom: "Tournesol",
+                image: "images/tournesol.png",
+                couleur: "Jaune",
+                biome: "Plage Enchantée",
+                prix: 28,
+                dlc: null
+            },
+            {
+                nom: "Attrape-mouches verte",
+                image: "images/attrape-mouches-verte.png",
+                couleur: "Vert",
+                biome: "Les Prés, La Promenade",
+                prix: 73,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Attrape-mouches violette",
+                image: "images/attrape-mouches-violette.png",
+                couleur: "Violet",
+                biome: "Les Prés, La Promenade",
+                prix: 35,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de cactus blanche",
+                image: "images/fleur-de-cactus-blanche.png",
+                couleur: "Blanc",
+                biome: "L'Oasis, La Lisière",
+                prix: 32,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de cactus jaune",
+                image: "images/fleur-de-cactus-jaune.png",
+                couleur: "Jaune",
+                biome: "L'Oasis, La Lisière",
+                prix: 46,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de cactus rose",
+                image: "images/fleur-de-cactus-rose.png",
+                couleur: "Rose",
+                biome: "L'Oasis, La Lisière",
+                prix: 25,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de cactus violette",
+                image: "images/fleur-de-cactus-violette.png",
+                couleur: "Violet",
+                biome: "L'Oasis, La Lisière",
+                prix: 65,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur luminescente bleue",
+                image: "images/fleur-luminescente-bleue.png",
+                couleur: "Bleu",
+                biome: "Le Belvédère, Les Ruines",
+                prix: 26,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur luminescente rose",
+                image: "images/fleur-luminescente-rose.png",
+                couleur: "Rose",
+                biome: "Le Belvédère, Les Ruines",
+                prix: 36,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur luminescente rouge",
+                image: "images/fleur-luminescente-rouge.png",
+                couleur: "Rouge",
+                biome: "Le Belvédère, Les Ruines",
+                prix: 20,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur luminescente verte",
+                image: "images/fleur-luminescente-verte.png",
+                couleur: "Vert",
+                biome: "Le Belvédère, Les Ruines",
+                prix: 49,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de verre bleue",
+                image: "images/fleurs-de-verre-bleues.png",
+                couleur: "Bleu",
+                biome: "Les Plaines, Le Désert",
+                prix: 23,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de verre noire",
+                image: "images/fleurs-de-verre-noires.png",
+                couleur: "Noir",
+                biome: "Les Plaines, Le Désert",
+                prix: 57,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de verre orange",
+                image: "images/fleurs-de-verre-orange.png",
+                couleur: "Orange",
+                biome: "Les Plaines, Le Désert",
+                prix: 41,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Fleur de verre verte",
+                image: "images/fleurs-de-verre-vertes.png",
+                couleur: "Vert",
+                biome: "Les Plaines, Le Désert",
+                prix: 29,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Oiseau de paradis blanc",
+                image: "images/oiseau-de-paradis-blanc.png",
+                couleur: "Blanc",
+                biome: "Les Quais, La Cour",
+                prix: 23,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Oiseau de paradis jaune",
+                image: "images/oiseau-de-paradis-jaune.png",
+                couleur: "Jaune",
+                biome: "Les Quais, La Cour",
+                prix: 41,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Oiseau de paradis orange",
+                image: "images/oiseau-de-paradis-orange.png",
+                couleur: "Orange",
+                biome: "Les Quais, La Cour",
+                prix: 18,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Sarracénie jaune",
+                image: "images/sarracenie-jaune.png",
+                couleur: "Jaune",
+                biome: "Le Bosquet, Le Lagon",
+                prix: 29,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Sarracénie orange",
+                image: "images/sarracenie-orange.png",
+                couleur: "Orange",
+                biome: "Le Bosquet, Le Lagon",
+                prix: 39,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Sarracénie rouge",
+                image: "images/sarracenie-rouge.png",
+                couleur: "Rouge",
+                biome: "Le Bosquet, Le Lagon",
+                prix: 82,
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Crocus blanc",
+                image: "images/crocus-blanc.png",
+                couleur: "Blanc",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                prix: 41,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Crocus jaune",
+                image: "images/crocus-jaune.png",
+                couleur: "Jaune",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                prix: 57,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Crocus rose",
+                image: "images/crocus-rose.png",
+                couleur: "Rose",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                prix: 23,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Crocus violet",
+                image: "images/crocus-violet.png",
+                couleur: "Violet",
+                biome: "Ranch de Florespérance, Highlands du Ranch, Sommet argenté, Combe du fouilleur, Voie des souhaits",
+                prix: 29,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Fleur en soie argentée",
+                image: "images/fleur-en-soie-argentee.png",
+                couleur: "Blanc",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                prix: 52,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Fleur en soie noire",
+                image: "images/fleur-en-soie-noire.png",
+                couleur: "Noir",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                prix: 27,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Fleur en soie rouge",
+                image: "images/fleur-en-soie-rouge.png",
+                couleur: "Rouge",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                prix: 35,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Fleur en soie verte",
+                image: "images/fleur-en-soie-verte.png",
+                couleur: "Vert",
+                biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
+                prix: 73,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Muguet bleu",
+                image: "images/muguet-bleu.png",
+                couleur: "Bleu",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                prix: 31,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Muguet jaune",
+                image: "images/muguet-jaune.png",
+                couleur: "Jaune",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                prix: 88,
+                dlc: "wishblossom-ranch"
+            },
+                        {
+                nom: "Muguet rose",
+                image: "images/muguet-rose.png",
+                couleur: "Rose",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                prix: 41,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Muguet violet",
+                image: "images/muguet-violet.png",
+                couleur: "Violet",
+                biome: "Rivages de la coupe glacée, Plaine des fées, Chutes du Miel, Champs des Rêves Bleus",
+                prix: 62,
+                dlc: "wishblossom-ranch"
+            },
+            {
+                nom: "Pavot éternel bleu sarcelle",
+                image: "images/pavots-eternels-bleu-sarcelle.png",
+                couleur: "Bleu",
+                biome: "Champs Élysées, Ombre de la statue",
+                prix: 52,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Pavot éternel fuchsia",
+                image: "images/pavots-eternels-fuchsia.png",
+                couleur: "Rose",
+                biome: "Plaines ardentes, Mont Olympe",
+                prix: 57,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Pavot éternel jaune",
+                image: "images/pavots-eternels-jaunes.png",
+                couleur: "Jaune",
+                biome: "Plaines ardentes, Ombre de la statue",
+                prix: 35,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Pavot éternel écarlate",
+                image: "images/pavots-eternels-ecarlates.png",
+                couleur: "Rouge",
+                biome: "Champs Élysées, Mont Olympe",
+                prix: 27,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Rose blanche",
+                image: "images/rose-blanche.png",
+                couleur: "Blanc",
+                biome: "Bois sauvages, Forteresse tombée",
+                prix: 52,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Rose gris ardoise",
+                image: "images/rose-gris-ardoise.png",
+                couleur: "Noir",
+                biome: "Chutes de la Théière, Forteresse tombée",
+                prix: 35,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Rose rose",
+                image: "images/rose-rose.png",
+                couleur: "Rose",
+                biome: "Chutes de la Théière, Marais du Haricot magique",
+                prix: 73,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Rose vieux violet",
+                image: "images/rose-vieux-violet.png",
+                couleur: "Violet",
+                biome: "Bois sauvages, Marais du Haricot magique",
+                prix: 27,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Échinacée bibliophile beige",
+                image: "images/echinacee-bibliophile-beige.png",
+                couleur: "Blanc",
+                biome: "Reliure",
+                prix: 57,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Échinacée bibliophile bleue",
+                image: "images/echinacee-bibliophile-bleue.png",
+                couleur: "Bleu",
+                biome: "Reliure",
+                prix: 29,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Échinacée bibliophile vert olive",
+                image: "images/echinacee-bibliophile-vert-olive.png",
+                couleur: "Vert",
+                biome: "Reliure",
+                prix: 41,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Échinacée bibliophile jaune",
+                image: "images/echinacee-bibliophile-jaune.png",
+                couleur: "Jaune",
+                biome: "Reliure",
+                prix: 23,
+                dlc: "storybook-vale"
+            },
+            {
+                nom: "Fleur-bulle bleue",
+                image: "images/fleurs-bulles-bleues.png",
+                couleur: "Bleu",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                prix: 88,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Fleur-bulle jaune",
+                image: "images/fleurs-bulles-jaunes.png",
+                couleur: "Jaune",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                prix: 41,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Fleur-bulle rouge",
+                image: "images/fleurs-bulles-rouges.png",
+                couleur: "Rouge",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                prix: 62,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Fleur-bulle verte",
+                image: "images/fleurs-bulles-vertes.png",
+                couleur: "Vert",
+                biome: "Côte de corail, Grand jardin, Place d'eau salée, Lagon oublié",
+                prix: 31,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Gueule-de-loup crâne bleue",
+                image: "images/gueule-de-loup-crane-bleue.png",
+                couleur: "Bleu",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                prix: 29,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Gueule-de-loup crâne jaune",
+                image: "images/gueule-de-loup-crane-jaune.png",
+                couleur: "Jaune",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                prix: 23,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Gueule-de-loup crâne rouge",
+                image: "images/gueule-de-loup-crane-rouge.png",
+                couleur: "Rouge",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                prix: 57,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Gueule-de-loup crâne verte",
+                image: "images/gueule-de-loup-crane-verte.png",
+                couleur: "Vert",
+                biome: "Baie des bernacles, Poste du colporteur, Forteresse infernale, Golfe du galion",
+                prix: 41,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Oxalis napolitaine au chocolat",
+                image: "images/oxalis-napolitaine-au-chocolat.png",
+                couleur: "Noir",
+                biome: "Fjord givré, Sommet du sablé, Place de la menthe poivrée, Quai d'eau douce",
+                prix: 27,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Oxalis napolitaine à la fraise",
+                image: "images/oxalis-napolitaine-a-la-fraise.png",
+                couleur: "Rose",
+                biome: "Fjord givré, Sommet du sablé, Place de la menthe poivrée, Quai d'eau douce",
+                prix: 52,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Oxalis napolitaine à la menthe",
+                image: "images/oxalis-napolitaine-a-la-menthe.png",
+                couleur: "Vert",
+                biome: "Fjord givré, Sommet du sablé, Place de la menthe poivrée, Quai d'eau douce",
+                prix: 35,
+                dlc: "keepsake-sea"
+            },
+            {
+                nom: "Oxalis napolitaine à la vanille",
+                image: "images/oxalis-napolitaine-a-la-vanille.png",
+                couleur: "Blanc",
+                biome: "Fjord givré, Sommet du sablé, Place de la menthe poivrée, Quai d'eau douce",
+                prix: 73,
+                dlc: "keepsake-sea"
+            }
+        ];
+
+        const liste = document.getElementById("liste-fleurs");
+
+        // 1. Récupère les DLC cochés dans dlc.html
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        // 2. Garde uniquement les fleurs du jeu de base + celles des DLC cochés
+        function getFleursDisponibles() {
+            return fleurs.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+        }
+
+        // 3. Met à jour la barre de progression en haut
+        function mettreAJourProgression() {
+            const disponibles = getFleursDisponibles();
+            const total = disponibles.length;
+            let obtenus = 0;
+
+            disponibles.forEach(item => {
+                const indexReel = fleurs.indexOf(item);
+                if (localStorage.getItem("ddv-fleur-" + indexReel) === "true") {
+                    obtenus++;
+                }
+            });
+
+            const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+            const barre = document.getElementById("progression-fleurs");
+            const texte = document.getElementById("pourcentage-fleurs");
+
+            if (barre) barre.style.width = pourcentage + "%";
+            if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+        }
+
+        function afficherFleurs(filtre = "tous") {
+            liste.innerHTML = "";
+            const disponibles = getFleursDisponibles();
+
+            disponibles.forEach(item => {
+                const index = fleurs.indexOf(item);
+                const obtenu = localStorage.getItem("ddv-fleur-" + index) === "true";
+                const stock = parseInt(localStorage.getItem("ddv-fleur-stock-" + index)) || 0;
+
+                if (filtre === "non-obtenus") {
+                    if (obtenu) return;
+                } else if (filtre !== "tous") {
+                    if (item.couleur !== filtre) return;
+                }
+
+                const fiche = document.createElement("div");
+                fiche.className = "fleur-fiche";
+                fiche.innerHTML =
+                    '<div class="fleur-image">' +
+                        '<img src="' + item.image + '" alt="' + item.nom + '" class="photo-fleur">' +
+                    '</div>' +
+                    '<div class="fleur-infos">' +
+                        '<h3>' + item.nom + '</h3>' +
+                        '<p><strong>Couleur :</strong> ' + item.couleur + '</p>' +
+                        '<p><strong>Biome :</strong> ' + item.biome + '</p>' +
+                        '<p><strong>Vente :</strong> ' + item.prix + ' pièces</p>' +
+                        '<div class="ligne-actions">' +
+                            '<label class="fleur-obtenu">' +
+                                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                                ' Obtenu' +
+                            '</label>' +
+                            '<div class="bloc-inventaire">' +
+                                '<span class="titre-inventaire">Stock :</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', -1)">-</button>' +
+                                '<span class="valeur-stock" id="stock-' + index + '">' + stock + '</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', 1)">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                liste.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        function modifierStock(index, variation) {
+            const cle = "ddv-fleur-stock-" + index;
+            let actuel = parseInt(localStorage.getItem(cle)) || 0;
+            actuel = Math.max(0, actuel + variation);
+            localStorage.setItem(cle, actuel);
+
+            const affichage = document.getElementById("stock-" + index);
+            if (affichage) affichage.textContent = actuel;
+        }
+
+        function enregistrer(index, coche) {
+            localStorage.setItem("ddv-fleur-" + index, coche);
+            mettreAJourProgression();
+        }
+
+        function filtrer(filtre) {
+            afficherFleurs(filtre);
+        }
+
+        afficherFleurs();
+
+        // Application des préférences d'affichage (preferences.html)
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-fleurs");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".fleurs-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+        }
+
+        const stylePrefs = document.createElement("style");
+        let reglesCSS = "";
+
+        if (!prefsActives.includes("images")) {
+            reglesCSS += ".fleur-image { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("descriptions")) {
+            reglesCSS += ".fleur-infos p { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("details")) {
+            reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+        }
+
+        stylePrefs.textContent = reglesCSS;
+        document.head.appendChild(stylePrefs);
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

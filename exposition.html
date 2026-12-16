@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDV By Lovah - La Grande Exposition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-exposition">
+
+    <header class="entete-exposition">
+
+        <button class="retour-accueil" onclick="window.location.href='accueil.html'">
+            ←
+        </button>
+
+        <h1>La Grande Exposition</h1>
+
+    </header>
+
+    <main class="contenu-exposition">
+
+        <section class="progression-exposition">
+
+            <h2>Ma progression</h2>
+
+            <div class="barre-progression">
+                <div class="progression"></div>
+            </div>
+
+            <p class="pourcentage">0 % complété</p>
+
+        </section>
+
+        <section class="salles-exposition">
+
+                        <button class="salle-exposition" onclick="window.location.href='prairie-tranquille.html'">
+                <img src="images/logo-prairie.png" alt="Salle 1">
+                <span>Prairie tranquille</span>
+            </button>
+
+             <button class="salle-exposition" onclick="window.location.href='plage-enchantee.html'">
+                <img src="images/logo-plage.png" alt="Salle 2">
+                <span>Plage enchantée</span>
+            </button>
+
+                        <button class="salle-exposition" onclick="window.location.href='foret-courage.html'">
+                <img src="images/logo-foret.png" alt="Salle 3">
+                <span>Forêt du courage</span>
+            </button>
+
+                        <button class="salle-exposition" onclick="window.location.href='bayou-confiance.html'">
+                <img src="images/logo-bayou.png" alt="Salle 4">
+                <span>Bayou de la confiance</span>
+            </button>
+
+                        <button class="salle-exposition" onclick="window.location.href='plateau-ensoleille.html'">
+                <img src="images/logo-plateau.png" alt="Salle 5">
+                <span>Plateau ensoleillé</span>
+            </button>
+
+                        <button class="salle-exposition" onclick="window.location.href='hauteurs-glacees.html'">
+                <img src="images/logo-hauteurs.png" alt="Salle 6">
+                <span>Hauteurs glacées</span>
+            </button>
+
+                        <button class="salle-exposition" onclick="window.location.href='terres-oubliees.html'">
+                <img src="images/logo-terres.png" alt="Salle 7">
+                <span>Terres oubliées</span>
+            </button>
+
+                        <button class="salle-exposition" onclick="window.location.href='esplanade.html'">
+                <img src="images/logo-esplanade.png" alt="Salle 8">
+                <span>Esplanade</span>
+            </button>
+
+        </section>
+
+    </main>
+            </section>
+
+    </main>
+
+    <script>
+        (function mettreAJourProgressionExposition() {
+            const salles = [
+                "prairie",
+                "plage",
+                "foret",
+                "bayou",
+                "plateau",
+                "hauteurs",
+                "terres",
+                "esplanade"
+            ];
+
+            let totalCoches = 0;
+            let totalItems = 0;
+
+            salles.forEach(salle => {
+                const brute = localStorage.getItem("ddv-prog-expo-" + salle);
+                if (brute) {
+                    const data = JSON.parse(brute);
+                    if (data && data.actif) {
+                        totalCoches += (data.coches || 0);
+                        totalItems += (data.total || 0);
+                    }
+                }
+            });
+
+            const pourcent = totalItems === 0 ? 0 : Math.round((totalCoches / totalItems) * 100);
+            const barre = document.querySelector(".page-exposition .progression");
+            const texte = document.querySelector(".page-exposition .pourcentage");
+
+            if (barre) barre.style.width = pourcent + "%";
+            if (texte) texte.textContent = pourcent + " % complété";
+        })();
+    </script>
+
+    <script src="themes.js"></script>
+    <div class="signature-lovah">
+        <strong>DDV BY LOVAH</strong>
+        <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+    </div>
+
+</body>
+</html>

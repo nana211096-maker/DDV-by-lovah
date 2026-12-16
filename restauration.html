@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurer une sauvegarde - DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-restauration">
+
+    <header class="entete-restauration">
+        <button class="retour-accueil"
+            onclick="window.location.href='parametres.html'">←</button>
+        <h1>Restaurer une sauvegarde</h1>
+    </header>
+
+    <main class="contenu-restauration">
+
+
+        <section class="carte-restauration">
+            <h2>Choisir mon fichier</h2>
+
+            <input
+                type="file"
+                id="fichier-sauvegarde"
+                accept=".json,application/json"
+            >
+
+            <p id="statut-restauration">
+                Aucun fichier sélectionné.
+            </p>
+        </section>
+
+        <button class="bouton-restauration"
+            id="restaurer-donnees" disabled>
+            Restaurer mes données
+        </button>
+
+        <p class="message-restauration">
+            Attention : la restauration remplacera tes DLC et
+            tes préférences actuellement enregistrés.
+        </p>
+
+    </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const fichierInput = document.getElementById("fichier-sauvegarde");
+        const bouton = document.getElementById("restaurer-donnees");
+        const statut = document.getElementById("statut-restauration");
+
+        let donnees = null;
+
+        fichierInput.addEventListener("change", async function () {
+
+            donnees = null;
+            bouton.disabled = true;
+
+            const fichier = fichierInput.files[0];
+
+            if (!fichier) {
+                statut.textContent = "Aucun fichier sélectionné.";
+                return;
+            }
+
+            try {
+                const contenu = await fichier.text();
+                const sauvegarde = JSON.parse(contenu);
+
+                const formatValide =
+                    sauvegarde.application === "DDV By Lovah" &&
+                    sauvegarde.version === 1 &&
+                    Array.isArray(sauvegarde.dlcs) &&
+                    sauvegarde.dlcs.every(item =>
+                        typeof item === "string"
+                    ) &&
+                    (
+                        sauvegarde.preferences === null ||
+                        (
+                            Array.isArray(sauvegarde.preferences) &&
+                            sauvegarde.preferences.every(item =>
+                                typeof item === "string"
+                            )
+                        )
+                    );
+
+                if (!formatValide) {
+                    throw new Error("Format invalide");
+                }
+
+                donnees = sauvegarde;
+                bouton.disabled = false;
+                statut.textContent = "Fichier valide ! Tu peux restaurer tes données.";
+
+            } catch (erreur) {
+                donnees = null;
+                statut.textContent = "Fichier invalide ou incompatible. Vérifie ta sauvegarde.";
+            }
+
+        });
+
+        bouton.addEventListener("click", function () {
+
+            if (!donnees) return;
+
+            const confirmation = confirm(
+                "Attention ! Tes DLC et tes préférences actuels seront remplacés. Continuer ?"
+            );
+
+            if (!confirmation) return;
+
+            localStorage.setItem(
+                "ddv-dlcs",
+                JSON.stringify(donnees.dlcs)
+            );
+
+            if (donnees.preferences === null) {
+                localStorage.removeItem("ddv-preferences");
+            } else {
+                localStorage.setItem(
+                    "ddv-preferences",
+                    JSON.stringify(donnees.preferences)
+                );
+            }
+
+            alert("Ta sauvegarde a bien été restaurée !");
+            window.location.href = "parametres.html";
+
+        });
+
+    });
+    </script>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

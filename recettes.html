@@ -1,0 +1,4865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recettes - DDV By Lovah</title>
+    <link rel="stylesheet" href="recettes.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="recettes-container">
+        <section class="progression-recettes">
+            <div class="barre-progression">
+                <div class="progression" id="progression-recettes"></div>
+            </div>
+
+            <p class="pourcentage" id="pourcentage-recettes">
+                0 % complété
+            </p>
+        </section>
+
+        <div class="recettes-filtres">
+            <!-- Statut -->
+            <button type="button" id="btn-tous" class="actif" onclick="basculerStatut('tous')">Toutes</button>
+            <button type="button" id="btn-non-obtenus" onclick="basculerStatut('non-obtenus')">Non obtenus</button>
+            <!-- Catégories -->
+            <button type="button" data-categorie="Hors-d'œuvre" onclick="basculerCategorie('Hors-d\'œuvre')">Hors-d'œuvre</button>
+            <button type="button" data-categorie="Plats" onclick="basculerCategorie('Plats')">Plats</button>
+            <button type="button" data-categorie="Desserts" onclick="basculerCategorie('Desserts')">Desserts</button>
+            <!-- Étoiles -->
+            <button type="button" data-etoiles="1" onclick="basculerEtoiles(1)">1 ★</button>
+            <button type="button" data-etoiles="2" onclick="basculerEtoiles(2)">2 ★</button>
+            <button type="button" data-etoiles="3" onclick="basculerEtoiles(3)">3 ★</button>
+            <button type="button" data-etoiles="4" onclick="basculerEtoiles(4)">4 ★</button>
+            <button type="button" data-etoiles="5" onclick="basculerEtoiles(5)">5 ★</button>
+        </div>
+
+        <div id="liste-recettes"></div>
+    </main>
+
+    <script>
+        const recettes = [
+                    {
+                nom: "Asperges rôties",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Asperge, 1x Colza",
+                energie: 221,
+                prix: 313,
+                dlc: null
+            },
+            {
+                nom: "Boulettes de sésame",
+                categorie: "Hors-d'œuvre",
+                etoiles: 5,
+                ingredients: "1x Algues, 1x Blé, 1x Riz, 1x Soja, 1x Gingembre",
+                energie: 722,
+                prix: 322,
+                dlc: null
+            },
+            {
+                nom: "Buñuelos",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Fromage, 1x Lait, 1x Œuf",
+                energie: 1881,
+                prix: 948,
+                dlc: null
+            },
+            {
+                nom: "Café",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Grain de café",
+                energie: 730,
+                prix: 43,
+                dlc: null
+            },
+            {
+                nom: "Café crème",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Grain de café, 1x Lait",
+                energie: 1358,
+                prix: 345,
+                dlc: null
+            },
+            {
+                nom: "Crackers",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Blé ou 1x Riz",
+                energie: 80,
+                prix: 2,
+                dlc: null
+            },
+            {
+                nom: "Crudités",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Légume",
+                energie: 83,
+                prix: 26,
+                dlc: null
+            },
+            {
+                nom: "Frites",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Pomme de terre, 1x Colza",
+                energie: 342,
+                prix: 304,
+                dlc: null
+            },
+            {
+                nom: "Gaspacho",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Concombre, 1x Tomate, 1x Oignon, 1x Épice au choix",
+                energie: 821,
+                prix: 556,
+                dlc: null
+            },
+            {
+                nom: "Gougères au piment",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Piment, 1x Œuf, 1x Fromage",
+                energie: 1382,
+                prix: 669,
+                dlc: null
+            },
+                        {
+                nom: "Gougères aux oignons",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Oignon, 1x Œuf, 1x Fromage",
+                energie: 1392,
+                prix: 798,
+                dlc: null
+            },
+            {
+                nom: "Gougères aux poivrons",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Poivron, 1x Œuf, 1x Fromage",
+                energie: 1272,
+                prix: 606,
+                dlc: null
+            },
+            {
+                nom: "Gougères aux pommes de terre",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Pomme de terre, 1x Œuf, 1x Fromage",
+                energie: 1333,
+                prix: 736,
+                dlc: null
+            },
+            {
+                nom: "Gougères à l'aubergine",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Aubergine, 1x Œuf, 1x Fromage",
+                energie: 1941,
+                prix: 991,
+                dlc: null
+            },
+            {
+                nom: "Gougères à la citrouille",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Citrouille, 1x Œuf, 1x Fromage",
+                energie: 1466,
+                prix: 1400,
+                dlc: null
+            },
+            {
+                nom: "Gougères à la courgette",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Courgette, 1x Œuf, 1x Fromage",
+                energie: 1216,
+                prix: 632,
+                dlc: null
+            },
+            {
+                nom: "Grand plateau de fruits de mer",
+                categorie: "Hors-d'œuvre",
+                etoiles: 5,
+                ingredients: "1x Citron, 4x Fruits de mer au choix",
+                energie: 1810,
+                prix: 340,
+                dlc: null
+            },
+            {
+                nom: "Hareng doux",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Oignon, 1x Hareng",
+                energie: 723,
+                prix: 305,
+                dlc: null
+            },
+            {
+                nom: "Hareng saumuré",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Oignon, 1x Citron, 1x Hareng, 1x Épice au choix",
+                energie: 1742,
+                prix: 431,
+                dlc: null
+            },
+            {
+                nom: "Harengs saumurés d'Arendelle",
+                categorie: "Hors-d'œuvre",
+                etoiles: 5,
+                ingredients: "1x Oignon, 1x Citron, 1x Hareng, 1x Ail, 1x Épice au choix",
+                energie: 2102,
+                prix: 556,
+                dlc: null
+            },
+                        {
+                nom: "Hors-d'œuvre de fruits de mer",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Fruits de mer au choix",
+                energie: 242,
+                prix: 54,
+                dlc: null
+            },
+            {
+                nom: "Légumes grillés",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Maïs",
+                energie: 83,
+                prix: 9,
+                dlc: null
+            },
+            {
+                nom: "Mocha",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Grain de café, 1x Lait, 1x Fève de cacao",
+                energie: 2246,
+                prix: 425,
+                dlc: null
+            },
+            {
+                nom: "Plat de légumes grillés",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "3x Légume au choix",
+                energie: 161,
+                prix: 33,
+                dlc: null
+            },
+            {
+                nom: "Plateau d'huîtres",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Citron, 1x Huître",
+                energie: 1155,
+                prix: 367,
+                dlc: null
+            },
+            {
+                nom: "Plateau de fromages",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Fromage",
+                energie: 482,
+                prix: 216,
+                dlc: null
+            },
+            {
+                nom: "Plateau de fruits de mer",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "2x Fruits de mer au choix",
+                energie: 458,
+                prix: 116,
+                dlc: null
+            },
+            {
+                nom: "Potage",
+                categorie: "Hors-d'œuvre",
+                etoiles: 3,
+                ingredients: "1x Pomme de terre, 1x Légume au choix, 1x Épice au choix",
+                energie: 461,
+                prix: 215,
+                dlc: null
+            },
+            {
+                nom: "Potage à la citrouille",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Citrouille, 1x Légume au choix, 1x Lait, 1x Gingembre",
+                energie: 1431,
+                prix: 1500,
+                dlc: null
+            },
+            {
+                nom: "Purée",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Pomme de terre",
+                energie: 230,
+                prix: 151,
+                dlc: null
+            },
+                        {
+                nom: "Salade",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Laitue",
+                energie: 139,
+                prix: 9,
+                dlc: null
+            },
+            {
+                nom: "Salade verte",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Légume au choix, 1x Laitue",
+                energie: 180,
+                prix: 20,
+                dlc: null
+            },
+            {
+                nom: "Sandwichs pour le thé",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Maïs, 1x Cerise, 1x Blé, 1x Poisson au choix",
+                energie: 1378,
+                prix: 91,
+                dlc: null
+            },
+            {
+                nom: "Sauté de champignons",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Champignon, 1x Beurre",
+                energie: 712,
+                prix: 286,
+                dlc: null
+            },
+            {
+                nom: "Soda de rêve",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Fruit de Dreamlight, 1x Blé, 1x Canne à sucre, 1x Glace pilée",
+                energie: 1550,
+                prix: 316,
+                dlc: null
+            },
+            {
+                nom: "Soufflé",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Fromage, 1x Œuf, 1x Lait, 1x Beurre",
+                energie: 2386,
+                prix: 1200,
+                dlc: null
+            },
+            {
+                nom: "Soupe aux légumes",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "2x Légume au choix",
+                energie: 120,
+                prix: 20,
+                dlc: null
+            },
+            {
+                nom: "Soupe crémeuse",
+                categorie: "Hors-d'œuvre",
+                etoiles: 4,
+                ingredients: "1x Pomme de terre, 1x Légume au choix, 1x Lait, 1x Épice au choix",
+                energie: 1138,
+                prix: 576,
+                dlc: null
+            },
+            {
+                nom: "Soupe d'okras",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Okra",
+                energie: 99,
+                prix: 136,
+                dlc: null
+            },
+            {
+                nom: "Soupe de pommes de terre et de poireaux",
+                categorie: "Hors-d'œuvre",
+                etoiles: 5,
+                ingredients: "1x Pomme de terre, 1x Oignon, 1x Poireau, 1x Lait, 1x Ail",
+                energie: 1984,
+                prix: 1400,
+                dlc: null
+            },
+                        {
+                nom: "Soupe à la tomate",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Tomate",
+                energie: 83,
+                prix: 26,
+                dlc: null
+            },
+            {
+                nom: "Thé au chrysanthème",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Myrtille, 1x Feuilles de thé au chrysanthème",
+                energie: 644,
+                prix: 69,
+                dlc: null
+            },
+            {
+                nom: "Thé au jasmin",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Feuilles de thé au jasmin, 1x Canne à sucre",
+                energie: 127,
+                prix: 56,
+                dlc: null
+            },
+            {
+                nom: "Thé oolong",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Framboise, 1x Feuilles de thé oolong",
+                energie: 516,
+                prix: 59,
+                dlc: null
+            },
+            {
+                nom: "Thé à la menthe poivrée",
+                categorie: "Hors-d'œuvre",
+                etoiles: 2,
+                ingredients: "1x Citron, 1x Menthe",
+                energie: 993,
+                prix: 146,
+                dlc: null
+            },
+            {
+                nom: "Œufs durs",
+                categorie: "Hors-d'œuvre",
+                etoiles: 1,
+                ingredients: "1x Œuf",
+                energie: 578,
+                prix: 264,
+                dlc: null
+            },
+            {
+                nom: "Bar et légumes poêlés",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "2x Légume au choix, 1x Bar",
+                energie: 394,
+                prix: 57,
+                dlc: null
+            },
+            {
+                nom: "Baudroie grillée à la poêle",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Tomate, 1x Courgette, 1x Pomme de terre, 1x Baudroie",
+                energie: 4194,
+                prix: 2500,
+                dlc: null
+            },
+            {
+                nom: "Bouillabaisse",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Tomate, 1x Légume au choix, 2x Fruits de mer au choix, 1x Crevette",
+                energie: 2214,
+                prix: 671,
+                dlc: null
+            },
+            {
+                nom: "Bouilli de fruits de mer",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Pomme de terre, 1x Maïs, 1x Épice au choix, 1x Fruits de mer au choix",
+                energie: 720,
+                prix: 236,
+                dlc: null
+            },
+            {
+                nom: "Bouillie de riz de Mushu",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Champignon, 1x Riz, 1x Œuf, 1x Gingembre, 1x Ail",
+                energie: 1658,
+                prix: 753,
+                dlc: null
+            },
+            {
+                nom: "Brandade de morue",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Pomme de terre, 1x Citron, 1x Lait, 1x Morue, 1x Ail",
+                energie: 2336,
+                prix: 757,
+                dlc: null
+            },
+            {
+                nom: "Brochettes végétariennes",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Champignon, 1x Courgette, 1x Oignon, 1x Poivron",
+                energie: 767,
+                prix: 427,
+                dlc: null
+            },
+            {
+                nom: "Brème au four épicée",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Piment, 1x Beurre, 1x Brème",
+                energie: 2075,
+                prix: 767,
+                dlc: null
+            },
+            {
+                nom: "Burger de thon",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Oignon, 1x Légume au choix, 1x Citron, 1x Blé, 1x Thon",
+                energie: 1922,
+                prix: 491,
+                dlc: null
+            },
+            {
+                nom: "Cacahuètes fumées et baudroie",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Cacahuète, 1x Baudroie",
+                energie: 3960,
+                prix: 2200,
+                dlc: null
+            },
+            {
+                nom: "Carpe au four",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Beurre, 1x Carpe",
+                energie: 1894,
+                prix: 767,
+                dlc: null
+            },
+            {
+                nom: "Casserole de légumes",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "2x Légume au choix, 1x Fromage, 1x Épice au choix",
+                energie: 821,
+                prix: 324,
+                dlc: null
+            },
+            {
+                nom: "Chaudrée",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Légume au choix, 1x Pomme de terre, 1x Lait, 1x Fruits de mer au choix",
+                energie: 1186,
+                prix: 613,
+                dlc: null
+            },
+            {
+                nom: "Confiture merveilleuse",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Fruit de Dreamlight, 1x Blé",
+                energie: 932,
+                prix: 54,
+                dlc: null
+            },
+            {
+                nom: "Doré jaune en papillote",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Légume au choix, 1x Doré jaune, 1x Basilic, 1x Origan",
+                energie: 3689,
+                prix: 1700,
+                dlc: null
+            },
+            {
+                nom: "Entrée de poisson grillé",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Légume au choix, 1x Poisson au choix",
+                energie: 340,
+                prix: 42,
+                dlc: null
+            },
+            {
+                nom: "Espadon à l'ail et au citron",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Citron, 1x Espadon, 1x Ail",
+                energie: 3713,
+                prix: 1100,
+                dlc: null
+            },
+            {
+                nom: "Esturgeon poché au beurre de basilic",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Citron, 1x Beurre, 1x Esturgeon blanc, 1x Basilic",
+                energie: 4961,
+                prix: 2200,
+                dlc: null
+            },
+            {
+                nom: "Festin de lionne",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Tomate, 1x Champignon, 1x Poisson de l'Ici et là, 1x Origan",
+                energie: 3282,
+                prix: 349,
+                dlc: null
+            },
+            {
+                nom: "Fish 'n' Chips",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Pomme de terre, 1x Blé, 1x Colza, 1x Poisson au choix",
+                energie: 697,
+                prix: 392,
+                dlc: null
+            },
+            {
+                nom: "Fugu cuit à la vapeur",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Fugu, 1x Gingembre, 1x Ail",
+                energie: 3668,
+                prix: 1400,
+                dlc: null
+            },
+            {
+                nom: "Gombo",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Okra, 1x Piment, 1x Tomate, 1x Oignon, 1x Crevette",
+                energie: 2226,
+                prix: 1000,
+                dlc: null
+            },
+            {
+                nom: "Gougères aux épinards de Kronk",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Épinards, 1x Fromage, 1x Colza",
+                energie: 750,
+                prix: 461,
+                dlc: null
+            },
+            {
+                nom: "Hors-d'œuvre",
+                categorie: "Plats",
+                etoiles: 1,
+                ingredients: "1x Épice au choix",
+                energie: 202,
+                prix: 24,
+                dlc: null
+            },
+                        {
+                nom: "Latkes",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Oignon, 1x Pomme de terre, 1x Colza, 1x Œuf",
+                energie: 1280,
+                prix: 937,
+                dlc: null
+            },
+            {
+                nom: "Linguini au pesto",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Beurre, 1x Ail, 1x Origan",
+                energie: 1063,
+                prix: 438,
+                dlc: null
+            },
+            {
+                nom: "Légumes délicieux",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Légume au choix, 1x Épice au choix",
+                energie: 246,
+                prix: 36,
+                dlc: null
+            },
+            {
+                nom: "Maki",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Algues, 1x Riz, 1x Poisson au choix",
+                energie: 471,
+                prix: 148,
+                dlc: null
+            },
+            {
+                nom: "Maki au concombre",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Algues, 1x Concombre, 1x Riz",
+                energie: 462,
+                prix: 335,
+                dlc: null
+            },
+            {
+                nom: "Maki au saumon",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Algues, 1x Riz, 1x Saumon",
+                energie: 1101,
+                prix: 323,
+                dlc: null
+            },
+            {
+                nom: "Maki au thon",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Algues, 1x Riz, 1x Soja, 1x Thon",
+                energie: 984,
+                prix: 366,
+                dlc: null
+            },
+            {
+                nom: "Morue au four croustillante au fromage",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Fromage, 1x Morue",
+                energie: 840,
+                prix: 303,
+                dlc: null
+            },
+            {
+                nom: "Morue croustillante au four",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Blé, 1x Morue",
+                energie: 337,
+                prix: 47,
+                dlc: null
+            },
+            {
+                nom: "Nachos",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Piment, 1x Maïs, 1x Fromage",
+                energie: 842,
+                prix: 383,
+                dlc: null
+            },
+            {
+                nom: "Omelette",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Œuf, 1x Fromage, 1x Lait",
+                energie: 1751,
+                prix: 882,
+                dlc: null
+            },
+            {
+                nom: "Omelette au basilic",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Œuf, 1x Fromage, 1x Lait, 1x Basilic",
+                energie: 2035,
+                prix: 982,
+                dlc: null
+            },
+            {
+                nom: "Parmentier de poisson",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Beurre, 1x Poisson au choix",
+                energie: 867,
+                prix: 303,
+                dlc: null
+            },
+            {
+                nom: "Paëlla de cavalos",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Tomate, 1x Riz, 1x Cavalos, 1x Crevette, 1x Fruits de mer au choix",
+                energie: 4550,
+                prix: 1700,
+                dlc: null
+            },
+            {
+                nom: "Perche frite simple",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Beurre, 1x Perche",
+                energie: 2200,
+                prix: 380,
+                dlc: null
+            },
+            {
+                nom: "Pizza",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Tomate, 1x Blé, 1x Fromage",
+                energie: 607,
+                prix: 284,
+                dlc: null
+            },
+            {
+                nom: "Pizza aux champignons",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Champignon, 1x Tomate, 1x Blé, 1x Fromage",
+                energie: 837,
+                prix: 351,
+                dlc: null
+            },
+            {
+                nom: "Pizza grecque",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Tomate, 1x Oignon, 1x Blé, 1x Fromage, 1x Épice au choix",
+                energie: 1152,
+                prix: 630,
+                dlc: null
+            },
+            {
+                nom: "Pizza margherita",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Tomate, 1x Blé, 1x Fromage, 1x Épice au choix",
+                energie: 818,
+                prix: 336,
+                dlc: null
+            },
+            {
+                nom: "Pizza végétarienne",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "2x Légume au choix, 1x Tomate, 1x Blé, 1x Fromage",
+                energie: 754,
+                prix: 350,
+                dlc: null
+            },
+                        {
+                nom: "Poisson créole",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Légume au choix, 1x Tomate, 1x Riz, 1x Poisson au choix, 1x Ail",
+                energie: 822,
+                prix: 280,
+                dlc: null
+            },
+            {
+                nom: "Poisson grillé",
+                categorie: "Plats",
+                etoiles: 1,
+                ingredients: "1x Poisson au choix",
+                energie: 290,
+                prix: 30,
+                dlc: null
+            },
+            {
+                nom: "Poisson savoureux",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Citron, 1x Poisson au choix",
+                energie: 985,
+                prix: 74,
+                dlc: null
+            },
+            {
+                nom: "Porridge au blé",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Blé, 1x Lait",
+                energie: 668,
+                prix: 301,
+                dlc: null
+            },
+            {
+                nom: "Porridge au blé et aux fruits",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Fruit au choix, 1x Blé, 1x Lait",
+                energie: 1155,
+                prix: 353,
+                dlc: null
+            },
+            {
+                nom: "Poutine",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Pomme de terre, 1x Colza, 1x Fromage",
+                energie: 845,
+                prix: 580,
+                dlc: null
+            },
+            {
+                nom: "Pâtes",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Tomate, 1x Blé",
+                energie: 117,
+                prix: 30,
+                dlc: null
+            },
+            {
+                nom: "Pâtes au poisson",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Lait, 1x Poisson au choix, 1x Ail",
+                energie: 1282,
+                prix: 475,
+                dlc: null
+            },
+            {
+                nom: "Pâtes aux fruits de mer",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Lait, 1x Fruits de mer au choix",
+                energie: 921,
+                prix: 387,
+                dlc: null
+            },
+            {
+                nom: "Pâtes végétariennes",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Tomate, 1x Légume au choix, 1x Blé",
+                energie: 158,
+                prix: 43,
+                dlc: null
+            },
+                        {
+                nom: "Pétoncles crémeux à l'ail",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Citron, 1x Beurre, 1x Ail, 1x Pétoncle",
+                energie: 1844,
+                prix: 499,
+                dlc: null
+            },
+            {
+                nom: "Ragoût végétarien",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Pomme de terre, 1x Carotte, 1x Oignon",
+                energie: 617,
+                prix: 475,
+                dlc: null
+            },
+            {
+                nom: "Ratatouille",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Tomate, 1x Aubergine, 1x Oignon, 1x Courgette, 1x Épice au choix",
+                energie: 572,
+                prix: 914,
+                dlc: null
+            },
+            {
+                nom: "Risotto au poisson",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Riz, 1x Beurre, 1x Poisson au choix",
+                energie: 939,
+                prix: 386,
+                dlc: null
+            },
+            {
+                nom: "Salade copieuse",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "2x Légume au choix, 1x Laitue",
+                energie: 224,
+                prix: 33,
+                dlc: null
+            },
+            {
+                nom: "Salade de fruits de mer",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Laitue, 1x Fruits de mer au choix",
+                energie: 349,
+                prix: 68,
+                dlc: null
+            },
+            {
+                nom: "Salade de poisson",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Laitue, 1x Citron, 1x Poisson au choix",
+                energie: 1140,
+                prix: 92,
+                dlc: null
+            },
+            {
+                nom: "Salade délicieuse",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Laitue, 1x Concombre, 1x Légume au choix, 1x Épice au choix",
+                energie: 650,
+                prix: 292,
+                dlc: null
+            },
+            {
+                nom: "Salade méditerranéenne",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Concombre, 1x Tomate, 1x Oignon, 1x Laitue, 1x Épice au choix",
+                energie: 976,
+                prix: 605,
+                dlc: null
+            },
+            {
+                nom: "Salade ranch",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Laitue, 1x Poivron, 1x Maïs, 1x Tomate, 1x Oignon",
+                energie: 714,
+                prix: 396,
+                dlc: null
+            },
+                        {
+                nom: "Salade à la carpe",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Laitue, 1x Citron, 1x Carpe",
+                energie: 2310,
+                prix: 617,
+                dlc: null
+            },
+            {
+                nom: "Sandwich au beurre de cacahuète",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Blé, 1x Cacahuète",
+                energie: 592,
+                prix: 262,
+                dlc: null
+            },
+            {
+                nom: "Sandwich au homard",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Citron, 1x Blé, 1x Beurre, 1x Ail, 1x Homard",
+                energie: 4928,
+                prix: 1900,
+                dlc: null
+            },
+            {
+                nom: "Sandwich au poisson",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Blé, 1x Poisson au choix",
+                energie: 337,
+                prix: 34,
+                dlc: null
+            },
+            {
+                nom: "Saumon glacé au jus de pommes",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Pomme, 1x Saumon, 1x Canne à sucre",
+                energie: 1572,
+                prix: 271,
+                dlc: null
+            },
+            {
+                nom: "Saumon teriyaki",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Riz, 1x Soja, 1x Saumon, 1x Gingembre, 1x Canne à sucre",
+                energie: 1726,
+                prix: 637,
+                dlc: null
+            },
+            {
+                nom: "Sole meunière",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Citron, 1x Blé, 1x Beurre, 1x Sole",
+                energie: 2337,
+                prix: 637,
+                dlc: null
+            },
+            {
+                nom: "Soupe aux fruits de mer",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "2x Légume au choix, 1x Fruits de mer au choix",
+                energie: 340,
+                prix: 85,
+                dlc: null
+            },
+            {
+                nom: "Soupe de poireau",
+                categorie: "Plats",
+                etoiles: 1,
+                ingredients: "1x Poireau",
+                energie: 414,
+                prix: 370,
+                dlc: null
+            },
+            {
+                nom: "Soupe de poisson",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Légume au choix, 1x Lait, 1x Poisson au choix",
+                energie: 978,
+                prix: 268,
+                dlc: null
+            },
+                        {
+                nom: "Soupe wonton",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Oignon, 1x Blé, 1x Œuf, 1x Crevette",
+                energie: 2415,
+                prix: 1038,
+                dlc: null
+            },
+            {
+                nom: "Spaghetti arrabbiata",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Tomate, 1x Piment, 1x Blé",
+                energie: 373,
+                prix: 141,
+                dlc: null
+            },
+            {
+                nom: "Steak de poisson",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Tomate, 1x Poisson au choix, 1x Basilic",
+                energie: 537,
+                prix: 100,
+                dlc: null
+            },
+            {
+                nom: "Steak de poisson spectral",
+                categorie: "Plats",
+                etoiles: 5,
+                ingredients: "1x Poivron, 1x Asperge, 1x Citron, 1x Poisson de l'Ici et là, 1x Origan",
+                energie: 3282,
+                prix: 349,
+                dlc: null
+            },
+            {
+                nom: "Steak de thazard aigre-doux",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Citron, 1x Thazard, 1x Canne à sucre",
+                energie: 2292,
+                prix: 702,
+                dlc: null
+            },
+            {
+                nom: "Sushi",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Riz, 1x Poisson au choix",
+                energie: 405,
+                prix: 111,
+                dlc: null
+            },
+            {
+                nom: "Sushi au fugu",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Algues, 1x Riz, 1x Fugu",
+                energie: 3261,
+                prix: 1300,
+                dlc: null
+            },
+            {
+                nom: "Sushi au saumon",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Riz, 1x Saumon",
+                energie: 1000,
+                prix: 274,
+                dlc: null
+            },
+            {
+                nom: "Sushi au thon",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Algues, 1x Riz, 1x Thon, 1x Gingembre",
+                energie: 1206,
+                prix: 413,
+                dlc: null
+            },
+            {
+                nom: "Taco végétarien",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Légume au choix, 1x Maïs, 1x Piment, 1x Fromage",
+                energie: 925,
+                prix: 423,
+                dlc: null
+            },
+                        {
+                nom: "Tacos de poisson",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Maïs, 1x Piment, 1x Fromage, 1x Poisson au choix",
+                energie: 1171,
+                prix: 448,
+                dlc: null
+            },
+            {
+                nom: "Tamagoyaki",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Œuf, 1x Canne à sucre",
+                energie: 689,
+                prix: 310,
+                dlc: null
+            },
+            {
+                nom: "Tarte aux fruits de mer",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Beurre, 1x Fruits de mer au choix",
+                energie: 813,
+                prix: 331,
+                dlc: null
+            },
+            {
+                nom: "Tarte végétarienne",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Légume au choix, 1x Blé, 1x Beurre",
+                energie: 634,
+                prix: 279,
+                dlc: null
+            },
+            {
+                nom: "Tilapia et légumes poêlés",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "2x Légume au choix, 1x Tilapia",
+                energie: 2194,
+                prix: 862,
+                dlc: null
+            },
+            {
+                nom: "Truite arc-en-ciel grillée",
+                categorie: "Plats",
+                etoiles: 3,
+                ingredients: "1x Tomate, 1x Oignon, 1x Truite arc-en-ciel",
+                energie: 889,
+                prix: 338,
+                dlc: null
+            },
+            {
+                nom: "Udon sucré",
+                categorie: "Plats",
+                etoiles: 4,
+                ingredients: "1x Fruit de Dreamlight, 1x Riz, 1x Fruits de mer au choix, 1x Ingrédient sucré (Fève de cacao, Canne à sucre ou Vanille)",
+                energie: 1427,
+                prix: 180,
+                dlc: null
+            },
+            {
+                nom: "Œuf brouillé",
+                categorie: "Plats",
+                etoiles: 2,
+                ingredients: "1x Œuf, 1x Fromage",
+                energie: 1070,
+                prix: 520,
+                dlc: null
+            },
+            {
+                nom: "Banana Split",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Banane, 1x Lait, 1x Canne à sucre, 1x Glace pilée, 1x Ingrédient sucré (Fève de cacao, Canne à sucre ou Vanille)",
+                energie: 2074,
+                prix: 714,
+                dlc: null
+            },
+            {
+                nom: "Beignets",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Colza, 1x Œuf, 1x Canne à sucre",
+                energie: 912,
+                prix: 524,
+                dlc: null
+            },
+                        {
+                nom: "Biscuit \"Mon héros\"",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Beurre, 1x Fève de cacao ou 1x Vanille",
+                energie: 1137,
+                prix: 303,
+                dlc: null
+            },
+            {
+                nom: "Biscuits",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Blé, 1x Beurre, 1x Canne à sucre",
+                energie: 679,
+                prix: 294,
+                dlc: null
+            },
+            {
+                nom: "Biscuits aux pépites de chocolat",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Beurre, 1x Fève de cacao, 1x Canne à sucre",
+                energie: 1569,
+                prix: 373,
+                dlc: null
+            },
+            {
+                nom: "Biscuits du pays des merveilles",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Beurre, 1x Canne à sucre, 1x Vanille",
+                energie: 970,
+                prix: 406,
+                dlc: null
+            },
+            {
+                nom: "Bol d'œufs printaniers",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Fruit délici-œuf, 1x Œuf printanier sauvage, 1x L-ŒUF-gumes de printemps, 1x Canne à sucre, 1x Fève de cacao",
+                energie: 1942,
+                prix: 370,
+                dlc: null
+            },
+            {
+                nom: "Bonbon",
+                categorie: "Desserts",
+                etoiles: 1,
+                ingredients: "1x Fève de cacao, 1x Canne à sucre ou 1x Vanille",
+                energie: 123,
+                prix: 22,
+                dlc: null
+            },
+            {
+                nom: "Bonbon à la menthe",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Menthe, 1x Canne à sucre",
+                energie: 391,
+                prix: 128,
+                dlc: null
+            },
+            {
+                nom: "Bûche de Noël",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Cerise, 1x Blé, 1x Fève de cacao, 1x Vanille",
+                energie: 2147,
+                prix: 213,
+                dlc: null
+            },
+                        {
+                nom: "Cake aux fruits",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "3x Fruit au choix, 1x Blé",
+                energie: 1511,
+                prix: 96,
+                dlc: null
+            },
+            {
+                nom: "Cannoli",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Fromage, 1x Œuf, 1x Vanille",
+                energie: 1482,
+                prix: 678,
+                dlc: null
+            },
+            {
+                nom: "Cheesecake",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Fruit au choix, 1x Blé, 1x Fromage, 1x Canne à sucre",
+                energie: 1161,
+                prix: 332,
+                dlc: null
+            },
+            {
+                nom: "Chocolat chaud",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Lait, 1x Canne à sucre, 1x Fève de cacao",
+                energie: 1563,
+                prix: 401,
+                dlc: null
+            },
+            {
+                nom: "Chocolat chaud festif à la cerise",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Cerise, 1x Lait, 1x Canne à sucre, 1x Fève de cacao festive",
+                energie: 1932,
+                prix: 511,
+                dlc: null
+            },
+            {
+                nom: "Chocolat chaud festif à la menthe",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Lait, 1x Menthe, 1x Canne à sucre, 1x Fève de cacao festive",
+                energie: 1276,
+                prix: 523,
+                dlc: null
+            },
+            {
+                nom: "Chocolat chaud festif à la myrtille",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Myrtille, 1x Lait, 1x Canne à sucre, 1x Fève de cacao festive",
+                energie: 1647,
+                prix: 491,
+                dlc: null
+            },
+            {
+                nom: "Chocolat du printemps",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x L-ŒUF-gumes de printemps, 1x Canne à sucre, 1x Fève de cacao",
+                energie: 1392,
+                prix: 254,
+                dlc: null
+            },
+            {
+                nom: "Chocolat à la menthe",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Beurre, 1x Menthe, 1x Canne à sucre, 1x Fève de cacao",
+                energie: 1827,
+                prix: 490,
+                dlc: null
+            },
+            {
+                nom: "Crème glacée",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Lait, 1x Canne à sucre, 1x Glace pilée",
+                energie: 1158,
+                prix: 558,
+                dlc: null
+            },
+                        {
+                nom: "Crème glacée au chocolat",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Lait, 1x Fève de cacao, 1x Canne à sucre, 1x Glace pilée",
+                energie: 2074,
+                prix: 655,
+                dlc: null
+            },
+            {
+                nom: "Crème glacée de rêve",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Fruit de Dreamlight, 1x Lait, 1x Glace pilée",
+                energie: 1976,
+                prix: 588,
+                dlc: null
+            },
+            {
+                nom: "Crème glacée à la banane",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Banane, 1x Lait, 1x Canne à sucre, 1x Glace pilée",
+                energie: 1884,
+                prix: 641,
+                dlc: null
+            },
+            {
+                nom: "Crème glacée à la noix de coco",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Noix de coco, 1x Lait, 1x Canne à sucre, 1x Glace pilée",
+                energie: 2169,
+                prix: 661,
+                dlc: null
+            },
+            {
+                nom: "Crème glacée à la vanille",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Lait, 1x Canne à sucre, 1x Vanille, 1x Glace pilée",
+                energie: 1475,
+                prix: 688,
+                dlc: null
+            },
+            {
+                nom: "Crème pâtissière et fruits",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "3x Fruit au choix, 1x Lait, 1x Canne à sucre",
+                energie: 2332,
+                prix: 497,
+                dlc: null
+            },
+            {
+                nom: "Crêpe",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Œuf, 1x Lait, 1x Vanille",
+                energie: 1624,
+                prix: 768,
+                dlc: null
+            },
+            {
+                nom: "Cupcake de Minnie",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Pomme, 1x Blé, 1x Lait, 1x Beurre, 1x Canne à sucre",
+                energie: 2040,
+                prix: 745,
+                dlc: null
+            },
+            {
+                nom: "Cupcake de sirène",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Blé, 1x Lait, 1x Beurre, 1x Pétoncle, 1x Canne à sucre",
+                energie: 1690,
+                prix: 785,
+                dlc: null
+            },
+                        {
+                nom: "Cupcake de Spaceship Earth",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Noix de coco, 1x Blé, 1x Lait, 1x Beurre, 1x Canne à sucre",
+                energie: 2040,
+                prix: 745,
+                dlc: null
+            },
+            {
+                nom: "Cupcake de Stitch",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Myrtille, 1x Blé, 1x Lait, 1x Beurre, 1x Canne à sucre",
+                energie: 2040,
+                prix: 745,
+                dlc: null
+            },
+            {
+                nom: "Cupcake à la framboise de la princesse Aurore",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Framboise, 1x Blé, 1x Lait, 1x Beurre, 1x Canne à sucre",
+                energie: 1990,
+                prix: 738,
+                dlc: null
+            },
+            {
+                nom: "Gaufres",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Lait, 1x Œuf, 1x Canne à sucre",
+                energie: 1455,
+                prix: 706,
+                dlc: null
+            },
+            {
+                nom: "Gaufres au beurre de cacahuète",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Cacahuète, 1x Œuf, 1x Lait",
+                energie: 1938,
+                prix: 978,
+                dlc: null
+            },
+            {
+                nom: "Gaufres au chocolat",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Œuf, 1x Lait, 1x Fève de cacao",
+                energie: 2223,
+                prix: 735,
+                dlc: null
+            },
+            {
+                nom: "Gaufres à la confiture",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Fruit au choix, 1x Blé, 1x Œuf, 1x Lait",
+                energie: 1843,
+                prix: 709,
+                dlc: null
+            },
+            {
+                nom: "Glace pilée sucrée",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Glace pilée, 1x Ingrédient sucré (Fève de cacao, Canne à sucre ou Vanille)",
+                energie: 510,
+                prix: 219,
+                dlc: null
+            },
+            {
+                nom: "Glace à l'eau",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Fruit au choix, 1x Canne à sucre, 1x Glace pilée",
+                energie: 987,
+                prix: 265,
+                dlc: null
+            },
+            {
+                nom: "Glace à l'eau tropicale",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Fruit au choix, 1x Noix de coco, 1x Canne à sucre, 1x Glace pilée",
+                energie: 1989,
+                prix: 347,
+                dlc: null
+            },
+                        {
+                nom: "Granité acide",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Citron, 1x Canne à sucre, 1x Glace pilée",
+                energie: 1257,
+                prix: 282,
+                dlc: null
+            },
+            {
+                nom: "Granité nature",
+                categorie: "Desserts",
+                etoiles: 1,
+                ingredients: "1x Glace pilée",
+                energie: 410,
+                prix: 180,
+                dlc: null
+            },
+            {
+                nom: "Guimauves grillées",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "2x Guimauve rose, 2x Guimauve bleue",
+                energie: 3470,
+                prix: 300,
+                dlc: null
+            },
+            {
+                nom: "Gâteau d'anniversaire",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Blé, 1x Œuf, 1x Beurre, 1x Fève de cacao, 1x Canne à sucre",
+                energie: 2310,
+                prix: 749,
+                dlc: null
+            },
+            {
+                nom: "Gâteau d'Aurore",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Fruit au choix, 1x Blé, 1x Œuf, 1x Lait, 1x Canne à sucre",
+                energie: 2030,
+                prix: 786,
+                dlc: null
+            },
+            {
+                nom: "Gâteau de mariage",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Blé, 1x Beurre, 1x Œuf, 1x Canne à sucre, 1x Vanille",
+                energie: 1680,
+                prix: 785,
+                dlc: null
+            },
+            {
+                nom: "Gâteau à la banane",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Banane, 1x Blé, 1x Beurre",
+                energie: 1227,
+                prix: 308,
+                dlc: null
+            },
+            {
+                nom: "Gâteau à la carotte",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Carotte, 1x Blé, 1x Œuf, 1x Canne à sucre",
+                energie: 908,
+                prix: 427,
+                dlc: null
+            },
+            {
+                nom: "Gâteau à la noix de coco",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Noix de coco, 1x Blé, 1x Œuf, 1x Canne à sucre",
+                energie: 1750,
+                prix: 424,
+                dlc: null
+            },
+                        {
+                nom: "Gâteaux au pain d'épices d'Halloween",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Citrouille, 1x Blé, 1x Gingembre",
+                energie: 735,
+                prix: 1000,
+                dlc: null
+            },
+            {
+                nom: "Gâteaux au pain d'épices de Minnie",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Blé, 1x Gingembre",
+                energie: 379,
+                prix: 132,
+                dlc: null
+            },
+            {
+                nom: "Maison en pain d'épices",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Blé, 1x Œuf, 1x Gingembre, 1x Vanille, 1x Canne à sucre",
+                energie: 1460,
+                prix: 641,
+                dlc: null
+            },
+            {
+                nom: "Milk shake",
+                categorie: "Desserts",
+                etoiles: 1,
+                ingredients: "1x Beurre, Colza, Lait, Cacahuète ou Soja",
+                energie: 142,
+                prix: 82,
+                dlc: null
+            },
+            {
+                nom: "Pastéis de Nata",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Maïs, 1x Lait, 1x Œuf, 1x Vanille",
+                energie: 1645,
+                prix: 774,
+                dlc: null
+            },
+            {
+                nom: "Pommes au caramel",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Pomme, 1x Canne à sucre",
+                energie: 638,
+                prix: 56,
+                dlc: null
+            },
+            {
+                nom: "Queue de Chat de Cheshire",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Blé, 1x Œuf, 1x Fève de cacao, 1x Canne à sucre",
+                energie: 1655,
+                prix: 418,
+                dlc: null
+            },
+            {
+                nom: "Racinette",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Gingembre, 1x Canne à sucre, 1x Vanille",
+                energie: 690,
+                prix: 250,
+                dlc: null
+            },
+            {
+                nom: "Red Velvet",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Blé, 1x Fromage, 1x Œuf, 1x Fève de cacao, 1x Vanille",
+                energie: 2458,
+                prix: 783,
+                dlc: null
+            },
+            {
+                nom: "Repas joyeux",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Myrtille, 1x Framboise, 1x Banane, 1x Blé",
+                energie: 1938,
+                prix: 120,
+                dlc: null
+            },
+            {
+                nom: "S'mores",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "2x Blé, 1x Guimauve rose, 1x Guimauve bleue",
+                energie: 1832,
+                prix: 156,
+                dlc: null
+            },
+            {
+                nom: "Salade de fruits",
+                categorie: "Desserts",
+                etoiles: 1,
+                ingredients: "1x Fruit au choix",
+                energie: 450,
+                prix: 25,
+                dlc: null
+            },
+            {
+                nom: "Salade de fruits rouges",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Framboise, 1x Myrtille, 1x Groseille",
+                energie: 2210,
+                prix: 139,
+                dlc: null
+            },
+            {
+                nom: "Sorbet au citron",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Citron, 1x Glace pilée",
+                energie: 1112,
+                prix: 237,
+                dlc: null
+            },
+            {
+                nom: "Sorbet aux fruits",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Fruit au choix, 1x Glace pilée",
+                energie: 857,
+                prix: 222,
+                dlc: null
+            },
+            {
+                nom: "Sorbet aux fruits rouges",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Framboise, 1x Groseille, 1x Canne à sucre, 1x Glace pilée",
+                energie: 2179,
+                prix: 359,
+                dlc: null
+            },
+            {
+                nom: "Sorbet à la menthe",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Menthe, 1x Glace pilée",
+                energie: 695,
+                prix: 299,
+                dlc: null
+            },
+            {
+                nom: "Sorbet à la pomme",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Pomme, 1x Canne à sucre, 1x Glace pilée",
+                energie: 1077,
+                prix: 271,
+                dlc: null
+            },
+            {
+                nom: "Tarte au chocolat et à l'ail",
+                categorie: "Desserts",
+                etoiles: 5,
+                ingredients: "1x Blé, 1x Fromage, 1x Œuf, 1x Ail, 1x Fève de cacao",
+                energie: 2458,
+                prix: 783,
+                dlc: null
+            },
+            {
+                nom: "Tarte aux cerises",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Cerise, 1x Blé, 1x Beurre",
+                energie: 1497,
+                prix: 326,
+                dlc: null
+            },
+            {
+                nom: "Tarte aux fruits",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Framboise, 1x Blé, 1x Beurre",
+                energie: 1047,
+                prix: 297,
+                dlc: null
+            },
+            {
+                nom: "Tarte aux groseilles de Blanche Neige",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Groseille, 1x Blé, 1x Beurre",
+                energie: 1677,
+                prix: 338,
+                dlc: null
+            },
+            {
+                nom: "Tarte aux myrtilles",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Myrtille, 1x Blé, 1x Beurre",
+                energie: 1277,
+                prix: 308,
+                dlc: null
+            },
+            {
+                nom: "Tarte aux pommes",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Pomme, 1x Blé, 1x Beurre",
+                energie: 1137,
+                prix: 303,
+                dlc: null
+            },
+            {
+                nom: "Tarte fantaisie",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Fruit de Dreamlight, 1x Blé, 1x Beurre",
+                energie: 1497,
+                prix: 324,
+                dlc: null
+            },
+            {
+                nom: "Tarte meringuée",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Citron, 1x Blé, 1x Beurre, 1x Œuf",
+                energie: 2014,
+                prix: 667,
+                dlc: null
+            },
+            {
+                nom: "Thé aux perles",
+                categorie: "Desserts",
+                etoiles: 2,
+                ingredients: "1x Lait, 1x Canne à sucre",
+                energie: 714,
+                prix: 323,
+                dlc: null
+            },
+            {
+                nom: "Thé aux perles à la framboise",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Framboise, 1x Lait, 1x Canne à sucre",
+                energie: 1203,
+                prix: 377,
+                dlc: null
+            },
+            {
+                nom: "Thé aux perles à la groseille",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Groseille, 1x Lait, 1x Canne à sucre",
+                energie: 1833,
+                prix: 418,
+                dlc: null
+            },
+            {
+                nom: "Thé aux perles à la menthe",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Lait, 1x Menthe, 1x Canne à sucre",
+                energie: 1032,
+                prix: 460,
+                dlc: null
+            },
+            {
+                nom: "Thé aux perles à la noix de coco",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Noix de coco, 1x Lait, 1x Canne à sucre",
+                energie: 1653,
+                prix: 406,
+                dlc: null
+            },
+            {
+                nom: "Truc gris",
+                categorie: "Desserts",
+                etoiles: 3,
+                ingredients: "1x Fève de cacao, 1x Canne à sucre, 1x Produit laitier ou oléagineux (Beurre, Colza, Fromage, Œuf, Lait, Cacahuète ou Soja)",
+                energie: 1046,
+                prix: 175,
+                dlc: null
+            },
+            {
+                nom: "Œufs mimosas de printemps",
+                categorie: "Desserts",
+                etoiles: 4,
+                ingredients: "1x Fruit délici-œuf, 1x Œuf printanier sauvage, 1x L-ŒUF-gumes de printemps, 1x Basilic",
+                energie: 1095,
+                prix: 298,
+                dlc: null
+            },
+            {
+    nom: "Amandes rôties",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Amandes, 1x Agave",
+    energie: 1070,
+    prix: 86,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Arepas con queso",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Maïs, 1x Fromage, 1x Agave",
+    energie: 770,
+    prix: 309,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Baozi",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Soja, 1x N'importe quelle épice, 1x Porc",
+    energie: 842,
+    prix: 503,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Brochette de scorpion épicée",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Scorpion, 1x Paprika",
+    energie: 1792,
+    prix: 617,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Canapés au crabe",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Fromage, 1x Crabe",
+    energie: 2549,
+    prix: 1000,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Carpaccio de vers des sables",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Melon, 1x Ver des sables",
+    energie: 3004,
+    prix: 1100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ceviche d'alose",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Oignon, 1x Tomate, 1x Citron, 1x Alose",
+    energie: 1696,
+    prix: 427,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ceviche en conque",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Oignon, 1x Tomate, 1x Citron, 1x Escargot de mer",
+    energie: 2646,
+    prix: 712,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Dumplings",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x N'importe quel légume, 1x Blé, 1x Soja, 1x N'importe quelle viande",
+    energie: 710,
+    prix: 493,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Dumplings végétariens",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x N'importe quel légume, 1x Blé, 1x Soja",
+    energie: 225,
+    prix: 109,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Falafel",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Haricots, 1x Cumin, 1x Ail",
+    energie: 528,
+    prix: 159,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Jus de palourde",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Tomate, 1x Palourde",
+    energie: 289,
+    prix: 93,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Latte royal",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Lait, 1x Majesthé",
+    energie: 814,
+    prix: 338,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Mille aiguilles",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Cactibaies, 1x Étoile de mer bleue brillante, 1x Jolie étoile de mer rose",
+    energie: 5000,
+    prix: 2400,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Salade de boulghour",
+    categorie: "Hors-d'œuvre",
+    etoiles: 5,
+    ingredients: "1x Concombre, 1x Tomate, 1x Blé, 1x Menthe, 1x N'importe quelle épice",
+    energie: 910,
+    prix: 396,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Salade de chou",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Chou, 1x Carotte",
+    energie: 387,
+    prix: 389,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Soupe tomate basilic",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Tomate, 1x Basilic",
+    energie: 255,
+    prix: 93,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Takoyaki",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Algues, 1x Œuf, 1x Soja, 1x Pieuvre",
+    energie: 2164,
+    prix: 898,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Thé glacé royal",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Majesthé, 1x Glace pilée",
+    energie: 610,
+    prix: 234,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Thé royal",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Majesthé",
+    energie: 218,
+    prix: 36,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Écrous et boulons",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Amandes, 1x Poisson-robot",
+    energie: 3195,
+    prix: 866,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Étoile de mer bleue brillante grillée",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Menthe, 1x Étoile de mer bleue brillante",
+    energie: 3118,
+    prix: 1200,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Étoile de mer rose au barbecue",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Paprika, 1x Jolie étoile de mer rose",
+    energie: 2812,
+    prix: 1200,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ajiaco",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Maïs, 1x Pomme de terre, 1x Volaille",
+    energie: 757,
+    prix: 898,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Bagel au sésame",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Blé, 1x N'importe quel ingrédient sucré",
+    energie: 160,
+    prix: 26,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Bagel tartiné de fromage",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Fromage, 1x N'importe quel ingrédient sucré",
+    energie: 652,
+    prix: 280,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Biryani",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Riz, 1x Cannelle, 1x Cumin, 1x Menthe, 1x Volaille",
+    energie: 1468,
+    prix: 1000,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Bon vieux hamburger",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Laitue, 1x Blé, 1x Gibier",
+    energie: 634,
+    prix: 1400,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Bouillab-en-ciel",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Tomate, 1x N'importe quel légume, 1x Truite arc-en-ciel, 1x Crevette prismatique, 1x N'importe quel fruit de mer",
+    energie: 4174,
+    prix: 2000,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Burrito",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Haricots, 1x Cumin, 1x N'importe quelle viande",
+    energie: 809,
+    prix: 473,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Choucroute-saucisses",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Chou, 1x Pomme de terre, 1x Porc",
+    energie: 958,
+    prix: 884,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Club sandwich",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Tomate, 1x Blé, 1x Porc, 1x Volaille",
+    energie: 1075,
+    prix: 1100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Coq en barbouille",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Oignon, 1x N'importe quel légume, 1x Raisin, 1x Volaille",
+    energie: 880,
+    prix: 1000,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Cuisse de dinde",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Cumin, 1x Paprika, 1x Agave, 1x Volaille",
+    energie: 1123,
+    prix: 884,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Dahl aux lentilles corail",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Piment, 1x Tomate, 1x Lentilles corail",
+    energie: 405,
+    prix: 357,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Fajitas fabuleuses",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x N'importe quel légume, 1x N'importe quel légume, 1x Blé, 1x Cumin, 1x Volaille",
+    energie: 852,
+    prix: 851,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Frites",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Yuccarina, 1x Igname, 1x Colza",
+    energie: 387,
+    prix: 358,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Hamburger au fromage",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x N'importe quel légume, 1x Blé, 1x Fromage, 1x Gibier",
+    energie: 1113,
+    prix: 1700,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Hamburger royal",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x N'importe quel légume, 1x Blé, 1x Fromage, 1x Porc, 1x Gibier",
+    energie: 1670,
+    prix: 2300,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Hamburger écarlate",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x N'importe quel légume, 1x Blé, 1x Lentilles corail",
+    energie: 187,
+    prix: 231,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Haricots en sauce",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Haricots, 1x Porc",
+    energie: 544,
+    prix: 388,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Maki rouleau du dragon",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Algues, 1x N'importe quel légume, 1x Riz, 1x Anguille électrique",
+    energie: 3193,
+    prix: 1600,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Meilleur poisson de tous les temps",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Céleri, 1x Poisson-robot, 1x Cumin, 1x Escargot de mer",
+    energie: 4420,
+    prix: 1400,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Moqueca de Pirarucu",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "2x N'importe quel légume, 1x Noix de coco, 1x Pirarucu",
+    energie: 3453,
+    prix: 1000,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Mélange du bayou",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Céleri, 1x Riz, 1x Beurre, 1x N'importe quelle épice, 1x Crevette prismatique",
+    energie: 4238,
+    prix: 2400,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ormeaux braisés",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Champignon, 1x Ail, 1x Huître, 1x Escargot de mer",
+    energie: 2500,
+    prix: 570,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Osso buco osseux",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Céleri, 1x N'importe quel légume, 1x Raisin, 1x Poisson-squelette",
+    energie: 1192,
+    prix: 272,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pizza hawaïenne",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Tomate, 1x Ananas, 1x Blé, 1x Fromage, 1x Porc",
+    energie: 1506,
+    prix: 1500,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Porc effiloché",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Oignon, 1x Tomate, 1x Origan, 1x Porc",
+    energie: 1021,
+    prix: 738,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Poulet au beurre",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Tomate, 1x Citron, 1x Beurre, 1x Cumin, 1x Volaille",
+    energie: 2142,
+    prix: 1200,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Poulet tandoori",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Piment, 1x Cumin, 1x Paprika, 1x Volaille",
+    energie: 1199,
+    prix: 964,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Poulet épicé",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Oignon, 1x Ail, 1x N'importe quelle épice, 1x Volaille",
+    energie: 1229,
+    prix: 1100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pousses de bambou braisées",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Bambou, 1x Colza, 1x Soja, 1x Gingembre",
+    energie: 898,
+    prix: 401,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pupusas Revueltas",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Maïs, 1x Haricots, 1x Volaille",
+    energie: 627,
+    prix: 790,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pâtes au fromage classiques",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Blé, 1x Fromage",
+    energie: 541,
+    prix: 236,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pâtes aux herbes",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Beurre, 1x N'importe quelle épice",
+    energie: 759,
+    prix: 289,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ragoût de la Voie lactée",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Navet, 1x Figues cosmiques, 1x Lait, 1x Truite arc-en-ciel",
+    energie: 1872,
+    prix: 733,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ragoût de sable",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x N'importe quel légume, 1x Ver des sables, 1x Poisson des dunes, 1x Poisson des sables, 1x N'importe quelle épice",
+    energie: 5000,
+    prix: 2200,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Ramen",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Œuf, 1x Porc",
+    energie: 1128,
+    prix: 660,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rouleau Rhapsodie",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Yuccarina, 1x Algues, 1x N'importe quel légume, 1x Riz",
+    energie: 335,
+    prix: 301,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rôti",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x N'importe quelle viande",
+    energie: 450,
+    prix: 300,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Saucisse de Francfort classique",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Gibier, 1x Volaille, 1x Porc",
+    energie: 1511,
+    prix: 2600,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Sauté aigre-doux",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Brocoli, 1x Fantasmangue, 1x Ananas, 1x Colza, 1x Volaille",
+    energie: 2350,
+    prix: 2100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Schnitzel",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Colza, 1x Volaille",
+    energie: 640,
+    prix: 854,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Shawarma",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Citron, 1x Riz, 1x Cannelle, 1x Ail, 1x Gibier",
+    energie: 2048,
+    prix: 1800,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Shish Taouk",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Citron, 1x Riz, 1x Ail, 1x Origan, 1x Volaille",
+    energie: 1928,
+    prix: 1100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Soupe piquante au piranha",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Bambou, 1x Piment, 1x Piranha",
+    energie: 4001,
+    prix: 1900,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Souvlaki",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Citron, 1x Menthe, 1x Paprika, 1x Volaille",
+    energie: 1816,
+    prix: 949,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Steak de hamburger",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Pomme de terre, 1x N'importe quel légume, 1x Haricots, 1x Gibier",
+    energie: 855,
+    prix: 1700,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Taco à la viande",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Piment, 1x Maïs, 1x N'importe quel légume, 1x Cumin, 1x Gibier",
+    energie: 1112,
+    prix: 1700,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tartiflette de navet",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Navet, 1x Fromage, 1x Porc",
+    energie: 1459,
+    prix: 863,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tartiflette végétarienne aux navets",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Champignon, 1x Navet, 1x Soja",
+    energie: 816,
+    prix: 399,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tofu",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Soja",
+    energie: 142,
+    prix: 82,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tourte à la viande",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Beurre, 1x N'importe quelle viande",
+    energie: 1047,
+    prix: 618,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tourtière",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Pomme de terre, 1x N'importe quel légume, 1x Blé, 1x Gibier",
+    energie: 814,
+    prix: 1700,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Yakisoba",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Chou, 1x Blé, 1x Porc",
+    energie: 789,
+    prix: 710,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Barbe à papa",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Agave, 1x Canne à sucre",
+    energie: 298,
+    prix: 56,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Charlotte",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Fraise, 1x Blé, 1x Agave",
+    energie: 759,
+    prix: 69,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Compote de pommes",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Pomme, 1x Cannelle",
+    energie: 823,
+    prix: 71,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Croissant",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Blé, 1x Beurre",
+    energie: 566,
+    prix: 249,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Crêpe en portefeuille",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Poires nichées, 1x Blé, 1x Œuf, 1x Lait",
+    energie: 1938,
+    prix: 715,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Cupcakes",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Cerise, 1x Blé, 1x Œuf, 1x Agave",
+    energie: 1853,
+    prix: 433,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Dattes farcies",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Amandes, 1x Dattes",
+    energie: 1495,
+    prix: 91,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Donut glacé",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Œuf, 1x N'importe quel ingrédient sucré",
+    energie: 760,
+    prix: 336,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Donut à la cannelle",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Œuf, 1x Cannelle, 1x N'importe quel ingrédient sucré",
+    energie: 1094,
+    prix: 406,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Glace à l'italienne à l'ananas",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Ananas, 1x Glace pilée",
+    energie: 717,
+    prix: 886,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Gâteau aux fraises",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Fraise, 1x Blé, 1x Œuf",
+    energie: 1173,
+    prix: 342,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Gâteau de lune",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Haricots, 1x Colza, 1x Agave",
+    energie: 465,
+    prix: 276,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Kouign-Amann",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 2x Beurre, 1x Agave",
+    energie: 1358,
+    prix: 610,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Larves gastronomiques",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Ver des sables, 1x Scorpion, 1x Escargot de mer",
+    energie: 5000,
+    prix: 2000,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Maamouls",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Amandes, 1x Dattes, 1x Blé",
+    energie: 1614,
+    prix: 100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Macarons au caramel",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Amandes, 1x Œuf, 1x Agave",
+    energie: 1724,
+    prix: 401,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Macarons au chocolat",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Amandes, 1x Œuf, 1x Fève de cacao",
+    energie: 2354,
+    prix: 419,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Macarons français",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Amandes, 1x Œuf",
+    energie: 1461,
+    prix: 340,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Macarons à la confiture",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Amandes, 1x N'importe quel fruit, 1x Œuf",
+    energie: 1581,
+    prix: 378,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Macarons à la vanille",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Amandes, 1x Œuf, 1x Vanille",
+    energie: 1787,
+    prix: 436,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Macarons épicés",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Piment, 1x Amandes, 1x Œuf",
+    energie: 1796,
+    prix: 475,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Makrout",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Dattes, 1x Blé, 1x Colza, 1x Cannelle",
+    energie: 1157,
+    prix: 254,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Milk-shake aux fruits",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x N'importe quel fruit, 1x Lait, 1x Glace pilée",
+    energie: 1113,
+    prix: 544,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Milk-shake stellaire",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Figues cosmiques, 1x Lait, 1x Glace pilée",
+    energie: 1169,
+    prix: 562,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Muffin aux bananes sans sucre",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Banane, 1x Blé",
+    energie: 677,
+    prix: 39,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Muffin aux fruits sans sucre",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x N'importe quel fruit, 1x Blé",
+    energie: 117,
+    prix: 13,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Muffin aux myrtilles sans sucre",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Myrtille, 1x Blé",
+    energie: 677,
+    prix: 39,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Muffin explosion de fruits sans sucre",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "2x N'importe quel fruit, 1x Blé, 1x Agave",
+    energie: 354,
+    prix: 66,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pain aux raisins",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "2x N'importe quel fruit, 1x Blé, 1x Beurre",
+    energie: 705,
+    prix: 314,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pop corn",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Maïs, 1x Colza",
+    energie: 201,
+    prix: 161,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pop corn sucré",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Maïs, 1x Colza, 1x Agave",
+    energie: 390,
+    prix: 209,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Roulé à la cannelle",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Beurre, 1x Œuf, 1x Cannelle",
+    energie: 1548,
+    prix: 663,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Salade basilic et fruits rouges",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Myrtille, 1x Fraise, 1x Basilic",
+    energie: 1355,
+    prix: 142,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Sandwich à la confiture de framboise",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Framboise, 1x Blé",
+    energie: 549,
+    prix: 29,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Taiyaki",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Haricots, 1x Poisson des sables",
+    energie: 374,
+    prix: 102,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tarte aux baies piquantes",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x Cactibaies, 1x Fraise, 1x Blé, 1x Beurre, 1x N'importe quelle épice",
+    energie: 2188,
+    prix: 421,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tarte aux fraises",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Fraise, 1x Blé, 1x Beurre",
+    energie: 1092,
+    prix: 300,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tarte Tatin aux poires",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Poires nichées, 1x Blé, 1x Œuf",
+    energie: 1218,
+    prix: 345,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Thé aux perles au melon",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Melon, 1x Lait, 1x Canne à sucre",
+    energie: 911,
+    prix: 478,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Thé aux perles à la fantasmangue",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Fantasmangue, 1x Lait, 1x Canne à sucre",
+    energie: 1833,
+    prix: 418,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tofu sucré",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x N'importe quel fruit, 1x Soja",
+    energie: 183,
+    prix: 100,
+    dlc: "rift-in-time"
+},
+{
+    nom: "Borscht au babeurre",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Betterave, 1x Lait, 1x Œuf, 1x Aneth",
+    energie: 766,
+    prix: 1656,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Croquettes de poisson alpines",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Bar alpin rouge, 1x Aneth",
+    energie: 2370,
+    prix: 1000,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Salade bouquet écarlate",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Chou frisé écarlate",
+    energie: 160,
+    prix: 34,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Soda au nectar pétillant",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Carambole, 1x Glace pilée",
+    energie: 247,
+    prix: 1197,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sélection de poissons fumés",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Poisson blanc des montagnes, 1x Thon, 1x N'importe quel poisson",
+    energie: 288,
+    prix: 1701,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Thé au miel et au cynorhodon",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Corail de miel",
+    energie: 210,
+    prix: 570,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Bento amical",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Chou frisé écarlate, 1x N'importe quel légume, 1x Poisson tigré, 1x Corail de miel",
+    energie: 2700,
+    prix: 3877,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Carottes glacées au miel",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Carotte, 1x Aneth, 1x Corail de miel",
+    energie: 362,
+    prix: 944,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Céréales canines croustillantes",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Pêche à aiguilles, 1x Orge perlé",
+    energie: 107,
+    prix: 7796,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Diplomate rétro à la pêche",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Pêche à aiguilles, 1x N'importe quel fruit, 1x Orge perlé, 1x Lait, 1x Canne à sucre",
+    energie: 544,
+    prix: 1752,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Eton Mess",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Groseilles rouges, 1x Pêche à aiguilles, 1x Œuf",
+    energie: 407,
+    prix: 1994,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Gelée à l'ananas poissonneux",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Chou frisé écarlate, 1x Escargot mètre ruban, 1x Poisson en gelée, 1x Crabe, 1x N'importe quel poisson",
+    energie: 2700,
+    prix: 5000,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Hors-d'œuvre au chou frisé écarlate et au fromage",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Chou frisé écarlate, 1x Blé, 1x Fromage",
+    energie: 294,
+    prix: 694,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Minuscules cupcakes 101 dalmatiens",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Grains de café chocolat foncé, 1x Blé, 1x Œuf, 1x Canne à sucre",
+    energie: 460,
+    prix: 862,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pancakes au miel",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Œuf, 1x Corail de miel",
+    energie: 555,
+    prix: 1263,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pizza de fée",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Paillettes féeriques, 1x Champignon bouton, 1x Tomate, 1x Blé khorasan féerique, 1x Fromage",
+    energie: 718,
+    prix: 1268,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Poisson blanc cuisiné et betteraves rôties",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Betterave, 1x Poisson blanc des montagnes",
+    energie: 400,
+    prix: 66,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Potage à la citrouille dans un bol de pain",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Citrouille, 1x Blé khorasan féerique, 1x Lait, 1x Poisson tigré",
+    energie: 3900,
+    prix: 4153,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Ragoût bouton",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Carotte, 1x Champignon bouton",
+    energie: 135,
+    prix: 375,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Salade en gelée",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Chou frisé écarlate, 1x Poisson en gelée",
+    energie: 1300,
+    prix: 2717,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sandwich au jambon d'Horace",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x N'importe quel légume, 1x Orge perlé, 1x Fromage",
+    energie: 326,
+    prix: 643,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Service à thé du goûter",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x N'importe quel légume, 1x Grains de café chocolat foncé, 1x Pêche à aiguilles, 1x Orge perlé",
+    energie: 985,
+    prix: 235,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Spaetzle à la betterave",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Betterave, 1x Blé, 1x Œuf",
+    energie: 339,
+    prix: 778,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Stargazy Pie",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Escargot mètre ruban, 1x Combattant à nageoire satinée, 1x Bar alpin rouge",
+    energie: 1900,
+    prix: 5000,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sélection de petit déjeuner feutrée",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Œuf, 1x Combattant à nageoire satinée, 1x Champignon bouton",
+    energie: 1000,
+    prix: 2597,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Terrine de poisson en gelée",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Poisson en gelée",
+    energie: 1200,
+    prix: 2450,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Baguettes de fée",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Carambole, 1x Fruit sucette, 1x N'importe quel fruit",
+    energie: 229,
+    prix: 1028,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Biscuits de la vallée à la groseille rouge",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Groseilles rouges, 1x Lait, 1x Œuf",
+    energie: 676,
+    prix: 1895,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Biscuits linzer à la groseille rouge",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Groseilles rouges, 1x Blé, 1x Beurre, 1x Canne à sucre",
+    energie: 365,
+    prix: 1379,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Gâteau chaussure de fée",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x Grains de café chocolat foncé, 1x Blé khorasan féerique, 1x Œuf, 1x Beurre, 1x Corail de miel",
+    energie: 1200,
+    prix: 2052,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Gâteau dôme à la crème glacée de fée",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Paillettes féeriques, 1x Groseilles rouges, 1x Blé khorasan féerique, 1x Glace pilée",
+    energie: 554,
+    prix: 1489,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "La Belle et les Betteraves Napoléon",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x Betterave, 1x Groseilles rouges, 1x Œuf, 1x Beurre, 1x Lait",
+    energie: 2782,
+    prix: 1100,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pain féerique",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Paillettes féeriques, 1x Blé khorasan féerique",
+    energie: 243,
+    prix: 360,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pile de brownies à la betterave",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Betterave, 1x Œuf, 1x N'importe quel ingrédient sucré",
+    energie: 363,
+    prix: 826,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Queues de Tigrou",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Paillettes féeriques, 1x Fruit sucette",
+    energie: 253,
+    prix: 437,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sculpture en sucre de betterave",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Betterave, 1x Canne à sucre",
+    energie: 223,
+    prix: 51,
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Ambroisie étincelante",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Épice foudroyante, 1x Ambroisie",
+    energie: 883,
+    prix: 175,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Crackers au seigle féerique",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Seigle féerique",
+    energie: 126,
+    prix: 74,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Crème aux graines de chia simple",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Graines de chia",
+    energie: 80,
+    prix: 7,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Feta et olives au four",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Feta feuillet, 1x Olives",
+    energie: 815,
+    prix: 142,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pommes de terre à la grecque",
+    categorie: "Hors-d'œuvre",
+    etoiles: 5,
+    ingredients: "1x Pomme de terre, 1x N'importe quel fruit, 1x Ail, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 688,
+    prix: 351,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porcinis sautés",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Porcinis, 1x Ail",
+    energie: 500,
+    prix: 136,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Salade de radicchio",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Chou-fleur, 1x Haricots verts, 1x Radicchio, 1x Radis",
+    energie: 835,
+    prix: 739,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Smoothie au melon miel",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Melon miel, 1x Yaourt nature",
+    energie: 769,
+    prix: 318,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Smoothie aux fraises spirales",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Fraises spirales, 1x Yaourt nature",
+    energie: 1410,
+    prix: 221,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Smoothie aux kakis",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Kaki, 1x Yaourt nature",
+    energie: 1070,
+    prix: 188,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Smoothie aux physalis",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Physalis, 1x Yaourt nature",
+    energie: 781,
+    prix: 227,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Smoothie aux pommes d'or",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Pomme d'or, 1x Yaourt nature",
+    energie: 985,
+    prix: 299,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Smoothie à l'ambroisie",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Yaourt nature, 1x Ambroisie",
+    energie: 1155,
+    prix: 247,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tapenade olympienne",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x Melon miel, 1x Grain élyséen, 1x Olives, 1x N'importe quelle épice",
+    energie: 1090,
+    prix: 456,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tzatziki",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Concombre, 1x Yaourt nature, 1x Ail",
+    energie: 1094,
+    prix: 460,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Éclair de foudre",
+    categorie: "Hors-d'œuvre",
+    etoiles: 5,
+    ingredients: "1x Périophthalme stygien, 1x Lamproie, 2x Épice foudroyante, 1x N'importe quel ingrédient sucré",
+    energie: 5000,
+    prix: 5000,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Ail saumuré",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Ail, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 383,
+    prix: 119,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Assiette d'olives",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Olives",
+    energie: 610,
+    prix: 42,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Brochette chimérique",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Chou de Bruxelles, 1x Poisson volant, 1x N'importe quel poisson, 1x Hippocampe, 1x Escargot trompette",
+    energie: 2720,
+    prix: 481,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Cacio e Pepe",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Grain élyséen, 1x Feta feuillet, 1x Poivre noir",
+    energie: 379,
+    prix: 403,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Casserole de haricots verts",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Haricots verts, 1x Oignon, 1x Porcinis",
+    energie: 652,
+    prix: 607,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Caviar vert saumuré",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Caviar vert, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 185,
+    prix: 77,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Cepelinai à l'hippocampe",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Oignon, 1x Pomme de terre, 1x Fraises spirales, 1x Poivre noir, 1x Hippocampe",
+    energie: 2634,
+    prix: 925,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chou-fleur saumuré",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Chou-fleur, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 269,
+    prix: 84,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Choux de Bruxelles au four",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Chou de Bruxelles, 1x Ail",
+    energie: 959,
+    prix: 104,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Courgerond farci",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Courgerond, 1x Ail, 1x Ambroisie",
+    energie: 980,
+    prix: 225,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Crabe ésotérique à l'ail",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Ail, 1x Cristal de sel, 1x N'importe quelle épice, 1x Bernard-l'hermite à chapeau de sorcier",
+    energie: 3250,
+    prix: 1300,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Crème aux graines de chia",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Rhubarbe, 1x Graines de chia, 1x Cannelle, 1x N'importe quel ingrédient sucré",
+    energie: 742,
+    prix: 425,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Cullen skink au poisson-loup",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Oignon, 1x Pomme de terre, 1x Yaourt nature, 1x Loup de mer",
+    energie: 1680,
+    prix: 736,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Escargot aquatique",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Ail, 1x Cristal de sel, 1x Escargot trompette",
+    energie: 581,
+    prix: 182,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Flocons d'avoine",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Avoine",
+    energie: 210,
+    prix: 118,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Haricots verts au four",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Haricots verts, 1x Ail",
+    energie: 379,
+    prix: 336,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Haricots verts saumuré",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Haricots verts, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 246,
+    prix: 341,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Kebab de carpe koï grillée",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Concombre, 1x Blé, 1x Olives, 1x Carpe koï, 1x N'importe quelle épice",
+    energie: 1428,
+    prix: 417,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Loup de mer en croûte de sel",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Loup de mer, 1x Cristal de sel",
+    energie: 602,
+    prix: 123,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Moules à la vapeur",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Moule",
+    energie: 290,
+    prix: 90,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Moules à la vapeur à l'ail",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Oignon, 1x Ail, 1x Moule",
+    energie: 825,
+    prix: 413,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Orge et légumes au four",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Chou de Bruxelles, 1x Oignon, 1x N'importe quel légume, 1x Orge, 1x Feta feuillet",
+    energie: 1422,
+    prix: 476,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pain aux graines de chia",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Graines de chia, 1x Œufs d'oiseau-pelle",
+    energie: 478,
+    prix: 122,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pain sans levure et feta",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x Feta feuillet, 1x Cristal de sel",
+    energie: 309,
+    prix: 135,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pancakes au caviar vert et aux graines de chia",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Caviar vert, 1x Blé, 1x Graines de chia, 1x Œufs d'oiseau-pelle",
+    energie: 549,
+    prix: 162,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pancakes au kaki et aux graines de chia",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Kaki, 1x Blé, 1x Graines de chia, 1x Œufs d'oiseau-pelle",
+    energie: 1072,
+    prix: 169,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pancakes aux fraises spirales et aux graines de chia",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Fraises spirales, 1x Blé, 1x Graines de chia, 1x Œufs d'oiseau-pelle",
+    energie: 1452,
+    prix: 207,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pancakes aux physalis et aux graines de chia",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Physalis, 1x Blé, 1x Graines de chia, 1x Œufs d'oiseau-pelle",
+    energie: 749,
+    prix: 214,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pizza d'Argos",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Oignon, 1x N'importe quel légume, 1x Grain élyséen, 1x Feta feuillet, 1x Olives",
+    energie: 1384,
+    prix: 668,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Poisson au four à la grecque",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Grain élyséen, 1x Olives, 1x Périophthalme stygien, 1x Cristal de sel, 1x Ambroisie",
+    energie: 5000,
+    prix: 2800,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porcini farci au courgerond",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Porcinis, 1x Courgerond, 1x Poivre noir",
+    energie: 400,
+    prix: 250,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porcini farcis au radicchio",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Porcinis, 1x Radicchio, 1x Poivre noir",
+    energie: 677,
+    prix: 370,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porcinis farcis aux choux de Bruxelles",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Porcinis, 1x Chou de Bruxelles, 1x Poivre noir",
+    energie: 1063,
+    prix: 235,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porridge garni au caviar vert",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Caviar vert, 2x Avoine, 1x Ambroisie",
+    energie: 1142,
+    prix: 431,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porridge garni au melon miel",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Melon miel, 2x Avoine, 1x Ambroisie",
+    energie: 1328,
+    prix: 588,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porridge garni aux kakis",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Kaki, 2x Avoine, 1x Ambroisie",
+    energie: 1665,
+    prix: 438,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porridge garni à la pomme d'or",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Pomme d'or, 2x Avoine, 1x Ambroisie",
+    energie: 1570,
+    prix: 566,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porridge garni à la rhubarbe",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Rhubarbe, 2x Avoine, 1x Ambroisie",
+    energie: 1370,
+    prix: 744,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porridge écossais",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x N'importe quel fruit, 1x Avoine",
+    energie: 255,
+    prix: 139,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pâtes au bernard-l'hermite",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Blé, 1x N'importe quelle épice, 1x Bernard-l'hermite à chapeau de sorcier",
+    energie: 2829,
+    prix: 1100,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Quenelles de poisson volant",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Porcinis, 1x N'importe quel légume, 1x Feta feuillet, 1x N'importe quel produit laitier, 1x Poisson volant",
+    energie: 890,
+    prix: 325,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Radicchio saumuré",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Radicchio, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 474,
+    prix: 226,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Radis saumurés",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Radis, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 314,
+    prix: 235,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Risotto aux moules",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Riz, 1x Olives, 1x Ail, 1x N'importe quelle épice, 1x Moule",
+    energie: 1488,
+    prix: 377,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Salade caprese",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x N'importe quel légume, 1x Feta feuillet, 1x Olives, 1x Cristal de sel, 1x N'importe quelle épice",
+    energie: 1092,
+    prix: 244,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Salade d'algues",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Radis, 1x N'importe quel légume, 1x Caviar vert, 1x Poivre noir",
+    energie: 382,
+    prix: 365,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Salade d'orge",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Chou-fleur, 1x Radis, 1x Orge, 1x N'importe quelle épice",
+    energie: 453,
+    prix: 280,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Salade grecque",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Concombre, 1x Radis, 1x N'importe quel légume, 1x Feta feuillet, 1x Olives",
+    energie: 1476,
+    prix: 654,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Salade électrique au radicchio et au kaki",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Radicchio, 1x Kaki, 1x Épice foudroyante",
+    energie: 1176,
+    prix: 303,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Sashimi de calamar",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Calamar",
+    energie: 1650,
+    prix: 600,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Sashimi de carpe koï",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Carpe koï",
+    energie: 290,
+    prix: 60,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Sashimi de lamproie",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Lamproie",
+    energie: 2930,
+    prix: 1800,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Sashimi de thon",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Thon",
+    energie: 610,
+    prix: 114,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Spanakopita",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Oignon, 1x Épinards, 1x Feta feuillet, 1x Ail, 1x N'importe quelle épice",
+    energie: 982,
+    prix: 561,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Steak de chou-fleur",
+    categorie: "Plats",
+    etoiles: 1,
+    ingredients: "1x Chou-fleur",
+    energie: 165,
+    prix: 30,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Un thé des plus curieux",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Fraises spirales, 1x Baies acidulées, 1x Yaourt nature, 1x Cristal de sel",
+    energie: 2377,
+    prix: 345,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Yaourt de petit déjeuner garni",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Fraises spirales, 1x Avoine, 1x Yaourt nature, 1x Ambroisie",
+    energie: 2425,
+    prix: 508,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Œufs d'oiseau-pelle Bénédicte",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Fraises spirales, 1x Grain élyséen, 1x Œufs d'oiseau-pelle, 1x Cristal de sel",
+    energie: 1522,
+    prix: 420,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Biscuits au gingembre de Pimprenelle",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x Baies acidulées, 1x Seigle féerique, 1x Œufs d'oiseau-pelle, 1x Gingembre, 1x Noix de muscade",
+    energie: 2596,
+    prix: 443,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Biscuits à la cannelle",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Yaourt nature, 1x Cannelle, 1x N'importe quel ingrédient sucré",
+    energie: 1037,
+    prix: 256,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Biscuits à la foudre",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Yaourt nature, 1x Épice foudroyante, 1x N'importe quel ingrédient sucré",
+    energie: 1009,
+    prix: 308,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Biscuits à la muscade",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Yaourt nature, 1x Noix de muscade, 1x N'importe quel ingrédient sucré",
+    energie: 1598,
+    prix: 278,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Dessert aux baies acidulées",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Baies acidulées, 1x Ambroisie",
+    energie: 1325,
+    prix: 143,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Délice d'Aphrodite",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Pomme d'or, 1x Ambroisie",
+    energie: 1070,
+    prix: 234,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fondue acidulée au kaki",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Kaki, 1x Baies acidulées",
+    energie: 1240,
+    prix: 84,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fondue acidulée au melon miel",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Melon miel, 1x Baies acidulées",
+    energie: 939,
+    prix: 214,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fondue acidulée aux fraises spirales",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Fraises spirales, 1x Baies acidulées",
+    energie: 1580,
+    prix: 117,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fondue acidulée aux physalis",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Physalis, 1x Baies acidulées",
+    energie: 951,
+    prix: 123,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Gâteau des Enfers",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x Seigle féerique, 1x Œufs d'oiseau-pelle, 1x Yaourt nature, 1x Noix de muscade, 1x Ambroisie",
+    energie: 2746,
+    prix: 603,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Gâteau à la cannelle",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Œufs d'oiseau-pelle, 1x Yaourt nature, 1x Cannelle",
+    energie: 1330,
+    prix: 348,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Gâteau à la foudre",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Œufs d'oiseau-pelle, 1x Yaourt nature, 1x Épice foudroyante",
+    energie: 1302,
+    prix: 400,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Gâteau à la muscade",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Blé, 1x Œufs d'oiseau-pelle, 1x Yaourt nature, 1x Noix de muscade",
+    energie: 1891,
+    prix: 370,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Riz au lait",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Riz, 1x Avoine, 1x Vanille",
+    energie: 579,
+    prix: 293,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tarte aux baies acidulées",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Baies acidulées, 1x Blé, 1x Œufs d'oiseau-pelle",
+    energie: 1164,
+    prix: 170,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tarte aux fraises et à la rhubarbe",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Rhubarbe, 1x Fraises spirales, 1x Blé, 1x Yaourt nature",
+    energie: 1881,
+    prix: 601,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tarte aux fraises spirales",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Fraises spirales, 1x Blé, 1x Œufs d'oiseau-pelle",
+    energie: 1344,
+    prix: 184,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tarte aux kakis",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Kaki, 1x Blé, 1x Œufs d'oiseau-pelle",
+    energie: 984,
+    prix: 149,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tarte aux pommes d'or",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Pomme d'or, 1x Blé, 1x Œufs d'oiseau-pelle",
+    energie: 894,
+    prix: 268,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Yaourt piquant",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Yaourt nature, 1x N'importe quelle épice",
+    energie: 602,
+    prix: 175,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Yaourt à la vanille",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Yaourt nature, 1x Vanille",
+    energie: 789,
+    prix: 221,
+    dlc: "storybook-vale"
+},
+{
+    nom: "Barre au miel croustillante",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Miel doré, 1x Châtaigne",
+    energie: 1410,
+    prix: 107,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Lait chaud au miel",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Lait, 1x Miel doré",
+    energie: 1316,
+    prix: 344,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Porridge aux glands sucrés",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x N'importe quel fruit, 1x N'importe quelle céréale, 1x Escargot gland",
+    energie: 661,
+    prix: 119,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Soupe du jour venteux",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x N'importe quel produit laitier ou huile, 1x Champignon, 1x Truffe, 1x Miel doré",
+    energie: 1339,
+    prix: 226,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Poisson en peluche glacé au miel",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x N'importe quel légume, 1x Poisson en peluche, 1x Miel doré",
+    energie: 3507,
+    prix: 1300,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Quiche forestière",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x N'importe quel produit laitier ou huile, 1x Pâtisson doré, 1x Baie de genièvre, 1x N'importe quel poisson, 1x Truffe",
+    energie: 1376,
+    prix: 248,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Sandwich de pique-nique grillé",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x N'importe quel produit laitier ou huile, 1x Panais, 1x Résine d'arbre, 1x N'importe quelle épice, 1x Miel doré",
+    energie: 1208,
+    prix: 173,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Tarte paysanne de Coco Lapin",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Pâtisson doré, 1x Panais, 1x Carotte, 1x Cosses de bourgeon-bouffi, 1x N'importe quelle céréale",
+    energie: 448,
+    prix: 323,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Charlotte au miel",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Cosses de bourgeon-bouffi, 1x Baie de genièvre, 1x Résine d'arbre, 1x Miel doré",
+    energie: 1567,
+    prix: 239,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Gâteau d'anniversaire de Winnie",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x N'importe quel produit laitier ou huile, 1x N'importe quel fruit, 1x N'importe quelle céréale, 1x Miel doré, 1x N'importe quel ingrédient sucré",
+    energie: 1060,
+    prix: 112,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Macarons au miel",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Châtaigne, 1x N'importe quelle céréale, 1x Miel doré, 1x Gelée sucrée",
+    energie: 3316,
+    prix: 802,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Petit brunch",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x N'importe quel fruit, 1x Beurre, 1x Œuf, 1x Gelée sucrée",
+    energie: 2967,
+    prix: 1300,
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Bagna Càuda",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Beurre, 1x Anchois, 1x N'importe quelle épice",
+    energie: 878,
+    prix: 322,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Beignets de taro",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Taro du crépuscule, 1x N'importe quelle céréale",
+    energie: 221,
+    prix: 207,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Biscuit marin",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Cœur de palmier sucré, 1x Riz, 1x Anchois",
+    energie: 481,
+    prix: 169,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Ceviche au cœur de palmier sucré",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Cœur de palmier sucré, 1x Tomate, 1x N'importe quelle épice",
+    energie: 187,
+    prix: 100,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Crackers de poisson amicaux",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x N'importe quel légume, 1x Blé, 1x Labre mangue",
+    energie: 3181,
+    prix: 1600,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Huître confite",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Bonbon gélifié, 1x Huître",
+    energie: 568,
+    prix: 221,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Huîtres à la courge porte-bonheur",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Courge de sirène, 1x Lierre magique, 1x Huître",
+    energie: 761,
+    prix: 665,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Prise du Kraken",
+    categorie: "Hors-d'œuvre",
+    etoiles: 4,
+    ingredients: "1x N'importe quel produit laitier ou huile, 1x Avocat de Dreamlight, 1x N'importe quel fruit, 1x Mini-Kraken",
+    energie: 2707,
+    prix: 1200,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Salade des amoureux",
+    categorie: "Hors-d'œuvre",
+    etoiles: 2,
+    ingredients: "1x Avocat de Dreamlight, 1x Cœur de palmier sucré",
+    energie: 202,
+    prix: 86,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Soupe sucrée et consistante",
+    categorie: "Hors-d'œuvre",
+    etoiles: 3,
+    ingredients: "1x Maïs sucré, 1x Tomate, 1x Crabe igloo",
+    energie: 465,
+    prix: 289,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tartare de poisson-licorne",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Poisson-licorne",
+    energie: 290,
+    prix: 72,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Thé à l'hibiscus lumineux",
+    categorie: "Hors-d'œuvre",
+    etoiles: 1,
+    ingredients: "1x Hibiscus lumineux",
+    energie: 106,
+    prix: 120,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Crabe glacé sucré",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "2x N'importe quel fruit, 1x Crabe igloo, 1x Méduse",
+    energie: 3263,
+    prix: 1500,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Gratin courge-mand",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Courge de sirène, 1x N'importe quel légume, 1x Fromage, 1x Poisson-licorne, 1x N'importe quelle épice",
+    energie: 1122,
+    prix: 876,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Hot-dog de bateau pirate",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Avocat de Dreamlight, 1x N'importe quel légume, 1x Blé, 1x Soja",
+    energie: 347,
+    prix: 166,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pizza carte au trésor",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Avocat de Dreamlight, 1x Tomate, 1x Blé, 1x Anchois",
+    energie: 522,
+    prix: 121,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Plateau de sushis en forme de navire",
+    categorie: "Plats",
+    etoiles: 5,
+    ingredients: "1x Varech d'anguille électrique, 1x Riz, 1x Anchois, 1x N'importe quel poisson, 1x Hibiscus lumineux",
+    energie: 888,
+    prix: 338,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pâtes à l'encre",
+    categorie: "Plats",
+    etoiles: 2,
+    ingredients: "1x Blé, 1x Mini-Kraken",
+    energie: 2292,
+    prix: 1000,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Riz au curry de labre à mangue",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Riz, 1x Labre mangue, 1x N'importe quelle épice",
+    energie: 3261,
+    prix: 1700,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Salade de méduse",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Tomate, 1x N'importe quel légume, 1x Soja, 1x Méduse",
+    energie: 3088,
+    prix: 1600,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Salade du temps des courges",
+    categorie: "Plats",
+    etoiles: 4,
+    ingredients: "1x Courge de sirène, 1x Tomate, 1x N'importe quel légume, 1x Lierre magique",
+    energie: 403,
+    prix: 682,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tarte au kraken",
+    categorie: "Plats",
+    etoiles: 3,
+    ingredients: "1x Litchi, 1x Blé, 1x Mini-Kraken",
+    energie: 3054,
+    prix: 1100,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Baies d'érable enrobées de chocolat",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Baie d'érable, 1x Fève de cacao",
+    energie: 1495,
+    prix: 98,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Biscuits au sucre mignons",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Paille à poudre acidulée, 1x Beurre",
+    energie: 610,
+    prix: 380,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Cake pops mignons",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Paille à poudre acidulée, 1x N'importe quelle céréale, 1x Beurre, 1x Lait",
+    energie: 1367,
+    prix: 787,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Churros au sirop sucré",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Bonbon gélifié, 1x Blé, 1x Beurre",
+    energie: 696,
+    prix: 436,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Cornet de crêpe",
+    categorie: "Desserts",
+    etoiles: 5,
+    ingredients: "1x Baie d'érable, 1x N'importe quel fruit, 1x Paille à poudre acidulée, 1x N'importe quelle céréale, 1x Œuf",
+    energie: 1680,
+    prix: 593,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Dumplings à la grenade",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Grenade, 1x Riz",
+    energie: 915,
+    prix: 131,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Litchis farcis",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Litchi, 1x Hibiscus lumineux",
+    energie: 704,
+    prix: 172,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Madeleines en forme de coquillages",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Grenade, 1x Blé, 1x N'importe quel ingrédient sucré",
+    energie: 976,
+    prix: 84,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Milk-shake de sirène",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Grenade, 1x N'importe quel fruit, 1x Lait, 1x N'importe quel ingrédient sucré",
+    energie: 1686,
+    prix: 446,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Mochi de baie d'érable",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Bonbon gélifié, 1x Baie d'érable, 1x Riz",
+    energie: 975,
+    prix: 306,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pain tortue au taro",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "1x Taro du crépuscule, 1x Blé",
+    energie: 221,
+    prix: 207,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pudding avec glaçage",
+    categorie: "Desserts",
+    etoiles: 2,
+    ingredients: "2x Bonbon gélifié",
+    energie: 236,
+    prix: 312,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pâtisserie violette",
+    categorie: "Desserts",
+    etoiles: 4,
+    ingredients: "1x Taro du crépuscule, 1x Grenade, 1x N'importe quelle céréale, 1x N'importe quel ingrédient sucré",
+    energie: 1183,
+    prix: 328,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Sandwich à la crème glacée",
+    categorie: "Desserts",
+    etoiles: 3,
+    ingredients: "1x Paille à poudre acidulée, 1x Blé, 1x Fève de cacao",
+    energie: 975,
+    prix: 199,
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tarte au maïs sucré",
+    categorie: "Desserts",
+    etoiles: 1,
+    ingredients: "1x Maïs sucré",
+    energie: 146,
+    prix: 174,
+    dlc: "keepsake-sea"
+},
+        ];
+
+        const liste = document.getElementById("liste-recettes");
+
+        // État des filtres cumulables
+        let filtreStatut = "tous";
+        let filtreCategorie = null;
+        let filtreEtoiles = null;
+
+        // 1. Récupère les DLC cochés dans dlc.html
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        // 2. Garde uniquement les recettes du jeu de base + celles des DLC cochés
+        function getRecettesDisponibles() {
+            return recettes.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+        }
+
+        // 3. Met à jour la barre de progression en haut
+        function mettreAJourProgression() {
+            const disponibles = getRecettesDisponibles();
+            const total = disponibles.length;
+            let obtenus = 0;
+
+            disponibles.forEach(item => {
+                const indexReel = recettes.indexOf(item);
+                if (localStorage.getItem("ddv-recette-" + indexReel) === "true") {
+                    obtenus++;
+                }
+            });
+
+            const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+            const barre = document.getElementById("progression-recettes");
+            const texte = document.getElementById("pourcentage-recettes");
+
+            if (barre) barre.style.width = pourcentage + "%";
+            if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+        }
+
+        function genererEtoiles(nb) {
+            let texteEtoiles = "";
+            for (let i = 0; i < nb; i++) {
+                texteEtoiles += "★";
+            }
+            return texteEtoiles;
+        }
+
+        function mettreAJourBoutonsFiltres() {
+            document.getElementById("btn-tous").classList.toggle("actif", filtreStatut === "tous");
+            document.getElementById("btn-non-obtenus").classList.toggle("actif", filtreStatut === "non-obtenus");
+
+            document.querySelectorAll("[data-categorie]").forEach(btn => {
+                btn.classList.toggle("actif", btn.getAttribute("data-categorie") === filtreCategorie);
+            });
+
+            document.querySelectorAll("[data-etoiles]").forEach(btn => {
+                btn.classList.toggle("actif", parseInt(btn.getAttribute("data-etoiles")) === filtreEtoiles);
+            });
+        }
+
+        function afficherRecettes() {
+            liste.innerHTML = "";
+            const disponibles = getRecettesDisponibles();
+
+            disponibles.forEach(item => {
+                const index = recettes.indexOf(item);
+                const obtenu = localStorage.getItem("ddv-recette-" + index) === "true";
+                const stock = parseInt(localStorage.getItem("ddv-recette-stock-" + index)) || 0;
+
+                if (filtreStatut === "non-obtenus" && obtenu) return;
+                if (filtreCategorie !== null && item.categorie !== filtreCategorie) return;
+                if (filtreEtoiles !== null && item.etoiles !== filtreEtoiles) return;
+
+                const fiche = document.createElement("div");
+                fiche.className = "recette-fiche";
+                fiche.innerHTML =
+                    '<div class="recette-infos">' +
+                        '<div class="recette-entete">' +
+                            '<h3>' + item.nom + '</h3>' +
+                            '<span class="recette-etoiles">' + genererEtoiles(item.etoiles) + '</span>' +
+                        '</div>' +
+                        '<p><strong>Catégorie :</strong> ' + item.categorie + '</p>' +
+                        '<p><strong>Ingrédients :</strong> ' + item.ingredients + '</p>' +
+                        '<p><strong>Énergie :</strong> ' + item.energie + ' &nbsp;|&nbsp; <strong>Vente :</strong> ' + item.prix + ' pièces</p>' +
+                        '<div class="ligne-actions">' +
+                            '<label class="recette-obtenu">' +
+                                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                                ' Obtenue' +
+                            '</label>' +
+                            '<div class="bloc-inventaire">' +
+                                '<span class="titre-inventaire">Stock :</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', -1)">-</button>' +
+                                '<span class="valeur-stock" id="stock-' + index + '">' + stock + '</span>' +
+                                '<button type="button" class="btn-stock" onclick="modifierStock(' + index + ', 1)">+</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+
+                liste.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        function basculerStatut(statut) {
+            filtreStatut = statut;
+            mettreAJourBoutonsFiltres();
+            afficherRecettes();
+        }
+
+        function basculerCategorie(categorie) {
+            filtreCategorie = (filtreCategorie === categorie) ? null : categorie;
+            mettreAJourBoutonsFiltres();
+            afficherRecettes();
+        }
+
+        function basculerEtoiles(etoiles) {
+            filtreEtoiles = (filtreEtoiles === etoiles) ? null : etoiles;
+            mettreAJourBoutonsFiltres();
+            afficherRecettes();
+        }
+
+        function modifierStock(index, variation) {
+            const cle = "ddv-recette-stock-" + index;
+            let actuel = parseInt(localStorage.getItem(cle)) || 0;
+            actuel = Math.max(0, actuel + variation);
+            localStorage.setItem(cle, actuel);
+
+            const affichage = document.getElementById("stock-" + index);
+            if (affichage) affichage.textContent = actuel;
+        }
+
+        function enregistrer(index, coche) {
+            localStorage.setItem("ddv-recette-" + index, coche);
+            mettreAJourProgression();
+        }
+
+        afficherRecettes();
+
+        // Application des préférences d'affichage (preferences.html)
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-recettes");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".recettes-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+        }
+
+        const stylePrefs = document.createElement("style");
+        let reglesCSS = "";
+
+        if (!prefsActives.includes("descriptions")) {
+            reglesCSS += ".recette-infos p { display: none !important; }\n";
+        }
+        if (!prefsActives.includes("details")) {
+            reglesCSS += ".bloc-inventaire { display: none !important; }\n";
+        }
+
+        stylePrefs.textContent = reglesCSS;
+        document.head.appendChild(stylePrefs);
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

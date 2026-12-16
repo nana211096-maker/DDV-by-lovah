@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compagnons - DDV By Lovah</title>
+    <link rel="stylesheet" href="compagnons.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='collections.html'">←</button>
+
+    <main class="compagnons-container">
+        <section class="progression-compagnons">
+    <div class="barre-progression">
+        <div class="progression" id="progression-compagnons"></div>
+    </div>
+
+    <p class="pourcentage" id="pourcentage-compagnons">
+        0 % complété
+    </p>
+</section>
+
+        <div class="compagnons-filtres">
+            <button onclick="filtrer('tous')">Tous</button>
+            <button onclick="filtrer('non-obtenus')">Non obtenus</button>
+            <button onclick="filtrer('ecureuil')">Écureuils</button>
+            <button onclick="filtrer('lievre')">Lièvres</button>
+            <button onclick="filtrer('tortue')">Tortues</button>
+            <button onclick="filtrer('crocodile')">Crocodiles</button>
+            <button onclick="filtrer('raton-laveur')">Ratons laveurs</button>
+            <button onclick="filtrer('passereau')">Passereaux</button>
+            <button onclick="filtrer('renard')">Renards</button>
+            <button onclick="filtrer('corbeau')">Corbeaux</button>
+            <button data-dlc="rift-in-time" onclick="filtrer('singe')">Singes</button>
+            <button data-dlc="rift-in-time" onclick="filtrer('cobra')">Cobras</button>
+            <button data-dlc="rift-in-time" onclick="filtrer('capybara')">Capybaras</button>
+            <button data-dlc="wishblossom-ranch" onclick="filtrer('abeille')">Abeilles</button>
+            <button data-dlc="wishblossom-ranch" onclick="filtrer('oie')">Oies</button>
+            <button data-dlc="wishblossom-ranch" onclick="filtrer('mouffette')">Mouffettes</button>
+            <button data-dlc="storybook-vale" onclick="filtrer('hibou')">Hiboux</button>
+            <button data-dlc="storybook-vale" onclick="filtrer('pegase')">Pégases</button>
+            <button data-dlc="storybook-vale" onclick="filtrer('bebe-dragon')">Bébés dragons</button>
+            <button data-dlc="honeyglow-woods" onclick="filtrer('herisson')">Hérissons</button>
+            <button data-dlc="keepsake-sea" onclick="filtrer('toucan')">Toucans</button>
+            <button data-dlc="keepsake-sea" onclick="filtrer('meringouin')">Meringouins</button>
+            <button data-dlc="keepsake-sea" onclick="filtrer('axolotl')">Axolotls</button>
+        </div>
+
+        <div id="liste-compagnons"></div>
+
+    </main>
+
+    <script>
+        const compagnons = [
+
+            // ÉCUREUILS
+            {
+                nom: "Écureuil classique",
+                image: "images/ecureuil-classique.png",
+                categorie: "ecureuil",
+                biome: "Esplanade",
+                jours: "Lundi, jeudi, samedi et dimanche",
+                nourriture: "Cacahuètes",
+                methode: "Approche directe",
+                role: "Cueillette",
+                repas: 2
+            },
+            {
+                nom: "Écureuil noir",
+                image: "images/ecureuil-noir.png",
+                categorie: "ecureuil",
+                biome: "Esplanade",
+                jours: "Mardi, jeudi, vendredi et dimanche",
+                nourriture: "Cacahuètes",
+                methode: "Approche directe",
+                role: "Cueillette",
+                repas: 2
+            },
+            {
+                nom: "Écureuil rouge",
+                image: "images/ecureuil-rouge.png",
+                categorie: "ecureuil",
+                biome: "Esplanade",
+                jours: "Lundi, mercredi, vendredi et dimanche",
+                nourriture: "Cacahuètes",
+                methode: "Approche directe",
+                role: "Cueillette",
+                repas: 2
+            },
+            {
+                nom: "Écureuil blanc",
+                image: "images/ecureuil-blanc.png",
+                categorie: "ecureuil",
+                biome: "Esplanade",
+                jours: "Dimanche",
+                nourriture: "Cacahuètes",
+                methode: "Approche directe",
+                role: "Cueillette",
+                repas: 2
+            },
+            {
+                nom: "Écureuil gris",
+                image: "images/ecureuil-gris.png",
+                categorie: "ecureuil",
+                biome: "Esplanade",
+                jours: "Mardi, mercredi, samedi et dimanche",
+                nourriture: "Cacahuètes",
+                methode: "Approche directe",
+                role: "Cueillette",
+                repas: 2
+            },
+
+            // LIÈVRES
+            {
+                nom: "Lièvre classique",
+                image: "images/lievre-classique.png",
+                categorie: "lievre",
+                biome: "Prairie tranquille",
+                jours: "Lundi, jeudi, samedi et dimanche",
+                nourriture: "Carottes",
+                methode: "Le poursuivre plusieurs fois",
+                role: "Jardinage",
+                repas: 2
+            },
+            {
+                nom: "Lièvre noir",
+                image: "images/lievre-noir.png",
+                categorie: "lievre",
+                biome: "Prairie tranquille",
+                jours: "Lundi, mercredi, vendredi et dimanche",
+                nourriture: "Carottes",
+                methode: "Le poursuivre plusieurs fois",
+                role: "Jardinage",
+                repas: 2
+            },
+            {
+                nom: "Lièvre blanc",
+                image: "images/lievre-blanc.png",
+                categorie: "lievre",
+                biome: "Prairie tranquille",
+                jours: "Mardi, jeudi, vendredi et dimanche",
+                nourriture: "Carottes",
+                methode: "Le poursuivre plusieurs fois",
+                role: "Jardinage",
+                repas: 2
+            },
+            {
+                nom: "Lièvre brun",
+                image: "images/lievre-brun.png",
+                categorie: "lievre",
+                biome: "Prairie tranquille",
+                jours: "Mardi, mercredi, samedi et dimanche",
+                nourriture: "Carottes",
+                methode: "Le poursuivre plusieurs fois",
+                role: "Jardinage",
+                repas: 2
+            },
+            {
+                nom: "Lièvre calico",
+                image: "images/lievre-calico.png",
+                categorie: "lievre",
+                biome: "Prairie tranquille",
+                jours: "Jeudi",
+                nourriture: "Carottes",
+                methode: "Le poursuivre plusieurs fois",
+                role: "Jardinage",
+                repas: 2
+            },
+
+            // TORTUES DE MER
+            {
+                nom: "Tortue noire",
+                image: "images/tortue-noire.png",
+                categorie: "tortue",
+                biome: "Plage Enchantée",
+                jours: "Lundi",
+                nourriture: "Algues",
+                methode: "Se placer devant elle et attendre qu'elle sorte de sa carapace",
+                role: "Pêche",
+                repas: 3
+            },
+            {
+                nom: "Tortue brune",
+                image: "images/tortue-brune.png",
+                categorie: "tortue",
+                biome: "Plage Enchantée",
+                jours: "Lundi, mercredi, vendredi et dimanche",
+                nourriture: "Algues",
+                methode: "Se placer devant elle et attendre qu'elle sorte de sa carapace",
+                role: "Pêche",
+                repas: 3
+            },
+            {
+                nom: "Tortue classique",
+                image: "images/tortue-classique.png",
+                categorie: "tortue",
+                biome: "Plage Enchantée",
+                jours: "Lundi, jeudi, samedi et dimanche",
+                nourriture: "Algues",
+                methode: "Se placer devant elle et attendre qu'elle sorte de sa carapace",
+                role: "Pêche",
+                repas: 3
+            },
+            {
+                nom: "Tortue blanche",
+                image: "images/tortue-blanche.png",
+                categorie: "tortue",
+                biome: "Plage Enchantée",
+                jours: "Mardi, mercredi, samedi et dimanche",
+                nourriture: "Algues",
+                methode: "Se placer devant elle et attendre qu'elle sorte de sa carapace",
+                role: "Pêche",
+                repas: 3
+            },
+            {
+                nom: "Tortue violette",
+                image: "images/tortue-violette.png",
+                categorie: "tortue",
+                biome: "Plage Enchantée",
+                jours: "Mardi, jeudi, vendredi et dimanche",
+                nourriture: "Algues",
+                methode: "Se placer devant elle et attendre qu'elle sorte de sa carapace",
+                role: "Pêche",
+                repas: 3
+            },
+            {
+    nom: "Crocodile bleu",
+    image: "images/crocodile-bleu.png",
+    categorie: "crocodile",
+    biome: "Bayou de la Confiance",
+    jours: "Lundi, mercredi, vendredi et dimanche",
+    nourriture: "Homard",
+    methode: "Jouer avec eux à 1, 2, 3 Soleil",
+    role: "Pêche",
+    repas: 4
+  },
+  {
+    nom: "Crocodile classique",
+    image: "images/crocodile-classique.png",
+    categorie: "crocodile",
+    biome: "Bayou de la Confiance",
+    jours: "Lundi, jeudi, samedi et dimanche",
+    nourriture: "Homard",
+    methode: "Jouer avec eux à 1, 2, 3 Soleil",
+    role: "Pêche",
+    repas: 4
+  },
+  {
+    nom: "Crocodile doré",
+    image: "images/crocodile-dore.png",
+    categorie: "crocodile",
+    biome: "Bayou de la Confiance",
+    jours: "Mardi, jeudi, vendredi et dimanche",
+    nourriture: "Homard",
+    methode: "Jouer avec eux à 1, 2, 3 Soleil",
+    role: "Pêche",
+    repas: 4
+  },
+  {
+    nom: "Crocodile rose",
+    image: "images/crocodile-rose.png",
+    categorie: "crocodile",
+    biome: "Bayou de la Confiance",
+    jours: "Samedi",
+    nourriture: "Homard",
+    methode: "Jouer avec eux à 1, 2, 3 Soleil",
+    role: "Pêche",
+    repas: 4
+  },
+  {
+    nom: "Crocodile rouge",
+    image: "images/crocodile-rouge.png",
+    categorie: "crocodile",
+    biome: "Bayou de la Confiance",
+    jours: "Mardi, mercredi, samedi et dimanche",
+    nourriture: "Homard",
+    methode: "Jouer avec eux à 1, 2, 3 Soleil",
+    role: "Pêche",
+    repas: 4
+  },
+  {
+    nom: "Crocodile blanc",
+    image: "images/crocodile-blanc.png",
+    categorie: "crocodile",
+    biome: "Bayou de la Confiance",
+    jours: "Dimanche",
+    nourriture: "Homard",
+    methode: "Jouer avec eux à 1, 2, 3 Soleil",
+    role: "Pêche",
+    repas: 4
+  },
+  {
+    nom: "Raton laveur blanc",
+    image: "images/raton-laveur-blanc.png",
+    categorie: "raton-laveur",
+    biome: "Forêt du Courage",
+    jours: "Mardi, jeudi, vendredi et dimanche",
+    nourriture: "Myrtille",
+    methode: "Jouer à 1, 2, 3 Soleil : avancer quand il se baisse, s'arrêter dès qu'il se redresse",
+    role: "Extraction",
+    repas: 3
+  },
+  {
+    nom: "Raton laveur bleu",
+    image: "images/raton-laveur-bleu.png",
+    categorie: "raton-laveur",
+    biome: "Forêt du Courage",
+    jours: "Mercredi",
+    nourriture: "Myrtille",
+    methode: "Jouer à 1, 2, 3 Soleil : avancer quand il se baisse, s'arrêter dès qu'il se redresse",
+    role: "Extraction",
+    repas: 3
+  },
+  {
+    nom: "Raton laveur classique",
+    image: "images/raton-laveur-classique.png",
+    categorie: "raton-laveur",
+    biome: "Forêt du Courage",
+    jours: "Lundi, jeudi, samedi et dimanche",
+    nourriture: "Myrtille",
+    methode: "Jouer à 1, 2, 3 Soleil : avancer quand il se baisse, s'arrêter dès qu'il se redresse",
+    role: "Extraction",
+    repas: 3
+  },
+  {
+    nom: "Raton laveur noir",
+    image: "images/raton-laveur-noir.png",
+    categorie: "raton-laveur",
+    biome: "Forêt du Courage",
+    jours: "Mardi, mercredi, samedi et dimanche",
+    nourriture: "Myrtille",
+    methode: "Jouer à 1, 2, 3 Soleil : avancer quand il se baisse, s'arrêter dès qu'il se redresse",
+    role: "Extraction",
+    repas: 3
+  },
+  {
+    nom: "Raton laveur rouge",
+    image: "images/raton-laveur-rouge.png",
+    categorie: "raton-laveur",
+    biome: "Forêt du Courage",
+    jours: "Lundi, mercredi, vendredi et dimanche",
+    nourriture: "Myrtille",
+    methode: "Jouer à 1, 2, 3 Soleil : avancer quand il se baisse, s'arrêter dès qu'il se redresse",
+    role: "Extraction",
+    repas: 3
+  },
+  {
+    nom: "Passereau doré",
+    image: "images/passereau-dore.png",
+    categorie: "passereau",
+    biome: "Plateau Ensoleillé",
+    jours: "Mardi, jeudi, vendredi et dimanche",
+    nourriture: "Fleurs correspondant à la couleur du passereau",
+    methode: "Approche directe",
+    role: "Cueillette",
+    repas: 4
+  },
+  {
+    nom: "Passereau émeraude",
+    image: "images/passereau-emeraude.png",
+    categorie: "passereau",
+    biome: "Plateau Ensoleillé",
+    jours: "Mardi, mercredi, samedi et dimanche",
+    nourriture: "Fleurs correspondant à la couleur du passereau",
+    methode: "Approche directe",
+    role: "Cueillette",
+    repas: 4
+  },
+  {
+    nom: "Passereau orchidée",
+    image: "images/passereau-orchidee.png",
+    categorie: "passereau",
+    biome: "Plateau Ensoleillé",
+    jours: "Vendredi",
+    nourriture: "Fleurs correspondant à la couleur du passereau",
+    methode: "Approche directe",
+    role: "Cueillette",
+    repas: 4
+  },
+  {
+    nom: "Passereau rouge",
+    image: "images/passereau-rouge.png",
+    categorie: "passereau",
+    biome: "Plateau Ensoleillé",
+    jours: "Lundi, jeudi, samedi et dimanche",
+    nourriture: "Fleurs correspondant à la couleur du passereau",
+    methode: "Approche directe",
+    role: "Cueillette",
+    repas: 4
+  },
+  {
+    nom: "Passereau turquoise",
+    image: "images/passereau-turquoise.png",
+    categorie: "passereau",
+    biome: "Plateau Ensoleillé",
+    jours: "Lundi, mercredi, vendredi et dimanche",
+    nourriture: "Fleurs correspondant à la couleur du passereau",
+    methode: "Approche directe",
+    role: "Cueillette",
+    repas: 4
+  },
+  {
+    nom: "Renard blanc",
+    image: "images/renard-blanc.png",
+    categorie: "renard",
+    biome: "Hauteurs Glacées",
+    jours: "Lundi, jeudi, samedi et dimanche",
+    nourriture: "Esturgeon blanc",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Pêche",
+    repas: 5
+  },
+  {
+    nom: "Renard bleu",
+    image: "images/renard-bleu.png",
+    categorie: "renard",
+    biome: "Hauteurs Glacées",
+    jours: "Mardi, jeudi, vendredi et dimanche",
+    nourriture: "Esturgeon blanc",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Pêche",
+    repas: 5
+  },
+  {
+    nom: "Renard classique",
+    image: "images/renard-classique.png",
+    categorie: "renard",
+    biome: "Hauteurs Glacées",
+    jours: "Lundi, mercredi, vendredi et dimanche",
+    nourriture: "Esturgeon blanc",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Pêche",
+    repas: 5
+  },
+  {
+    nom: "Renard noir",
+    image: "images/renard-noir.png",
+    categorie: "renard",
+    biome: "Hauteurs Glacées",
+    jours: "Mardi, mercredi, samedi et dimanche",
+    nourriture: "Esturgeon blanc",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Pêche",
+    repas: 5
+  },
+  {
+    nom: "Renard rouge",
+    image: "images/renard-rouge.png",
+    categorie: "renard",
+    biome: "Hauteurs Glacées",
+    jours: "Samedi",
+    nourriture: "Esturgeon blanc",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Pêche",
+    repas: 5
+  },
+  {
+    nom: "Corbeau classique",
+    image: "images/corbeau-classique.png",
+    categorie: "corbeau",
+    biome: "Terres Oubliées",
+    jours: "Lundi, jeudi, samedi et dimanche",
+    nourriture: "Hareng mariné d'Arendelle (ou tout plat 5 étoiles)",
+    methode: "Se placer sous lui et attendre qu'il cesse de tourner et descende vers vous",
+    role: "Cueillette",
+    repas: 5
+  },
+  {
+    nom: "Corbeau blanc",
+    image: "images/corbeau-blanc.png",
+    categorie: "corbeau",
+    biome: "Terres Oubliées",
+    jours: "Mardi, mercredi, samedi et dimanche",
+    nourriture: "Hareng mariné d'Arendelle (ou tout plat 5 étoiles)",
+    methode: "Se placer sous lui et attendre qu'il cesse de tourner et descende vers vous",
+    role: "Cueillette",
+    repas: 5
+  },
+  {
+    nom: "Corbeau bleu",
+    image: "images/corbeau-bleu.png",
+    categorie: "corbeau",
+    biome: "Terres Oubliées",
+    jours: "Mardi, jeudi, vendredi et dimanche",
+    nourriture: "Hareng mariné d'Arendelle (ou tout plat 5 étoiles)",
+    methode: "Se placer sous lui et attendre qu'il cesse de tourner et descende vers vous",
+    role: "Cueillette",
+    repas: 5
+  },
+  {
+    nom: "Corbeau brun",
+    image: "images/corbeau-brun.png",
+    categorie: "corbeau",
+    biome: "Terres Oubliées",
+    jours: "Mardi",
+    nourriture: "Hareng mariné d'Arendelle (ou tout plat 5 étoiles)",
+    methode: "Se placer sous lui et attendre qu'il cesse de tourner et descende vers vous",
+    role: "Cueillette",
+    repas: 5
+  },
+  {
+    nom: "Corbeau rouge",
+    image: "images/corbeau-rouge.png",
+    categorie: "corbeau",
+    biome: "Terres Oubliées",
+    jours: "Lundi, mercredi, vendredi et dimanche",
+    nourriture: "Hareng mariné d'Arendelle (ou tout plat 5 étoiles)",
+    methode: "Se placer sous lui et attendre qu'il cesse de tourner et descende vers vous",
+    role: "Cueillette",
+    repas: 5
+  },
+ {
+    nom: "Singe beige",
+    image: "images/singe-beige.png",
+    categorie: "singe",
+    dlc: "rift-in-time",
+    biome: "Port Antique (Les Ruines)",
+    jours: "Lundi, mercredi et vendredi (12h à 00h) ; jeudi et dimanche (toute la journée)",
+    nourriture: "Plats 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Singe classique",
+    image: "images/singe-classique.png",
+    categorie: "singe",
+    dlc: "rift-in-time",
+    biome: "Port Antique (Les Quais)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Plats 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Singe noir et brun",
+    image: "images/singe-noir-brun.png",
+    categorie: "singe",
+    dlc: "rift-in-time",
+    biome: "Port Antique (La Cour)",
+    jours: "Mardi, jeudi et dimanche (12h à 00h) ; mercredi et samedi (toute la journée)",
+    nourriture: "Plats 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Singe noir et gris",
+    image: "images/singe-noir-gris.png",
+    categorie: "singe",
+    dlc: "rift-in-time",
+    biome: "Port Antique (Les Ruines)",
+    jours: "Mardi (toute la journée)",
+    nourriture: "Plats 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Singe rouge et beige",
+    image: "images/singe-rouge-beige.png",
+    categorie: "singe",
+    dlc: "rift-in-time",
+    biome: "Port Antique (Le Belvédère)",
+    jours: "Lundi, mercredi et vendredi (00h à 12h) ; mardi et samedi (toute la journée)",
+    nourriture: "Plats 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Singe cartoon",
+    image: "images/singe-cartoon.png",
+    categorie: "singe",
+    dlc: "rift-in-time",
+    biome: "Port Antique (Les Quais - après quête L'Étincelle de l'imagination)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Plats 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Cobra classique",
+    image: "images/cobra-classique.png",
+    categorie: "cobra",
+    dlc: "rift-in-time",
+    biome: "Dunes Scintillantes (Les Plaines)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Œufs",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Excavation",
+    repas: 3
+  },
+  {
+    nom: "Cobra à pois roses",
+    image: "images/cobra-a-pois-rose.png",
+    categorie: "cobra",
+    dlc: "rift-in-time",
+    biome: "Dunes Scintillantes (L'Oasis)",
+    jours: "Mardi et samedi (toute la journée) ; lundi, jeudi et vendredi (00h à 12h)",
+    nourriture: "Œufs",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Excavation",
+    repas: 3
+  },
+  {
+    nom: "Cobra rayé bleu et rouge",
+    image: "images/cobra-raye-bleu-et-rouge.png",
+    categorie: "cobra",
+    dlc: "rift-in-time",
+    biome: "Dunes Scintillantes (Les Déchets)",
+    jours: "Jeudi et dimanche (toute la journée) ; lundi, mardi et samedi (12h à 00h)",
+    nourriture: "Œufs",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Excavation",
+    repas: 3
+  },
+  {
+    nom: "Cobra rayé jaune et violet",
+    image: "images/cobra-raye-jaune-et-violet.png",
+    categorie: "cobra",
+    dlc: "rift-in-time",
+    biome: "Dunes Scintillantes (La Lisière)",
+    jours: "Mardi et samedi (toute la journée) ; mercredi, jeudi et dimanche (12h à 00h)",
+    nourriture: "Œufs",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Excavation",
+    repas: 3
+  },
+  {
+    nom: "Cobra rayé vert et blanc",
+    image: "images/cobra-raye-vert-et-blanc.png",
+    categorie: "cobra",
+    dlc: "rift-in-time",
+    biome: "Dunes Scintillantes (La Lisière)",
+    jours: "Jeudi (6h à 12h)",
+    nourriture: "Œufs",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Excavation",
+    repas: 3
+  },
+{
+    nom: "Cobra cartoon",
+    image: "images/cobra-cartoon.png",
+    categorie: "cobra",
+    dlc: "rift-in-time",
+    biome: "Dunes Scintillantes (Les Déchets - après quête L'Étincelle de l'imagination)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Œufs",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Excavation",
+    repas: 3
+  },
+  {
+    nom: "Capybara classique",
+    image: "images/capybara-classique.png",
+    categorie: "capybara",
+    dlc: "rift-in-time",
+    biome: "Méandres Sauvages (Les Prés)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Chou",
+    methode: "Approche directe",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Capybara à pois gris",
+    image: "images/capybara-a-pois-gris.png",
+    categorie: "capybara",
+    dlc: "rift-in-time",
+    biome: "Méandres Sauvages (Le Lagon)",
+    jours: "Vendredi et dimanche (toute la journée) ; lundi, mardi et mercredi (12h à 00h)",
+    nourriture: "Chou",
+    methode: "Approche directe",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Capybara noir et blanc",
+    image: "images/capybara-noir-et-blanc.png",
+    categorie: "capybara",
+    dlc: "rift-in-time",
+    biome: "Méandres Sauvages (La Promenade)",
+    jours: "Mardi et jeudi (toute la journée) ; vendredi, samedi et dimanche (12h à 00h)",
+    nourriture: "Chou",
+    methode: "Approche directe",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Capybara rayé bleu",
+    image: "images/capybara-raye-bleu.png",
+    categorie: "capybara",
+    dlc: "rift-in-time",
+    biome: "Méandres Sauvages (Le Bosquet)",
+    jours: "Jeudi et samedi (toute la journée) ; lundi, mardi et mercredi (00h à 12h)",
+    nourriture: "Chou",
+    methode: "Approche directe",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Capybara rayé rouge et blanc",
+    image: "images/capybara-raye-rouge-et-blanc.png",
+    categorie: "capybara",
+    dlc: "rift-in-time",
+    biome: "Méandres Sauvages (Le Lagon)",
+    jours: "Samedi (toute la journée)",
+    nourriture: "Chou",
+    methode: "Approche directe",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Capybara cartoon",
+    image: "images/capybara-cartoon.png",
+    categorie: "capybara",
+    dlc: "rift-in-time",
+    biome: "Méandres Sauvages (Le Bosquet - après quête L'Étincelle de l'imagination)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Chou",
+    methode: "Approche directe",
+    role: "Courbage temporel",
+    repas: 3
+  },
+  {
+    nom: "Abeille classique",
+    image: "images/abeille-classique.png",
+    categorie: "abeille",
+    dlc: "wishblossom-ranch",
+    biome: "Clairière Féerique (Rivages de la coupe glacée)",
+    jours: "Tous les jours (7h à 20h)",
+    nourriture: "Corail de miel",
+    methode: "La poursuivre plusieurs fois",
+    role: "Fleurs",
+    repas: 3
+  },
+  {
+    nom: "Abeille blanche",
+    image: "images/abeille-blanche.png",
+    categorie: "abeille",
+    dlc: "wishblossom-ranch",
+    biome: "Clairière Féerique (Champs des rêves bleus)",
+    jours: "Tous les jours (20h à 00h)",
+    nourriture: "Corail de miel",
+    methode: "La poursuivre plusieurs fois",
+    role: "Fleurs",
+    repas: 3
+  },
+  {
+    nom: "Abeille bleue",
+    image: "images/abeille-bleu.png",
+    categorie: "abeille",
+    dlc: "wishblossom-ranch",
+    biome: "Clairière Féerique (Chutes de miel)",
+    jours: "Lundi, jeudi et samedi (toute la journée)",
+    nourriture: "Corail de miel",
+    methode: "La poursuivre plusieurs fois",
+    role: "Fleurs",
+    repas: 3
+  },
+  {
+    nom: "Abeille rose",
+    image: "images/abeille-rose.png",
+    categorie: "abeille",
+    dlc: "wishblossom-ranch",
+    biome: "Clairière Féerique (Plaine des fées)",
+    jours: "Lundi, jeudi, vendredi, samedi et dimanche (toute la journée)",
+    nourriture: "Corail de miel",
+    methode: "La poursuivre plusieurs fois",
+    role: "Fleurs",
+    repas: 3
+  },
+  {
+    nom: "Oie blanche",
+    image: "images/oie-blanche.png",
+    categorie: "oie",
+    dlc: "wishblossom-ranch",
+    biome: "Alpes Enchantées (Ranch de Florespérance)",
+    jours: "Lundi, mercredi, vendredi et dimanche (toute la journée)",
+    nourriture: "Groseilles rouges",
+    methode: "Se placer devant elle et attendre qu'elle baisse la tête",
+    role: "Cueillette",
+    repas: 1
+  },
+  {
+    nom: "Oie du nord",
+    image: "images/oie-du-nord.png",
+    categorie: "oie",
+    dlc: "wishblossom-ranch",
+    biome: "Alpes Enchantées (Highlands du ranch)",
+    jours: "Jeudi et samedi (toute la journée)",
+    nourriture: "Groseilles rouges",
+    methode: "Se placer devant elle et attendre qu'elle baisse la tête",
+    role: "Cueillette",
+    repas: 1
+  },
+  {
+    nom: "Oie bleue",
+    image: "images/oie-bleue.png",
+    categorie: "oie",
+    dlc: "wishblossom-ranch",
+    biome: "Alpes Enchantées (Voie des souhaits)",
+    jours: "Lundi, mercredi, jeudi, vendredi, samedi et dimanche (18h à 20h)",
+    nourriture: "Groseilles rouges",
+    methode: "Se placer devant elle et attendre qu'elle baisse la tête",
+    role: "Cueillette",
+    repas: 1
+  },
+  {
+    nom: "Oie noire",
+    image: "images/oie-noire.png",
+    categorie: "oie",
+    dlc: "wishblossom-ranch",
+    biome: "Alpes Enchantées (Sommet argenté)",
+    jours: "Tous les jours sauf le mardi (5h à 11h)",
+    nourriture: "Groseilles rouges",
+    methode: "Se placer devant elle et attendre qu'elle baisse la tête",
+    role: "Cueillette",
+    repas: 1
+  },
+  {
+    nom: "Oie dorée",
+    image: "images/oie-doree.png",
+    categorie: "oie",
+    dlc: "wishblossom-ranch",
+    biome: "Alpes Enchantées (Combe du fouilleur)",
+    jours: "Lundi, mercredi, jeudi, samedi et dimanche (7h à 8h)",
+    nourriture: "Groseilles rouges",
+    methode: "Se placer devant elle et attendre qu'elle baisse la tête",
+    role: "Cueillette",
+    repas: 1
+  },
+  {
+    nom: "Mouffette classique",
+    image: "images/mouffette-classique.png",
+    categorie: "mouffette",
+    dlc: "wishblossom-ranch",
+    biome: "Ravin Ravissant (Rivière du podium)",
+    jours: "Tous les jours (00h à 12h)",
+    nourriture: "Pêche à aiguilles",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Jardinage",
+    repas: 2
+  },
+  {
+    nom: "Mouffette blanche",
+    image: "images/mouffette-blanche.png",
+    categorie: "mouffette",
+    dlc: "wishblossom-ranch",
+    biome: "Ravin Ravissant (Marécage de la mode)",
+    jours: "Mardi (00h à 12h) ; jeudi, samedi et dimanche (12h à 00h)",
+    nourriture: "Pêche à aiguilles",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Jardinage",
+    repas: 2
+  },
+  {
+    nom: "Mouffette brune",
+    image: "images/mouffette-brune.png",
+    categorie: "mouffette",
+    dlc: "wishblossom-ranch",
+    biome: "Ravin Ravissant (Parcs du Cachemire)",
+    jours: "Lundi, mercredi, vendredi et dimanche (12h à 00h)",
+    nourriture: "Pêche à aiguilles",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Jardinage",
+    repas: 2
+  },
+  {
+    nom: "Mouffette à motifs rayés",
+    image: "images/mouffette-a-motifs.png",
+    categorie: "mouffette",
+    dlc: "wishblossom-ranch",
+    biome: "Ravin Ravissant (Plateau Haute Couture)",
+    jours: "Toute la journée (uniquement par temps nuageux ou pluvieux)",
+    nourriture: "Pêche à aiguilles",
+    methode: "Jouer à 1, 2, 3 Soleil",
+    role: "Jardinage",
+    repas: 2
+  },
+  {
+    nom: "Professeur Mouffette",
+    image: "images/professeur-mouffette.png",
+    categorie: "mouffette",
+    dlc: "wishblossom-ranch",
+    biome: "Ravin Ravissant (Quêtes d'amitié de Cruella)",
+    jours: "Débloqué automatiquement",
+    nourriture: "Aucune (récompense de quête)",
+    methode: "Terminer la quête d'amitié de Cruella",
+    role: "Jardinage",
+    repas: 0
+  },
+  {
+    nom: "Hibou violet",
+    image: "images/hibou-violet.png",
+    categorie: "hibou",
+    dlc: "storybook-vale",
+    biome: "La Reliure",
+    jours: "Tous les jours (00h à 9h)",
+    nourriture: "Orge",
+    methode: "Approche directe",
+    role: "Anigamis",
+    repas: 2
+  },
+  {
+    nom: "Hibou brun",
+    image: "images/hibou-brun.png",
+    categorie: "hibou",
+    dlc: "storybook-vale",
+    biome: "La Reliure (Bibliothèque du savoir)",
+    jours: "Du lundi au vendredi (toute la journée)",
+    nourriture: "Orge",
+    methode: "Approche directe",
+    role: "Anigamis",
+    repas: 2
+  },
+  {
+    nom: "Hibou noir",
+    image: "images/hibou-noir.png",
+    categorie: "hibou",
+    dlc: "storybook-vale",
+    biome: "La Reliure (Bibliothèque du savoir)",
+    jours: "Samedi et dimanche (toute la journée)",
+    nourriture: "Orge",
+    methode: "Approche directe",
+    role: "Anigamis",
+    repas: 2
+  },
+  {
+    nom: "Hibou blanc",
+    image: "images/hibou-blanc.png",
+    categorie: "hibou",
+    dlc: "storybook-vale",
+    biome: "La Reliure",
+    jours: "Tous les jours (15h à 20h)",
+    nourriture: "Orge",
+    methode: "Approche directe",
+    role: "Anigamis",
+    repas: 2
+  },
+  {
+    nom: "Pégase rose",
+    image: "images/pegase-rose.png",
+    categorie: "pegase",
+    dlc: "storybook-vale",
+    biome: "Mythopie (Champs-Élysées)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Plats végétariens 4 ou 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Pégase bleu",
+    image: "images/pegase-bleu.png",
+    categorie: "pegase",
+    dlc: "storybook-vale",
+    biome: "Mythopie (Plaine ardente)",
+    jours: "Lundi, mardi et mercredi (toute la journée)",
+    nourriture: "Plats végétariens 4 ou 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Pégase jaune",
+    image: "images/pegase-jaune.png",
+    categorie: "pegase",
+    dlc: "storybook-vale",
+    biome: "Mythopie (Ombre de la statue)",
+    jours: "Mardi, mercredi, jeudi, vendredi et samedi (18h à 00h)",
+    nourriture: "Plats végétariens 4 ou 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Pégase pêche",
+    image: "images/pegase-peche.png",
+    categorie: "pegase",
+    dlc: "storybook-vale",
+    biome: "Mythopie (Mont Olympe)",
+    jours: "Tous les jours (6h à 14h)",
+    nourriture: "Plats végétariens 4 ou 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Pégase noir",
+    image: "images/pegase-noir.png",
+    categorie: "pegase",
+    dlc: "storybook-vale",
+    biome: "Mythopie (Champs-Élysées)",
+    jours: "Mercredi, jeudi, vendredi, samedi et dimanche (toute la journée)",
+    nourriture: "Plats végétariens 4 ou 5 étoiles",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Bébé dragon bleu",
+    image: "images/bebe-dragon-bleu.png",
+    categorie: "bebe-dragon",
+    dlc: "storybook-vale",
+    biome: "Comté des Contes (Les Bois Sauvages)",
+    jours: "Mardi, mercredi, jeudi et vendredi (toute la journée)",
+    nourriture: "Glace pure ou Magma (brillante ou non)",
+    methode: "Se placer devant lui et attendre qu'il relève la tête",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Bébé dragon vert",
+    image: "images/bebe-dragon-vert.png",
+    categorie: "bebe-dragon",
+    dlc: "storybook-vale",
+    biome: "Comté des Contes (La Forteresse tombée)",
+    jours: "Lundi, mardi, mercredi, jeudi et dimanche (10h à 18h)",
+    nourriture: "Glace pure ou Magma (brillante ou non)",
+    methode: "Se placer devant lui et attendre qu'il relève la tête",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Bébé dragon violet",
+    image: "images/bebe-dragon-violet.png",
+    categorie: "bebe-dragon",
+    dlc: "storybook-vale",
+    biome: "Comté des Contes (Le Marais du Haricot magique)",
+    jours: "Tous les jours (00h à 12h)",
+    nourriture: "Glace pure ou Magma (brillante ou non)",
+    methode: "Se placer devant lui et attendre qu'il relève la tête",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Bébé dragon rouge",
+    image: "images/bebe-dragon-rouge.png",
+    categorie: "bebe-dragon",
+    dlc: "storybook-vale",
+    biome: "Comté des Contes (Les Chutes de la Théière)",
+    jours: "Lundi, samedi et dimanche (toute la journée)",
+    nourriture: "Glace pure ou Magma (brillante ou non)",
+    methode: "Se placer devant lui et attendre qu'il relève la tête",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Bébé dragon bleu sarcelle",
+    image: "images/bebe-dragon-bleu-sarcelle.png",
+    categorie: "bebe-dragon",
+    dlc: "storybook-vale",
+    biome: "Comté des Contes (Les Bois Sauvages)",
+    jours: "Mercredi, jeudi, vendredi, samedi et dimanche (toute la journée)",
+    nourriture: "Glace pure ou Magma (brillante ou non)",
+    methode: "Se placer devant lui et attendre qu'il relève la tête",
+    role: "Anigamis",
+    repas: 3
+  },
+  {
+    nom: "Hérisson classique",
+    image: "images/herisson-classique.png",
+    categorie: "herisson",
+    dlc: "honeyglow-woods",
+    biome: "Bois de Lumière (Arpents ronfleuris)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Cosses de bourgeon bouffi ou Miel doré",
+    methode: "Se placer devant lui et attendre qu'il se déroule",
+    role: "Cueillette",
+    repas: 3
+  },
+  {
+    nom: "Hérisson vert",
+    image: "images/herisson-vert.png",
+    categorie: "herisson",
+    dlc: "honeyglow-woods",
+    biome: "Bois de Lumière (Mornelande)",
+    jours: "Tous les jours (00h à 12h)",
+    nourriture: "Cosses de bourgeon bouffi ou Miel doré",
+    methode: "Se placer devant lui et attendre qu'il se déroule",
+    role: "Cueillette",
+    repas: 3
+  },
+  {
+    nom: "Hérisson jaune",
+    image: "images/herisson-jaune.png",
+    categorie: "herisson",
+    dlc: "honeyglow-woods",
+    biome: "Bois de Lumière (Bosquet du Bravecœur)",
+    jours: "Tous les jours (12h à 00h)",
+    nourriture: "Cosses de bourgeon bouffi ou Miel doré",
+    methode: "Se placer devant lui et attendre qu'il se déroule",
+    role: "Cueillette",
+    repas: 3
+  },
+  {
+    nom: "Hérisson orange",
+    image: "images/herisson-orange.png",
+    categorie: "herisson",
+    dlc: "honeyglow-woods",
+    biome: "Bois de Lumière (Rucher nectar)",
+    jours: "Mercredi, samedi et dimanche (12h à 00h)",
+    nourriture: "Cosses de bourgeon bouffi ou Miel doré",
+    methode: "Se placer devant lui et attendre qu'il se déroule",
+    role: "Cueillette",
+    repas: 3
+  },
+  {
+    nom: "Toucan ombrageux",
+    image: "images/toucan-ombrageux.png",
+    categorie: "toucan",
+    dlc: "keepsake-sea",
+    biome: "Les Rivages des Naufragés (Baie de la Bernache)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Litchis",
+    methode: "Approche directe",
+    role: "Fleurs",
+    repas: 1
+  },
+  {
+    nom: "Toucan ensoleillé",
+    image: "images/toucan-ensoleille.png",
+    categorie: "toucan",
+    dlc: "keepsake-sea",
+    biome: "Les Rivages des Naufragés (Forteresse infernale)",
+    jours: "Tous les jours (00h à 12h)",
+    nourriture: "Litchis",
+    methode: "Approche directe",
+    role: "Fleurs",
+    repas: 1
+  },
+  {
+    nom: "Toucan nuageux",
+    image: "images/toucan-nuageux.png",
+    categorie: "toucan",
+    dlc: "keepsake-sea",
+    biome: "Les Rivages des Naufragés (Relais du colporteur)",
+    jours: "Tous les jours (12h à 00h)",
+    nourriture: "Litchis",
+    methode: "Approche directe",
+    role: "Fleurs",
+    repas: 1
+  },
+  {
+    nom: "Toucan marin",
+    image: "images/toucan-marin.png",
+    categorie: "toucan",
+    dlc: "keepsake-sea",
+    biome: "Les Rivages des Naufragés (Golfe au Galion)",
+    jours: "Mercredi, samedi et dimanche (00h à 12h)",
+    nourriture: "Litchis",
+    methode: "Approche directe",
+    role: "Fleurs",
+    repas: 1
+  },
+  {
+    nom: "Toucan de la jungle",
+    image: "images/toucan-de-la-jungle.png",
+    categorie: "toucan",
+    dlc: "keepsake-sea",
+    biome: "Les Rivages des Naufragés (Golfe au Galion)",
+    jours: "Mercredi, samedi et dimanche (12h à 00h)",
+    nourriture: "Litchis",
+    methode: "Approche directe",
+    role: "Fleurs",
+    repas: 1
+  },
+  {
+    nom: "Meringouin à la réglisse salée",
+    image: "images/meringouin-a-la-reglisse-salee.png",
+    categorie: "meringouin",
+    dlc: "keepsake-sea",
+    biome: "Crique des Bonbons (Fjord glacé)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Galets sucrés",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Cueillette",
+    repas: 2
+  },
+  {
+    nom: "Meringouin au soda à la cerise",
+    image: "images/meringouin-au-soda-a-la-cerise.png",
+    categorie: "meringouin",
+    dlc: "keepsake-sea",
+    biome: "Crique des Bonbons (Place de la menthe poivrée)",
+    jours: "Tous les jours (00h à 12h)",
+    nourriture: "Galets sucrés",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Cueillette",
+    repas: 2
+  },
+  {
+    nom: "Meringouin au sorbet à la framboise",
+    image: "images/meringouin-au-sorbet-a-la-framboise.png",
+    categorie: "meringouin",
+    dlc: "keepsake-sea",
+    biome: "Crique des Bonbons (Sommet du shortcake)",
+    jours: "Tous les jours (12h à 00h)",
+    nourriture: "Galets sucrés",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Cueillette",
+    repas: 2
+  },
+  {
+    nom: "Meringouin à la crème à l'orange",
+    image: "images/meringouin-a-la-creme-a-l-orange.png",
+    categorie: "meringouin",
+    dlc: "keepsake-sea",
+    biome: "Crique des Bonbons (Quai de l'Eau Douce)",
+    jours: "Mercredi, samedi et dimanche (00h à 12h)",
+    nourriture: "Galets sucrés",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Cueillette",
+    repas: 2
+  },
+  {
+    nom: "Meringouin à la framboise bleue glacée",
+    image: "images/meringouin-a-la-framboise-bleue-glacee.png",
+    categorie: "meringouin",
+    dlc: "keepsake-sea",
+    biome: "Crique des Bonbons (Quai de l'Eau Douce)",
+    jours: "Mercredi, samedi et dimanche (12h à 00h)",
+    nourriture: "Galets sucrés",
+    methode: "Le poursuivre plusieurs fois",
+    role: "Cueillette",
+    repas: 2
+  },
+  {
+    nom: "Axolotl quartz rose",
+    image: "images/axolotl-quartz-rose.png",
+    categorie: "axolotl",
+    dlc: "keepsake-sea",
+    biome: "Royaume Oublié (Côte de corail)",
+    jours: "Tous les jours (toute la journée)",
+    nourriture: "Corail rose",
+    methode: "Se placer devant lui et attendre qu'il se calme",
+    role: "Pêche",
+    repas: 3
+  },
+  {
+    nom: "Axolotl améthyste",
+    image: "images/axolotl-amethyste.png",
+    categorie: "axolotl",
+    dlc: "keepsake-sea",
+    biome: "Royaume Oublié (Place de l'eau salée)",
+    jours: "Tous les jours (00h à 12h)",
+    nourriture: "Corail rose",
+    methode: "Se placer devant lui et attendre qu'il se calme",
+    role: "Pêche",
+    repas: 3
+  },
+  {
+    nom: "Axolotl tourmaline",
+    image: "images/axolotl-tourmaline.png",
+    categorie: "axolotl",
+    dlc: "keepsake-sea",
+    biome: "Royaume Oublié (Grand jardin)",
+    jours: "Tous les jours (12h à 00h)",
+    nourriture: "Corail rose",
+    methode: "Se placer devant lui et attendre qu'il se calme",
+    role: "Pêche",
+    repas: 3
+  },
+  {
+    nom: "Axolotl onyx",
+    image: "images/axolotl-onyx.png",
+    categorie: "axolotl",
+    dlc: "keepsake-sea",
+    biome: "Royaume Oublié (Lagon oublié)",
+    jours: "Mercredi, samedi et dimanche (00h à 12h)",
+    nourriture: "Corail rose",
+    methode: "Se placer devant lui et attendre qu'il se calme",
+    role: "Pêche",
+    repas: 3
+  },
+  {
+    nom: "Axolotl aigue-marine",
+    image: "images/axolotl-aigue-marine.png",
+    categorie: "axolotl",
+    dlc: "keepsake-sea",
+    biome: "Royaume Oublié (Lagon oublié)",
+    jours: "Mercredi, samedi et dimanche (12h à 00h)",
+    nourriture: "Corail rose",
+    methode: "Se placer devant lui et attendre qu'il se calme",
+    role: "Pêche",
+    repas: 3
+  },
+
+        ];
+const liste = document.getElementById("liste-compagnons");
+
+// 1. Récupère les DLC cochés dans dlc.html
+const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+// 2. Cache automatiquement les boutons de filtres des DLC non cochés
+document.querySelectorAll(".compagnons-filtres button[data-dlc]").forEach(btn => {
+  const dlcDuBouton = btn.getAttribute("data-dlc");
+  if (!dlcsActifs.includes(dlcDuBouton)) {
+    btn.style.display = "none";
+  }
+});
+
+// 3. Garde uniquement les compagnons du jeu de base + ceux des DLC cochés
+function getCompagnonsDisponibles() {
+  return compagnons.filter(c => !c.dlc || dlcsActifs.includes(c.dlc));
+}
+
+// 4. Met à jour la barre de progression en haut (0 % complété)
+function mettreAJourProgression() {
+  const disponibles = getCompagnonsDisponibles();
+  const total = disponibles.length;
+  let obtenus = 0;
+
+  disponibles.forEach(c => {
+    const indexReel = compagnons.indexOf(c);
+    if (localStorage.getItem("ddv-compagnon-" + indexReel) === "true") {
+      obtenus++;
+    }
+  });
+
+  const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+  const barre = document.getElementById("progression-compagnons");
+  const texte = document.getElementById("pourcentage-compagnons");
+
+  if (barre) barre.style.width = pourcentage + "%";
+  if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total +")";
+}
+
+function afficherCompagnons(categorie = "tous") {
+  liste.innerHTML = "";
+  const disponibles = getCompagnonsDisponibles();
+
+  disponibles.forEach(compagnon => {
+   const index = compagnons.indexOf(compagnon);
+    const obtenu = localStorage.getItem("ddv-compagnon-" + index) === "true";
+
+    if (categorie === "non-obtenus") {
+      if (obtenu) return;
+    } else if (categorie !== "tous" && compagnon.categorie !== categorie) {
+      return;
+    }
+
+    const fiche = document.createElement("div");
+    fiche.className = "compagnon-fiche";
+    fiche.innerHTML = `
+      <div class="compagnon-image">
+        <img src="${compagnon.image}" alt="${compagnon.nom}" class="photo-compagnon">
+      </div>
+      <div class="compagnon-infos">
+        <h3>${compagnon.nom}</h3>
+        <p><strong>Biome :</strong> ${compagnon.biome}</p>
+        <p><strong>Disponibilité :</strong> ${compagnon.jours}</p>
+        <p><strong>Aliment préféré :</strong> ${compagnon.nourriture}</p>
+        <p><strong>Approche :</strong> ${compagnon.methode}</p>
+        ${compagnon.role ? `<p><strong>Rôle :</strong> ${compagnon.role}</p>` : ""}
+
+        <div class="ligne-actions">
+          <label class="compagnon-obtenu">
+            <input
+              type="checkbox"
+              ${obtenu ? "checked" : ""}
+              onchange="enregistrer(${index}, this.checked)"
+            >
+            Obtenu
+          </label>
+
+          ${compagnon.repas === 0 ? "" : `
+            <div class="bloc-repas">
+              <span class="titre-repas">Repas :</span>
+              ${Array.from({ length: compagnon.repas ?? 3 }, (_, i) => {
+                const num = i + 1;
+                const repasCoche = localStorage.getItem("ddv-repas-" + index + "-" + num) === "true" ? "checked" : "";
+                return `
+                  <label class="case-repas">
+                    <input type="checkbox" ${repasCoche} onchange="sauvegarderRepas(${index}, ${num}, this.checked)">
+                    <span>${num}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+
+    liste.appendChild(fiche);
+  });
+
+  mettreAJourProgression();
+}
+
+function sauvegarderRepas(index, num, coche) {
+  localStorage.setItem("ddv-repas-" + index + "-" + num, coche);
+}
+
+function enregistrer(index, coche) {
+  localStorage.setItem("ddv-compagnon-" + index, coche);
+  mettreAJourProgression();
+}
+
+function filtrer(categorie) {
+  afficherCompagnons(categorie);
+}
+
+afficherCompagnons();
+// Application des préférences d'affichage (preferences.html)
+const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+// 1. Barre de progression en haut
+if (!prefsActives.includes("progression")) {
+  const sectionProg = document.querySelector(".progression-compagnons");
+  if (sectionProg) sectionProg.style.display = "none";
+}
+
+// 2. Barre des filtres en haut
+if (!prefsActives.includes("filtres")) {
+  const barreFiltres = document.querySelector(".compagnons-filtres");
+  if (barreFiltres) barreFiltres.style.display = "none";
+}
+
+// 3. Images, descriptions et détails sur chaque fiche
+const stylePrefs = document.createElement("style");
+let reglesCSS = "";
+
+if (!prefsActives.includes("images")) {
+  reglesCSS += ".compagnon-image { display: none !important; }\n";
+}
+if (!prefsActives.includes("descriptions")) {
+  reglesCSS += ".compagnon-infos p { display: none !important; }\n";
+}
+if (!prefsActives.includes("details")) {
+  reglesCSS += ".bloc-repas { display: none !important; }\n";
+}
+
+stylePrefs.textContent = reglesCSS;
+document.head.appendChild(stylePrefs);
+</script>
+<script src="themes.js"></script>
+
+</body>
+</html>

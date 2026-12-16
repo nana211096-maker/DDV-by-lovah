@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sauvegarder mes données - DDV By Lovah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="page-sauvegarde">
+
+    <header class="entete-sauvegarde">
+        <button class="retour-accueil"
+            onclick="window.location.href='parametres.html'">←</button>
+        <h1>Sauvegarder mes données</h1>
+    </header>
+
+    <main class="contenu-sauvegarde">
+
+        <section class="carte-sauvegarde">
+            <h2>Ta sauvegarde comprend :</h2>
+            <ul>
+                <li>Ta progression dans l'application</li>
+                <li>Tes DLC sélectionnés</li>
+                <li>Tes préférences d'affichage</li>
+            </ul>
+        </section>
+
+        <button class="bouton-sauvegarde" id="creer-sauvegarde">
+            Télécharger ma sauvegarde
+        </button>
+
+
+
+    </main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bouton = document.getElementById("creer-sauvegarde");
+
+    bouton.addEventListener("click", function () {
+
+        const sauvegarde = {
+            application: "DDV By Lovah",
+            version: 1,
+            date: new Date().toISOString(),
+
+            dlcs: JSON.parse(
+                localStorage.getItem("ddv-dlcs") || "[]"
+            ),
+
+            preferences: JSON.parse(
+                localStorage.getItem("ddv-preferences") || "null"
+            )
+        };
+
+        const fichier = new Blob(
+            [JSON.stringify(sauvegarde, null, 2)],
+            { type: "application/json" }
+        );
+
+        const lien = document.createElement("a");
+        const url = URL.createObjectURL(fichier);
+
+        lien.href = url;
+        lien.download = "sauvegarde-ddv-by-lovah.json";
+        lien.click();
+
+        URL.revokeObjectURL(url);
+
+        alert("Ta sauvegarde a été téléchargée !");
+    });
+
+});
+</script>
+<script src="themes.js"></script>
+<div class="signature-lovah">
+    <strong>DDV BY LOVAH</strong>
+    <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+</div>
+
+</body>
+</html>

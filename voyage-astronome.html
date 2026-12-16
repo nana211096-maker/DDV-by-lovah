@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage de l'astronome - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='evenements.html'">←</button>
+
+    <main class="voie-container">
+        <section class="progression-voie">
+            <div class="barre-progression">
+                <div class="progression" id="progression-voie"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-voie">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres">
+            <button class="actif" onclick="filtrer('a-faire', this)">À faire</button>
+            <button onclick="filtrer('missions', this)">Missions</button>
+            <button onclick="filtrer('courantes', this)">Missions courantes</button>
+            <button onclick="filtrer('conseils', this)">Conseils & Astuces</button>
+        </div>
+
+        <div id="liste-missions"></div>
+    </main>
+
+    <script>
+        const cleSauvegarde = "ddv-voyage-astronome-";
+
+        // 1. MISSIONS PRINCIPALES
+        const missionsPrincipales = [
+            { titre: "Place le tableau des évènements", detail: "Ouvre le mode Meubles et place le Tableau des événements dans la vallée", dlc: null },
+            { titre: "Déracine des épines nocturnes x5", detail: "Fonctionne aussi avec les fragments du destin et les barbouilles", dlc: null },
+            { titre: "Récolte des fruits x3", detail: "Cueille 3 fruits sur les arbres ou buissons de la vallée", dlc: null },
+            { titre: "Va pêcher x5", detail: "Attrape 5 poissons au total", dlc: null },
+            { titre: "Prépare un repas 1 étoile", detail: "Cuisine 1 recette à 1 étoile (ex : 1 blé ou 1 fruit au choix)", dlc: null },
+            { titre: "Cueille des fleurs x5", detail: "Ramasse 5 fleurs dans la vallée", dlc: null },
+            { titre: "Exploite les gisements x5", detail: "Frappe 5 affleurements rocheux avec ta pioche royale", dlc: null },
+            { titre: "Achète quelque chose sur un stand x3", detail: "Achète 3 articles (graines, ingrédients, poissons...) sur n'importe quel stand de Dingo", dlc: null },
+            { titre: "Plante des légumes x5", detail: "Creuse 5 trous avec ta pelle et plante 5 graines de légumes", dlc: null },
+            { titre: "Prépare un plat 2 étoiles", detail: "Cuisine 1 recette à 2 étoiles sur une cuisinière ou chez Rémy", dlc: null },
+            { titre: "Extrais des gemmes rouges x1", detail: "Les gemmes sont classées par couleur dans la collection (utilise le filtre pour t'aider)", dlc: null },
+            { titre: "Ramasse des matériaux en bois x5", detail: "Ramasse 5 morceaux de bois au sol (bois tendre, bois dur, bois sec ou bois sombre)", dlc: null },
+            { titre: "Vends des items x10", detail: "Vends 10 objets au choix sur un stand de Dingo", dlc: null },
+            { titre: "Change de tenue", detail: "Ouvre ta garde-robe et change n'importe quel vêtement ou accessoire", dlc: null },
+            { titre: "Prends une photo avec Merlin", detail: "Utilise l'appareil photo avec Merlin à côté de toi", dlc: null }
+        ];
+
+        // 2. MISSIONS COURANTES
+        const missionsCourantes = [
+            { titre: "Photographier le Tableau des événements", detail: "Utilise l'appareil photo royal avec le meuble Tableau des événements dans le cadre", dlc: null },
+            { titre: "Porter le sac à dos de l'apprenti astronome", detail: "Débloque cet accessoire à la Page 2 des récompenses (60 jetons), puis équipe-le dans la catégorie Dos de ta garde-robe", dlc: null },
+            { titre: "Offrir une gemme à Merlin", detail: "Donne n'importe quelle gemme à Merlin en cadeau quotidien", dlc: null }
+        ];
+
+        // 3. CONSEILS & ASTUCES
+        const conseils = [
+            "Cette Voie des Étoiles est permanente et sans limite de temps : tu peux l'avancer à ton rythme en parallèle des événements saisonniers.",
+            "Les missions principales sont listées dans leur ordre exact d'apparition dans le jeu pour te permettre d'anticiper les suivantes.",
+            "Garde de côté quelques jetons pour débloquer le sac à dos de l'apprenti astronome à la Page 2 des récompenses (60 jetons), indispensable pour valider l'une des missions courantes.",
+            "Pour la mission « Ramasse des matériaux en bois x5 », tu peux simplement lâcher 5 morceaux de bois de ton inventaire au sol et les ramasser.",
+            "La mission « Déracine des épines nocturnes » fonctionne également avec les fragments du destin et les barbouilles si tu possèdes les extensions.",
+            "Utilise l'onglet Récompenses de la Voie des Étoiles pour convertir tes jetons en Pierres de Lune une fois tous les objets cosmétiques débloqués."
+        ];
+
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+        const listePrincipales = missionsPrincipales
+            .filter(m => !m.dlc || dlcsActifs.includes(m.dlc))
+            .map((m, i) => ({ ...m, id: "mp-" + i, type: "principale" }));
+
+        const listeCourantes = missionsCourantes
+            .filter(m => !m.dlc || dlcsActifs.includes(m.dlc))
+            .map((m, i) => ({ ...m, id: "mc-" + i, type: "courante" }));
+
+        const toutesMissions = [...listePrincipales, ...listeCourantes];
+        let filtreActuel = "a-faire";
+
+        function mettreAJourProgression() {
+            const total = toutesMissions.length;
+            const coches = toutesMissions.filter(m => localStorage.getItem(cleSauvegarde + m.id) === "true").length;
+            const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+
+            document.getElementById("progression-voie").style.width = pourcent + "%";
+            document.getElementById("pourcentage-voie").textContent = pourcent + " % complété";
+
+            localStorage.setItem("ddv-prog-astronome", JSON.stringify({ actif: true, coches: coches, total: total }));
+        }
+
+        window.enregistrer = function(id, coche) {
+            localStorage.setItem(cleSauvegarde + id, coche);
+            mettreAJourProgression();
+            if (filtreActuel === "a-faire") {
+                afficherMissions("a-faire");
+            } else {
+                const fiche = document.getElementById("fiche-" + id);
+                if (fiche) fiche.classList.toggle("cochee", coche);
+            }
+            };
+
+        function afficherMissions(filtre) {
+            filtreActuel = filtre;
+            const conteneur = document.getElementById("liste-missions");
+            conteneur.innerHTML = "";
+
+            if (filtre === "conseils") {
+                if (conseils.length === 0) {
+                    conteneur.innerHTML = '<div class="message-vide">Aucun conseil disponible pour le moment.</div>';
+                    return;
+                }
+                conseils.forEach(texte => {
+                    const div = document.createElement("div");
+                    div.className = "conseil-fiche";
+                    div.textContent = texte;
+                    conteneur.appendChild(div);
+                });
+                return;
+            }
+
+            let liste = [];
+            if (filtre === "a-faire") {
+                liste = toutesMissions.filter(m => localStorage.getItem(cleSauvegarde + m.id) !== "true");
+            } else if (filtre === "missions") {
+                liste = listePrincipales;
+            } else if (filtre === "courantes") {
+                liste = listeCourantes;
+            }
+
+            if (liste.length === 0) {
+                const msg = filtre === "a-faire"
+                    ? "Bravo ! Toutes les missions sont terminées !"
+                    : "Aucune mission dans cette catégorie.";
+                conteneur.innerHTML = '<div class="message-vide">' + msg + '</div>';
+                return;
+            }
+
+            liste.forEach(mission => {
+                const estCoche = localStorage.getItem(cleSauvegarde + mission.id) === "true";
+                const fiche = document.createElement("div");
+                fiche.id = "fiche-" + mission.id;
+                fiche.className = estCoche ? "mission-fiche cochee" : "mission-fiche";
+
+                fiche.innerHTML = '<div class="mission-infos">' +
+    '<h3>' + mission.titre + '</h3>' +
+    (mission.detail ? '<p>' + mission.detail + '</p>' : '') +
+    '<label class="mission-obtenu"><input type="checkbox" ' + (estCoche ? 'checked' : '') + ' onchange="enregistrer(\'' + mission.id + '\', this.checked)"> Terminée</label></div>';
+                conteneur.appendChild(fiche);
+            });
+
+            mettreAJourProgression();
+        }
+
+        window.filtrer = function(filtre, bouton) {
+            document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+            if (bouton) bouton.classList.add("actif");
+            afficherMissions(filtre);
+        };
+
+        mettreAJourProgression();
+        afficherMissions("a-faire");
+
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+        if (!prefsActives.includes("progression")) {
+            const sectionProg = document.querySelector(".progression-voie");
+            if (sectionProg) sectionProg.style.display = "none";
+        }
+        if (!prefsActives.includes("filtres")) {
+            const barreFiltres = document.querySelector(".voie-filtres");
+            if (barreFiltres) barreFiltres.style.display = "none";
+            }
+if (!prefsActives.includes("descriptions") && !prefsActives.includes("details")) {
+const stylePrefs = document.createElement("style");
+stylePrefs.textContent = ".mission-infos p { display: none !important; }";
+document.head.appendChild(stylePrefs);
+}
+</script>
+    <script src="themes.js"></script>
+</body>
+</html>

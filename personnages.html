@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personnages - DDV By Lovah</title>
+  <link rel="stylesheet" href="personnages.css">
+</head>
+<body>
+
+  <button class="retour-accueil" onclick="window.location.href='collections.html'"></button>
+
+  <main class="personnages-container">
+    <!-- DEUX BARRES DE PROGRESSION -->
+    <section class="progression-personnages">
+      <div class="bloc-barre">
+        <div class="barre-progression">
+          <div class="progression" id="progression-obtenus"></div>
+        </div>
+        <p class="pourcentage" id="pourcentage-obtenus">0 % débloqués</p>
+      </div>
+
+      <div class="bloc-barre">
+        <div class="barre-progression">
+          <div class="progression" id="progression-niveaux"></div>
+        </div>
+        <p class="pourcentage" id="pourcentage-niveaux">0 % amitié (Niv. 10)</p>
+      </div>
+    </section>
+
+        <!-- BARRE DE FILTRES -->
+    <div class="personnages-filtres">
+      <button class="actif" onclick="filtrer('tous', this)">Tous</button>
+      <button onclick="filtrer('non-obtenus', this)">Non obtenus</button>
+      <button onclick="filtrer('a-faire', this)">À faire aujourd'hui</button>
+      <button onclick="filtrer('a-monter', this)">À monter (&lt; Niv. 10)</button>
+      <button onclick="filtrer('Jardinage', this)">Jardinage</button>
+      <button onclick="filtrer('Extraction', this)">Extraction</button>
+      <button onclick="filtrer('Pêche', this)">Pêche</button>
+      <button onclick="filtrer('Cueillette', this)">Cueillette</button>
+      <button onclick="filtrer('Excavation', this)">Excavation</button>
+      <button data-dlc="rift-in-time" onclick="filtrer('Courbure temporelle', this)">Courbure temporelle</button>
+      <button data-dlc="storybook-vale" onclick="filtrer('Attrape-filets', this)">Attrape-filets</button>
+    </div>
+
+
+    <div id="liste-personnages"></div>
+  </main>
+
+  <script>
+          const personnages = [
+      {
+        nom: "Aladdin",
+        image: "images/logo-a.png",
+        obtention: "Royaume d'Aladdin",
+        restaurant: "08h00 – 10h00 / 22h00 – 00h00",
+        picsou: "05h00 – 07h00"
+      },
+            {
+        nom: "Jasmine",
+        image: "images/logo-j.png",
+        obtention: "Royaume d'Aladdin",
+        restaurant: "08h00 – 10h00 / 20h00 – 22h00",
+        picsou: "06h00 – 08h00"
+      },
+            {
+        nom: "Jafar",
+        image: "images/logo-j.png",
+        dlc: "rift-in-time",
+        obtention: "Quête d'histoire (Île de l'Éternité)",
+        restaurant: "14h00 – 16h00 / 21h00 – 23h00",
+        picsou: "17h00 – 19h00"
+      },
+      {
+        nom: "Alice",
+        image: "images/logo-a.png",
+        obtention: "Royaume d'Alice au pays des merveilles",
+        restaurant: "09h00 – 11h00 / 18h00 – 20h00",
+        picsou: "15h00 – 17h00"
+      },
+            {
+        nom: "Chat du Cheshire",
+        image: "images/logo-c.png",
+        obtention: "Quêtes secrètes après avoir débloqué Alice",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "Ne va pas au magasin"
+      },
+
+            {
+        nom: "Anna",
+        image: "images/logo-a.png",
+        obtention: "Royaume de la Reine des neiges",
+        restaurant: "08h00 – 10h00 / 20h00 – 22h00",
+        picsou: "18h00 – 20h00"
+      },
+            {
+        nom: "Elsa",
+        image: "images/logo-e.png",
+        obtention: "Royaume de la Reine des neiges",
+        restaurant: "10h00 – 12h00 / 21h00 – 23h00",
+        picsou: "08h00 – 10h00"
+      },
+            {
+        nom: "Kristoff",
+        image: "images/logo-k.png",
+        obtention: "Quête d'histoire (Forêt du Courage)",
+        restaurant: "03h00 – 05h00 / 15h00 – 17h00",
+        picsou: "10h00 – 12h00"
+      },
+            {
+        nom: "Olaf",
+        image: "images/logo-o.png",
+        obtention: "Quête d'histoire (Hauteurs glacées)",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "09h00 – 11h00 / 22h00 – 00h00"
+      },
+      {
+        nom: "Ariel",
+        image: "images/logo-a.png",
+        obtention: "Quête d'histoire (La Plage enchantée)",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "Prince Éric",
+        image: "images/logo-p.png",
+        obtention: "Quête d'histoire (La Plage enchantée)",
+        restaurant: "11h00 – 13h00 / 23h00 – 01h00",
+        picsou: "14h00 – 16h00"
+      },
+            {
+        nom: "Ursula",
+        image: "images/logo-u.png",
+        obtention: "Quête d'histoire (La Plage enchantée)",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "Ne va pas au magasin"
+      },
+      {
+        nom: "Aurore",
+        image: "images/logo-a.png",
+        dlc: "storybook-vale",
+        obtention: "Quête d'histoire (Le Vallon des Contes)",
+        restaurant: "06h00 – 08h00 / 19h00 – 21h00",
+        picsou: "15h00 – 17h00"
+      },
+            {
+        nom: "Maléfique",
+        image: "images/logo-m.png",
+        dlc: "storybook-vale",
+        obtention: "Quête d'histoire (Le Vallon des Contes)",
+        restaurant: "22h00 – 00h00",
+        picsou: "18h00 – 20h00"
+      },
+            {
+        nom: "Belle",
+        image: "images/logo-b.png",
+        obtention: "Royaume de La Belle et la Bête",
+        restaurant: "11h00 – 13h00 / 22h00 – 00h00",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "La Bête",
+        image: "images/logo-l.png",
+        obtention: "Royaume de La Belle et la Bête",
+        restaurant: "00h00 – 02h00 / 13h00 – 15h00",
+        picsou: "Ne va pas au magasin"
+      },
+      {
+        nom: "Big Ben",
+        image: "images/logo-b.png",
+        obtention: "Royaume de La Belle et la Bête (Quête de retour)",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "09h00 – 11h00 / 16h00 – 18h00"
+      },
+            {
+        nom: "Lumière",
+        image: "images/logo-l.png",
+        obtention: "Royaume de La Belle et la Bête (Quête de retour)",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "09h00 – 11h00 / 16h00 – 18h00"
+      },
+            {
+        nom: "Gaston",
+        image: "images/logo-g.png",
+        dlc: "rift-in-time",
+        obtention: "Quête d'histoire (Île de l'Éternité)",
+        restaurant: "07h00 – 09h00 / 19h00 – 21h00 (Dim. : 12h00 – 14h00)",
+        picsou: "Ne va pas au magasin"
+      },
+      {
+        nom: "Blanche-Neige",
+        image: "images/logo-b.png",
+        dlc: "wishblossom-ranch",
+        obtention: "Quête d'histoire (Les Alpes des Souhaits)",
+        restaurant: "21h00 – 23h00",
+        picsou: "13h00 – 15h00"
+      },
+            {
+        nom: "Bob Razowski",
+        image: "images/logo-b.png",
+        obtention: "Royaume de Monstres & Cie",
+        restaurant: "12h00 – 14h00 / 19h00 – 21h00",
+        picsou: "08h00 – 10h00"
+      },
+            {
+        nom: "Sulli",
+        image: "images/logo-s.png",
+        obtention: "Royaume de Monstres & Cie",
+        restaurant: "12h00 – 14h00 / 19h00 – 21h00",
+        picsou: "17h00 – 19h00"
+      },
+      {
+        nom: "Bourriquet",
+        image: "images/logo-b.png",
+        dlc: "honeyglow-woods",
+        obtention: "Quête d'histoire (Honeyglow Woods)",
+        restaurant: "09h00 – 11h00 / 19h00 – 21h00",
+        picsou: "13h00 – 15h00"
+      },
+            {
+        nom: "Porcinet",
+        image: "images/logo-p.png",
+        dlc: "honeyglow-woods",
+        obtention: "Quête d'histoire (Honeyglow Woods)",
+        restaurant: "09h00 – 11h00 / 19h00 – 21h00",
+        picsou: "14h00 – 16h00"
+      },
+            {
+        nom: "Tigrou",
+        image: "images/logo-t.png",
+        dlc: "wishblossom-ranch",
+        obtention: "Quête d'histoire (Montagnes des Souhaits)",
+        restaurant: "02h00 – 04h00",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "Winnie l'Ourson",
+        image: "images/logo-w.png",
+        dlc: "honeyglow-woods",
+        obtention: "Quête d'histoire (Honeyglow Woods)",
+        restaurant: "07h00 – 09h00 / 14h00 – 16h00",
+        picsou: "Ne va pas au magasin"
+      },
+      {
+        nom: "Buzz l'Éclair",
+        image: "images/logo-b.png",
+        obtention: "Royaume de Toy Story",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "10h00 – 14h00"
+      },
+            {
+        nom: "Woody",
+        image: "images/logo-w.png",
+        obtention: "Royaume de Toy Story",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "11h00 – 13h00"
+      },
+            {
+        nom: "La Marraine la Fée",
+        image: "images/logo-l.png",
+        obtention: "Quête d'histoire (Les Terres oubliées)",
+        restaurant: "12h00 – 14h00 / 23h00 – 01h00",
+        picsou: "Ne va pas au magasin"
+      },
+      {
+        nom: "Cendrillon",
+        image: "images/logo-c.png",
+        obtention: "Quête de la Marraine la Fée (La Pantoufle perdue)",
+        restaurant: "11h00 – 13h00 / 20h00 – 22h00",
+        picsou: "15h00 – 17h00"
+      },
+            {
+        nom: "Clochard",
+        image: "images/logo-c.png",
+        obtention: "Royaume de La Belle et le Clochard",
+        restaurant: "05h00 – 07h00 / 19h00 – 21h00",
+        picsou: "09h00 – 11h00"
+      },
+            {
+        nom: "Lady",
+        image: "images/logo-l.png",
+        obtention: "Royaume de La Belle et le Clochard",
+        restaurant: "09h00 – 11h00 / 19h00 – 21h00",
+        picsou: "12h00 – 14h00"
+      },
+      {
+        nom: "La Fée Clochette",
+        image: "images/logo-c.png",
+        dlc: "wishblossom-ranch",
+        obtention: "Quête d'histoire (Acres des Fées)",
+        restaurant: "12h00 – 14h00 / 18h00 – 20h00",
+        picsou: "09h00 – 11h00"
+      },
+            {
+        nom: "Capitaine Crochet",
+        image: "images/logo-c.png",
+        dlc: "keepsake-sea",
+        obtention: "Quête d'histoire (Mer des Souvenirs)",
+        restaurant: "11h00 – 13h00",
+        picsou: "07h00 – 09h00"
+      },
+            {
+        nom: "Peter Pan",
+        image: "images/logo-p.png",
+        obtention: "Quête du Rocher du Crâne (La Plage enchantée)",
+        restaurant: "10h00 – 12h00 / 14h00 – 16h00 (Dim.–Lun.) • 12h00 – 14h00 (Mar.–Sam.)",
+        picsou: "12h00 – 14h00 (Dim.–Lun.) • 10h00 – 12h00 / 14h00 – 16h00 (Mar.–Sam.)"
+      },
+            {
+        nom: "Wendy",
+        image: "images/logo-w.png",
+        dlc: "keepsake-sea",
+        obtention: "Quête d'histoire (Royaume englouti, Mer des Souvenirs)",
+        restaurant: "En attente de l'information",
+        picsou: "En attente de l'information"
+      },
+      {
+        nom: "Cruella",
+        image: "images/logo-c.png",
+        dlc: "wishblossom-ranch",
+        obtention: "Quête d'histoire (Le Ravin du Glamour)",
+        restaurant: "12h00 – 14h00 / 20h00 – 22h00",
+        picsou: "15h00 – 17h00"
+      },
+            {
+        nom: "Daisy",
+        image: "images/logo-d.png",
+        obtention: "Quête d'amitié de Mickey (La Boutique)",
+        restaurant: "00h00 – 02h00 / 12h00 – 14h00",
+        picsou: "20h00 – 22h00"
+      },
+      {
+        nom: "Dingo",
+        image: "images/logo-d.png",
+        obtention: "Présent dès le début de l'aventure",
+        restaurant: "11h00 – 13h00 / 23h00 – 01h00",
+        picsou: "14h00 – 16h00"
+      },
+       {
+        nom: "Donald",
+        image: "images/logo-d.png",
+        obtention: "Quête d'histoire (Forêt du Courage)",
+        restaurant: "01h00 – 03h00 / 13h00 – 15h00",
+        picsou: "16h00 – 18h00"
+      },
+            {
+        nom: "Mickey",
+        image: "images/logo-m.png",
+        obtention: "Présent dès le début de l'aventure",
+        restaurant: "02h00 – 04h00 / 14h00 – 16h00",
+        picsou: "06h00 – 08h00"
+      },
+      {
+        nom: "Minnie",
+        image: "images/logo-m.png",
+        obtention: "Quête d'amitié de Mickey",
+        restaurant: "00h00 – 02h00 / 11h00 – 13h00",
+        picsou: "20h00 – 22h00"
+      },
+            {
+        nom: "Oswald",
+        image: "images/logo-o.png",
+        dlc: "rift-in-time",
+        obtention: "Quête d'histoire (Île de l'Éternité)",
+        restaurant: "08h00 – 10h00 / 20h00 – 22h00",
+        picsou: "14h00 – 16h00"
+      },
+            {
+        nom: "Picsou",
+        image: "images/logo-p.png",
+        obtention: "Présent dès le début de l'aventure",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "Toujours dans son magasin"
+      },
+            {
+        nom: "EVE",
+        image: "images/logo-e.png",
+        dlc: "rift-in-time",
+        obtention: "Quête d'histoire (Île de l'Éternité)",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "09h00 – 11h00"
+      },
+            {
+        nom: "WALL-E",
+        image: "images/logo-w.png",
+        obtention: "Royaume de WALL-E",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "08h00 – 10h00"
+      },
+            {
+        nom: "Flynn",
+        image: "images/logo-f.png",
+        dlc: "storybook-vale",
+        obtention: "Quête d'histoire (Le Vallon des Contes)",
+        restaurant: "09h00 – 11h00 / 18h00 – 20h00",
+        picsou: "05h00 – 07h00"
+      },
+            {
+        nom: "Mère Gothel",
+        image: "images/logo-m.png",
+        obtention: "Quête d'histoire (Le Bayou de la Confiance)",
+        restaurant: "05h00 – 07h00 / 17h00 – 19h00",
+        picsou: "12h00 – 14h00"
+      },
+            {
+        nom: "Raiponce",
+        image: "images/logo-r.png",
+        dlc: "rift-in-time",
+        obtention: "Quête d'histoire (Île de l'Éternité)",
+        restaurant: "08h00 – 10h00 / 16h00 – 18h00 (Sam. : 18h00 – 20h00)",
+        picsou: "22h00 – 00h00"
+      },
+            {
+        nom: "Hadès",
+        image: "images/logo-h.png",
+        dlc: "storybook-vale",
+        obtention: "Quête d'histoire (Le Vallon des Contes)",
+        restaurant: "00h00 – 02h00 / 17h00 – 19h00",
+        picsou: "11h00 – 13h00"
+      },
+            {
+        nom: "Hercule",
+        image: "images/logo-h.png",
+        obtention: "Royaume d'Hercule",
+        restaurant: "11h00 – 13h00 / 18h00 – 20h00",
+        picsou: "14h00 – 16h00"
+      },
+            {
+        nom: "Mégara",
+        image: "images/logo-m.png",
+        dlc: "keepsake-sea",
+        obtention: "Quête d'histoire (Mer des Souvenirs)",
+        restaurant: "En attente de l'information",
+        picsou: "En attente de l'information"
+      },
+            {
+        nom: "Phil",
+        image: "images/logo-p.png",
+        obtention: "Royaume d'Hercule",
+        restaurant: "08h00 – 10h00 / 16h00 – 18h00",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "Jack Skellington",
+        image: "images/logo-j.png",
+        obtention: "Quête d'événement (Les Terres oubliées)",
+        restaurant: "03h00 – 05h00 / 13h00 – 15h00",
+        picsou: "18h00 – 20h00"
+      },
+            {
+        nom: "Sally",
+        image: "images/logo-s.png",
+        obtention: "Quête d'histoire (Après Jack Skellington)",
+        restaurant: "13h00 – 15h00 / 19h00 – 21h00",
+        picsou: "08h00 – 10h00"
+      },
+            {
+        nom: "Jack Sparrow",
+        image: "images/logo-j.png",
+        dlc: "keepsake-sea",
+        obtention: "Quête d'histoire (Mer des Souvenirs)",
+        restaurant: "13h00 – 15h00 / 20h00 – 22h00",
+        picsou: "10h00 – 12h00"
+      },
+            {
+        nom: "Joie",
+        image: "images/logo-j.png",
+        obtention: "Royaume de Vice-Versa",
+        restaurant: "17h00 – 19h00",
+        picsou: "12h00 – 14h00"
+      },
+            {
+        nom: "Tristesse",
+        image: "images/logo-t.png",
+        obtention: "Royaume de Vice-Versa",
+        restaurant: "10h00 – 12h00 / 22h00 – 00h00",
+        picsou: "21h00 – 23h00"
+      },
+            {
+        nom: "L'Oublié",
+        image: "images/logo-l.png",
+        obtention: "Quête d'histoire principale",
+        restaurant: "12h00 – 14h00 / 21h00 – 23h00",
+        picsou: "08h00 – 10h00"
+      },
+            {
+        nom: "Lilo",
+        image: "images/logo-l.png",
+        obtention: "Quête d'histoire (La Plage enchantée)",
+        restaurant: "En attente de l'information",
+        picsou: "En attente de l'information"
+      },
+            {
+        nom: "Stitch",
+        image: "images/logo-s.png",
+        obtention: "Quête secrète (Chaussettes de Donald)",
+        restaurant: "08h00 – 10h00 / 20h00 – 22h00",
+        picsou: "04h00 – 06h00"
+      },
+            {
+        nom: "Milo",
+        image: "images/logo-m.png",
+        dlc: "keepsake-sea",
+        obtention: "Quête d'histoire (Mer des Souvenirs)",
+        restaurant: "En attente de l'information",
+        picsou: "En attente de l'information"
+      },
+            {
+        nom: "Maui",
+        image: "images/logo-m.png",
+        obtention: "Royaume de Vaiana",
+        restaurant: "05h00 – 07h00 / 18h00 – 20h00",
+        picsou: "20h00 – 22h00"
+      },
+            {
+        nom: "Vaiana",
+        image: "images/logo-v.png",
+        obtention: "Royaume de Vaiana",
+        restaurant: "03h00 – 05h00 / 15h00 – 17h00",
+        picsou: "18h00 – 20h00"
+      },
+      {
+        nom: "Mérida",
+        image: "images/logo-m.png",
+        dlc: "storybook-vale",
+        obtention: "Quête d'histoire (Le Vallon des Contes)",
+        restaurant: "05h00 – 07h00 / 17h00 – 19h00",
+        picsou: "12h00 – 14h00"
+      },
+      {
+        nom: "Merlin",
+        image: "images/logo-m.png",
+        obtention: "Présent dès le début de l'aventure",
+        restaurant: "07h00 – 09h00 / 19h00 – 21h00",
+        picsou: "12h00 – 14h00"
+      },
+            {
+        nom: "Mirabel",
+        image: "images/logo-m.png",
+        obtention: "Quête (Poignée de porte de Casita)",
+        restaurant: "03h00 – 05h00 / 15h00 – 17h00",
+        picsou: "18h00 – 20h00"
+      },
+            {
+        nom: "Mulan",
+        image: "images/logo-m.png",
+        obtention: "Royaume de Mulan",
+        restaurant: "10h00 – 12h00 / 22h00 – 00h00",
+        picsou: "14h00 – 16h00"
+      },
+      {
+        nom: "Mushu",
+        image: "images/logo-m.png",
+        obtention: "Royaume de Mulan",
+        restaurant: "Ne va pas au restaurant",
+        picsou: "14h00 – 16h00"
+      },
+            {
+        nom: "Nala",
+        image: "images/logo-n.png",
+        obtention: "Royaume du Roi Lion",
+        restaurant: "04h00 – 06h00 / 16h00 – 18h00",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "Pumbaa",
+        image: "images/logo-p.png",
+        obtention: "Royaume du Roi Lion",
+        restaurant: "12h00 – 14h00 / 22h00 – 00h00",
+        picsou: "16h00 – 18h00"
+      },
+            {
+        nom: "Scar",
+        image: "images/logo-s.png",
+        obtention: "Quête d'histoire (Plateau ensoleillé)",
+        restaurant: "06h00 – 08h00 / 18h00 – 20h00",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "Simba",
+        image: "images/logo-s.png",
+        obtention: "Royaume du Roi Lion",
+        restaurant: "05h00 – 07h00 / 17h00 – 19h00",
+        picsou: "Ne va pas au magasin"
+      },
+      {
+        nom: "Timon",
+        image: "images/logo-t.png",
+        obtention: "Royaume du Roi Lion",
+        restaurant: "12h00 – 14h00 / 19h00 – 21h00",
+        picsou: "Ne va pas au magasin"
+      },
+            {
+        nom: "Pocahontas",
+        image: "images/logo-p.png",
+        obtention: "Quête d'histoire (La Plage enchantée)",
+        restaurant: "09h00 – 11h00 / 18h00 – 20h00",
+        picsou: "12h00 – 14h00"
+      },
+            {
+        nom: "Ralph",
+        image: "images/logo-r.png",
+        obtention: "Quête d'histoire (Château des Rêves)",
+        restaurant: "05h00 – 07h00 / 17h00 – 19h00",
+        picsou: "22h00 – 00h00"
+      },
+            {
+        nom: "Vanellope",
+        image: "images/logo-v.png",
+        obtention: "Quête d'histoire (Château des Rêves)",
+        restaurant: "05h00 – 07h00 / 17h00 – 19h00",
+        picsou: "15h00 – 17h00"
+      },
+            {
+        nom: "Rémy",
+        image: "images/logo-r.png",
+        obtention: "Royaume de Ratatouille",
+        restaurant: "Travaille en cuisine (01h00 – 05h00 / 11h00 – 14h00)",
+        picsou: "16h00 – 18h00"
+      },
+            {
+        nom: "Tiana",
+        image: "images/logo-t.png",
+        obtention: "Quête d'histoire (Le Bayou de la Confiance)",
+        restaurant: "Travaille en salle (06h00 – 08h00 / 15h00 – 17h00)",
+        picsou: "12h00 – 14h00"
+      }
+
+    ];
+
+    const liste = document.getElementById("liste-personnages");
+    let filtreActuel = "tous";
+
+    // 1. Récupère les DLC cochés dans dlc.html
+    const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+    // 2. Cache automatiquement les boutons de filtres des DLC non cochés
+    document.querySelectorAll(".personnages-filtres button[data-dlc]").forEach(btn => {
+      const dlcDuBouton = btn.getAttribute("data-dlc");
+      if (!dlcsActifs.includes(dlcDuBouton)) {
+        btn.style.display = "none";
+      }
+    });
+
+    // 3. Garde uniquement les personnages du jeu de base + ceux des DLC cochés
+    function getPersonnagesDisponibles() {
+      return personnages.filter(p => !p.dlc || dlcsActifs.includes(p.dlc));
+    }
+
+    // 4. Réinitialisation automatique à minuit des actions quotidiennes
+    function getDateLocaleAujourdhui() {
+      const maintenant = new Date();
+      const annee = maintenant.getFullYear();
+      const mois = String(maintenant.getMonth() + 1).padStart(2, "0");
+      const jour = String(maintenant.getDate()).padStart(2, "0");
+      return `${annee}-${mois}-${jour}`;
+    }
+
+    function verifierNouveauJour() {
+      const aujourdhui = getDateLocaleAujourdhui();
+      const dernierJour = localStorage.getItem("ddv-personnages-date");
+
+      if (dernierJour && dernierJour !== aujourdhui) {
+        Object.keys(localStorage).forEach(cle => {
+          if (
+            cle.startsWith("ddv-perso-disc-") ||
+            cle.startsWith("ddv-perso-resto-") ||
+            cle.startsWith("ddv-perso-cadeau-")
+          ) {
+            localStorage.removeItem(cle);
+          }
+        });
+        localStorage.setItem("ddv-personnages-date", aujourdhui);
+        return true;
+      }
+
+      if (!dernierJour) {
+        localStorage.setItem("ddv-personnages-date", aujourdhui);
+      }
+      return false;
+    }
+
+    // Vérifie toutes les 30 secondes si minuit vient de passer
+    setInterval(() => {
+      if (verifierNouveauJour()) {
+        afficherPersonnages(filtreActuel);
+      }
+    }, 30000);
+
+    // 5. Met à jour les deux barres de progression en haut
+    function mettreAJourProgression() {
+      const disponibles = getPersonnagesDisponibles();
+      const total = disponibles.length;
+      let obtenus = 0;
+      let sommeNiveaux = 0;
+
+      disponibles.forEach(p => {
+        const indexReel = personnages.indexOf(p);
+        const estObtenu = localStorage.getItem("ddv-perso-obtenu-" + indexReel) === "true";
+        const niveau = parseInt(localStorage.getItem("ddv-perso-niveau-" + indexReel) || "0", 10);
+
+        if (estObtenu) obtenus++;
+        sommeNiveaux += niveau;
+      });
+
+      // Barre 1 : Débloqués
+      const pourcentageObtenus = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+      const barreObtenus = document.getElementById("progression-obtenus");
+      const texteObtenus = document.getElementById("pourcentage-obtenus");
+      if (barreObtenus) barreObtenus.style.width = pourcentageObtenus + "%";
+      if (texteObtenus) texteObtenus.textContent = `${pourcentageObtenus} % complété (${obtenus}/${total})`;
+
+      // Barre 2 : Progression cumulée des niveaux (10 niveaux max par personnage)
+      const totalNiveauxMax = total * 10;
+      const pourcentageNiveaux = totalNiveauxMax === 0 ? 0 : Math.round((sommeNiveaux / totalNiveauxMax) * 100);
+      const barreNiveaux = document.getElementById("progression-niveaux");
+      const texteNiveaux = document.getElementById("pourcentage-niveaux");
+      if (barreNiveaux) barreNiveaux.style.width = pourcentageNiveaux + "%";
+      if (texteNiveaux) texteNiveaux.textContent = `${pourcentageNiveaux} % amitié (Niv. 10)`;
+    }
+
+    // 6. Affichage des cartes personnages
+         function afficherPersonnages(categorie = "tous") {
+      verifierNouveauJour();
+      liste.innerHTML = "";
+      const disponibles = getPersonnagesDisponibles();
+
+      disponibles.forEach(function(perso) {
+        const index = personnages.indexOf(perso);
+        const obtenu = localStorage.getItem("ddv-perso-obtenu-" + index) === "true";
+        const niveau = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
+
+        if (categorie === "non-obtenus" && obtenu) return;
+        if (categorie === "a-monter" && (!obtenu || niveau >= 10)) return;
+
+        const discCoche = localStorage.getItem("ddv-perso-disc-" + index) === "true";
+        const restoCoche = localStorage.getItem("ddv-perso-resto-" + index) === "true";
+        const c1 = localStorage.getItem("ddv-perso-cadeau-" + index + "-1") === "true";
+        const c2 = localStorage.getItem("ddv-perso-cadeau-" + index + "-2") === "true";
+        const c3 = localStorage.getItem("ddv-perso-cadeau-" + index + "-3") === "true";
+        const toutFaitAujourdHui = discCoche && restoCoche && c1 && c2 && c3;
+
+        if (categorie === "a-faire" && (!obtenu || niveau >= 10 || toutFaitAujourdHui)) return;
+
+        const metierActuel = localStorage.getItem("ddv-perso-metier-" + index) || "";
+        if (!["tous", "non-obtenus", "a-monter", "a-faire"].includes(categorie) && metierActuel !== categorie) return;
+
+        let blocQuotidienHTML = "";
+        if (obtenu && niveau < 10) {
+          let cadeauxHTML = "";
+          [1, 2, 3].forEach(function(num) {
+            const cadeauCoche = localStorage.getItem("ddv-perso-cadeau-" + index + "-" + num) === "true";
+            cadeauxHTML += '<label class="case-cadeau"><input type="checkbox" ' + (cadeauCoche ? "checked" : "") + ' onchange="sauvegarderCadeau(' + index + ', ' + num + ', this.checked)"><span>' + num + '</span></label>';
+          });
+          blocQuotidienHTML = '<div class="bloc-quotidien"><div class="quotidien-ligne"><label class="case-action"><input type="checkbox" ' + (discCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'disc\', ' + index + ', this.checked)"> Discussion</label><label class="case-action"><input type="checkbox" ' + (restoCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'resto\', ' + index + ', this.checked)"> Restaurant</label></div><div class="bloc-cadeaux"><span class="titre-cadeaux">Cadeaux :</span>' + cadeauxHTML + '</div></div>';
+        }
+
+        let metierHTML = "";
+        if (obtenu) {
+          const metiers = ["Aucun métier", "Jardinage", "Extraction", "Pêche", "Cueillette", "Excavation"];
+          if (dlcsActifs.includes("rift-in-time")) metiers.push("Courbure temporelle");
+          if (dlcsActifs.includes("storybook-vale")) metiers.push("Attrape-filets");
+
+          let optionsHTML = "";
+          metiers.forEach(function(m) {
+            const val = m === "Aucun métier" ? "" : m;
+            optionsHTML += '<option value="' + val + '"' + (metierActuel === val ? ' selected' : '') + '>' + m + '</option>';
+          });
+          metierHTML = '<div class="metier-ligne"><strong>Métier :</strong><select class="select-metier" onchange="sauvegarderMetier(' + index + ', this.value)">' + optionsHTML + '</select></div>';
+        }
+
+        const fiche = document.createElement("div");
+        fiche.className = "personnage-fiche";
+        fiche.innerHTML = '<div class="personnage-gauche"><div class="personnage-image"><img src="' + perso.image + '" alt="' + perso.nom + '" class="photo-personnage"></div><label class="personnage-obtenu"><input type="checkbox" ' + (obtenu ? "checked" : "") + ' onchange="enregistrerObtenu(' + index + ', this.checked)"> Obtenu</label><div class="niveau-controle"><button type="button" onclick="changerNiveau(' + index + ', -1)">-</button><span class="niveau-valeur">Niv. ' + niveau + '</span><button type="button" onclick="changerNiveau(' + index + ', 1)">+</button></div></div><div class="personnage-infos"><h3>' + perso.nom + '</h3><p><strong>Obtention :</strong> ' + perso.obtention + '</p>' + (perso.restaurant ? '<p><strong>Restaurant :</strong> ' + perso.restaurant + '</p>' : '') + (perso.picsou ? '<p><strong>Magasin Picsou :</strong> ' + perso.picsou + '</p>' : '') + metierHTML + blocQuotidienHTML + '</div>';
+
+        liste.appendChild(fiche);
+      });
+
+      mettreAJourProgression();
+    }
+
+
+
+    
+    function enregistrerObtenu(index, coche) {
+      localStorage.setItem("ddv-perso-obtenu-" + index, coche);
+      const niveauActuel = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
+      if (coche && niveauActuel === 0) {
+        localStorage.setItem("ddv-perso-niveau-" + index, 1);
+      } else if (!coche) {
+        localStorage.setItem("ddv-perso-niveau-" + index, 0);
+      }
+      afficherPersonnages(filtreActuel);
+    }
+function changerNiveau(index, delta) {
+let niveau = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
+niveau = Math.max(0, Math.min(10, niveau + delta));
+localStorage.setItem("ddv-perso-niveau-" + index, niveau);
+if (niveau > 0) {
+localStorage.setItem("ddv-perso-obtenu-" + index, "true");
+} else {
+localStorage.setItem("ddv-perso-obtenu-" + index, "false");
+}
+afficherPersonnages(filtreActuel);
+}
+       function sauvegarderAction(type, index, coche) {
+      verifierNouveauJour();
+      localStorage.setItem("ddv-perso-" + type + "-" + index, coche);
+      if (filtreActuel === "a-faire") afficherPersonnages(filtreActuel);
+    }
+
+    function sauvegarderCadeau(index, num, coche) {
+      verifierNouveauJour();
+      localStorage.setItem("ddv-perso-cadeau-" + index + "-" + num, coche);
+      if (filtreActuel === "a-faire") afficherPersonnages(filtreActuel);
+    }
+
+    function sauvegarderMetier(index, metier) {
+      localStorage.setItem("ddv-perso-metier-" + index, metier);
+      if (!["tous", "non-obtenus", "a-monter", "a-faire"].includes(filtreActuel)) {
+        afficherPersonnages(filtreActuel);
+      }
+    }
+
+
+
+function filtrer(categorie, boutonClique) {
+filtreActuel = categorie;
+document.querySelectorAll(".personnages-filtres button").forEach(btn => btn.classList.remove("actif"));
+if (boutonClique) boutonClique.classList.add("actif");
+afficherPersonnages(categorie);
+}
+verifierNouveauJour();
+afficherPersonnages();
+// Application des préférences d'affichage (preferences.html)
+const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+if (!prefsActives.includes("progression")) {
+const sectionProg = document.querySelector(".progression-personnages");
+if (sectionProg) sectionProg.style.display = "none";
+}
+if (!prefsActives.includes("filtres")) {
+const barreFiltres = document.querySelector(".personnages-filtres");
+if (barreFiltres) barreFiltres.style.display = "none";
+}
+const stylePrefs = document.createElement("style");
+let reglesCSS = "";
+if (!prefsActives.includes("images")) {
+reglesCSS += ".personnage-image { display: none !important; }\n";
+}
+if (!prefsActives.includes("descriptions")) {
+reglesCSS += ".personnage-infos p { display: none !important; }\n";
+}
+if (!prefsActives.includes("details")) {
+reglesCSS += ".bloc-quotidien { display: none !important; }\n";
+}
+stylePrefs.textContent = reglesCSS;
+document.head.appendChild(stylePrefs);
+</script>
+  <script src="themes.js"></script>
+</body>
+</html>

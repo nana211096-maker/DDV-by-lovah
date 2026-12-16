@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateau ensoleillé - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='exposition.html'">←</button>
+
+    <main class="voie-container">
+        <h1 style="color:#E60073;font-size:18px;font-weight:bold;text-align:center;margin:12px 0 10px;text-shadow:0 1px 3px rgba(255,255,255,0.9);">Plateau ensoleillé</h1>
+
+        <section class="progression-voie">
+            <div class="barre-progression">
+                <div class="progression" id="progression-voie"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-voie">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres">
+            <button class="actif" onclick="filtrer('tout', this)">Tout</button>
+            <button onclick="filtrer('presentoirs', this)">Présentoirs</button>
+            <button onclick="filtrer('dioramas', this)">Dioramas</button>
+            <button onclick="filtrer('panneau', this)">Panneau à restaurer</button>
+        </div>
+
+        <div id="liste-missions"></div>
+    </main>
+
+    <script>
+        const cleSauvegarde = "ddv-expo-plateau-";
+
+        const fichesSalle = [
+            // 1. PRÉSENTOIRS (3 fiches - 16 objets)
+            {
+                id: "pres-gemmes",
+                categorie: "presentoirs",
+                titre: "Présentoir — Gemmes",
+                detail: "Débloque : Dioramas & Panneaux à restaurer",
+                dlc: null,
+                items: [
+                    { id: "pe-g1", nom: "Citrine", quantite: 1 },
+                    { id: "pe-g2", nom: "Citrine brillante", quantite: 1 },
+                    { id: "pe-g3", nom: "Tourmaline", quantite: 1 },
+                    { id: "pe-g4", nom: "Tourmaline brillante", quantite: 1 },
+                    { id: "pe-g5", nom: "Onyx", quantite: 1 }
+                ]
+            },
+            {
+                id: "pres-fleurs",
+                categorie: "presentoirs",
+                titre: "Présentoir — Fleurs",
+                detail: "Débloque : Dioramas & Panneaux à restaurer",
+                dlc: null,
+                items: [
+                    { id: "pe-f1", nom: "Bromélia rose", quantite: 1 },
+                    { id: "pe-f2", nom: "Bromélia rouge", quantite: 1 },
+                    { id: "pe-f3", nom: "Bromélia jaune", quantite: 1 },
+                    { id: "pe-f4", nom: "Joubarbe orange", quantite: 1 },
+                    { id: "pe-f5", nom: "Joubarbe rose", quantite: 1 }
+                ]
+            },
+            {
+                id: "pres-aliments",
+                categorie: "presentoirs",
+                titre: "Présentoir — Aliments",
+                detail: "Débloque : Dioramas & Panneaux à restaurer",
+                dlc: null,
+                items: [
+                    { id: "pe-a1", nom: "Piment", quantite: 1 },
+                    { id: "pe-a2", nom: "Fève de cacao", quantite: 1 },
+                    { id: "pe-a3", nom: "Soja", quantite: 1 },
+                    { id: "pe-a4", nom: "Courgette", quantite: 1 },
+                    { id: "pe-a5", nom: "Cerise", quantite: 1 },
+                    { id: "pe-a6", nom: "Vanille", quantite: 1 }
+                ]
+            },
+
+            // 2. DIORAMAS (2 fiches - 11 éléments)
+            {
+                id: "dio-poissons",
+                categorie: "dioramas",
+                titre: "Diorama — Poissons",
+                detail: "Poissons du Plateau ensoleillé",
+                dlc: null,
+                items: [
+                    { id: "pe-p1", nom: "Bar", quantite: 1 },
+                    { id: "pe-p2", nom: "Saumon", quantite: 1 },
+                    { id: "pe-p3", nom: "Tilapia", quantite: 1 },
+                    { id: "pe-p4", nom: "Carpe", quantite: 1 },
+                    { id: "pe-p5", nom: "Perche", quantite: 1 },
+                    { id: "pe-p6", nom: "Doré jaune", quantite: 1 }
+                ]
+            },
+            {
+                id: "dio-animaux",
+                categorie: "dioramas",
+                titre: "Diorama — Animaux",
+                detail: "Compagnons du Plateau ensoleillé",
+                dlc: null,
+                items: [
+                    { id: "pe-an1", nom: "Passereau doré", quantite: 1 },
+                    { id: "pe-an2", nom: "Passereau émeraude", quantite: 1 },
+                    { id: "pe-an3", nom: "Passereau orchidée", quantite: 1 },
+                    { id: "pe-an4", nom: "Passereau rouge", quantite: 1 },
+                    { id: "pe-an5", nom: "Passereau turquoise", quantite: 1 }
+                ]
+            },
+
+            // 3. PANNEAUX À RESTAURER (4 fiches - 16 ressources)
+            {
+                id: "pan-1",
+                categorie: "panneau",
+                titre: "Panneau 1",
+                detail: "Restauration du panneau (1/4)",
+                dlc: null,
+                items: [
+                    { id: "pe-p1-1", nom: "Bois dur", quantite: 20 },
+                    { id: "pe-p1-2", nom: "Fruits de Dreamlight", quantite: 15 },
+                    { id: "pe-p1-3", nom: "Joubarbes orange", quantite: 10 },
+                    { id: "pe-p1-4", nom: "Éclats de rêve", quantite: 5 }
+                ]
+            },
+            {
+                id: "pan-2",
+                categorie: "panneau",
+                titre: "Panneau 2",
+                detail: "Restauration du panneau (2/4)",
+                dlc: null,
+                items: [
+                    { id: "pe-p2-1", nom: "Cristaux de Vitalys", quantite: 44 },
+                    { id: "pe-p2-2", nom: "Minerais de fer", quantite: 30 },
+                    { id: "pe-p2-3", nom: "Pépites d'or", quantite: 20 },
+                    { id: "pe-p2-4", nom: "Saphirs", quantite: 3 },
+                    { id: "pe-p2-5", nom: "Rubis", quantite: 3 }
+                ]
+            },
+            {
+                id: "pan-3",
+                categorie: "panneau",
+                titre: "Panneau 3",
+                detail: "Restauration du panneau (3/4)",
+                dlc: null,
+                items: [
+                    { id: "pe-p3-1", nom: "Cristaux de Vitalys", quantite: 21 },
+                    { id: "pe-p3-2", nom: "Citrines", quantite: 2 },
+                    { id: "pe-p3-3", nom: "Tourmalines", quantite: 2 }
+                ]
+            },
+            {
+                id: "pan-4",
+                categorie: "panneau",
+                titre: "Panneau 4",
+                detail: "Restauration du panneau (4/4)",
+                dlc: null,
+                items: [
+                    { id: "pe-p4-1", nom: "Bois sec", quantite: 40 },
+                    { id: "pe-p4-2", nom: "Bois dur", quantite: 30 },
+                    { id: "pe-p4-3", nom: "Bromélias roses", quantite: 15 },
+                    { id: "pe-p4-4", nom: "Joubarbes roses", quantite: 10 },
+                    { id: "pe-p4-5", nom: "Éclats nocturnes purifiés", quantite: 5 }
+                ]
+            }
+        ];
+
+        const conteneur = document.getElementById("liste-missions");
+        const blocProgression = document.querySelector(".progression-voie");
+        const blocFiltres = document.querySelector(".voie-filtres");
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+        const fichesVisibles = fichesSalle.filter(f => !f.dlc || dlcsActifs.includes(f.dlc));
+
+        let filtreActuel = "tout";
+
+        function estValide(id) {
+            return localStorage.getItem(cleSauvegarde + "val-" + id) === "true";
+        }
+
+        function getStock(id) {
+            const v = parseInt(localStorage.getItem(cleSauvegarde + "stk-" + id), 10);
+            return isNaN(v) ? 0 : v;
+        }
+
+        function mettreAJourProgression() {
+            let total = 0;
+            let coches = 0;
+            fichesVisibles.forEach(f => {
+                f.items.forEach(it => {
+                    total++;
+                    if (estValide(it.id)) coches++;
+                });
+            });
+            const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+            document.getElementById("progression-voie").style.width = pourcent + "%";
+            document.getElementById("pourcentage-voie").textContent = pourcent + " % complété";
+            localStorage.setItem("ddv-prog-expo-plateau", JSON.stringify({ actif: true, coches: coches, total: total }));
+        }
+
+        window.enregistrerItem = function(id, max, coche) {
+            localStorage.setItem(cleSauvegarde + "val-" + id, coche);
+            if (coche && getStock(id) < max) {
+                localStorage.setItem(cleSauvegarde + "stk-" + id, max);
+            }
+            mettreAJourProgression();
+            afficherFiches(filtreActuel);
+        };
+
+        window.enregistrerFiche = function(ficheId, coche) {
+            const fiche = fichesVisibles.find(f => f.id === ficheId);
+            if (!fiche) return;
+            fiche.items.forEach(it => {
+                localStorage.setItem(cleSauvegarde + "val-" + it.id, coche);
+                if (coche) {
+                    localStorage.setItem(cleSauvegarde + "stk-" + it.id, it.quantite);
+                }
+            });
+            mettreAJourProgression();
+            afficherFiches(filtreActuel);
+        };
+
+        window.changerStock = function(id, max, delta) {
+            let s = getStock(id) + delta;
+            if (s < 0) s = 0;
+            if (s > max) s = max;
+            localStorage.setItem(cleSauvegarde + "stk-" + id, s);
+            afficherFiches(filtreActuel);
+        };
+
+        function afficherFiches(filtre) {
+            filtreActuel = filtre;
+            conteneur.innerHTML = "";
+
+            const liste = filtre === "tout" ? fichesVisibles : fichesVisibles.filter(f => f.categorie === filtre);
+
+            if (liste.length === 0) {
+                conteneur.innerHTML = '<div class="message-vide">Aucun élément dans cette catégorie.</div>';
+                return;
+            }
+
+            liste.forEach(fiche => {
+                const toutValide = fiche.items.every(it => estValide(it.id));
+                const bloc = document.createElement("div");
+                bloc.className = toutValide ? "mission-fiche cochee" : "mission-fiche";
+
+                let htmlItems = "";
+                fiche.items.forEach(it => {
+                    const ok = estValide(it.id);
+                    const stk = getStock(it.id);
+                    const manque = Math.max(0, it.quantite - stk);
+
+                    let ligneStock = "";
+                    if (it.quantite > 1) {
+                        const statut = ok
+                            ? '<span style="color:#4b8b3b;font-weight:bold;">Validé ✓</span>'
+                            : (manque === 0
+                                ? '<span style="color:#b98524;font-weight:bold;">Prêt !</span>'
+                                : '<span style="color:#fc3945;font-weight:bold;">Manque ' + manque + '</span>');
+
+                        ligneStock = '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:12px;color:#594452;">' +
+                            '<div style="display:flex;align-items:center;gap:6px;">' +
+                                '<span>Stock :</span>' +
+                                '<button type="button" onclick="changerStock(\'' + it.id + '\', ' + it.quantite + ', -1)" style="width:24px;height:24px;border:1px solid #d6ad55;border-radius:6px;background:rgba(255,255,255,0.9);color:#594452;font-weight:bold;cursor:pointer;padding:0;">-</button>' +
+                                '<span style="font-weight:bold;min-width:44px;text-align:center;">' + stk + ' / ' + it.quantite + '</span>' +
+                                '<button type="button" onclick="changerStock(\'' + it.id + '\', ' + it.quantite + ', 1)" style="width:24px;height:24px;border:1px solid #d6ad55;border-radius:6px;background:rgba(255,255,255,0.9);color:#594452;font-weight:bold;cursor:pointer;padding:0;">+</button>' +
+                            '</div>' +
+                            statut +
+                        '</div>';
+                    }
+
+                    htmlItems += '<div style="background:rgba(255,255,255,0.65);border:1px solid rgba(214,173,85,0.45);border-radius:10px;padding:7px 9px;margin-bottom:7px;">' +
+                        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                            '<span style="font-size:13.5px;color:#594452;' + (ok ? 'text-decoration:line-through;opacity:0.65;' : '') + '">' + it.nom + ' <strong>(×' + it.quantite + ')</strong></span>' +
+                            '<label class="mission-obtenu" style="margin:0;font-size:12px;white-space:nowrap;"><input type="checkbox" ' + (ok ? 'checked' : '') + ' onchange="enregistrerItem(\'' + it.id + '\', ' + it.quantite + ', this.checked)"> Validé au musée</label>' +
+                        '</div>' +
+                        ligneStock +
+                    '</div>';
+                });
+
+                bloc.innerHTML = '<div class="mission-infos" style="width:100%;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
+                        '<h3 style="margin:0;">' + fiche.titre + '</h3>' +
+                        '<label class="mission-obtenu" style="margin:0;font-size:12px;font-weight:bold;color:#fc3945;white-space:nowrap;"><input type="checkbox" ' + (toutValide ? 'checked' : '') + ' onchange="enregistrerFiche(\'' + fiche.id + '\', this.checked)"> Tout validé</label>' +
+                    '</div>' +
+                    (fiche.detail ? '<p style="margin:0 0 8px 0;font-style:italic;">' + fiche.detail + '</p>' : '') +
+                    htmlItems + '</div>';
+                conteneur.appendChild(bloc);
+            });
+            mettreAJourProgression();
+        }
+
+        window.filtrer = function(filtre, bouton) {
+            document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+            if (bouton) bouton.classList.add("actif");
+            afficherFiches(filtre);
+        };
+
+        mettreAJourProgression();
+        afficherFiches("tout");
+
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+        if (!prefsActives.includes("progression") && blocProgression) {
+            blocProgression.style.display = "none";
+        }
+        if (!prefsActives.includes("filtres") && blocFiltres) {
+            blocFiltres.style.display = "none";
+        }
+        if (!prefsActives.includes("descriptions") && !prefsActives.includes("details")) {
+            const stylePrefs = document.createElement("style");
+            stylePrefs.textContent = ".mission-infos p { display: none !important; }";
+            document.head.appendChild(stylePrefs);
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

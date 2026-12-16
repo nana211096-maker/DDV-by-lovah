@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prairie tranquille - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='exposition.html'">←</button>
+
+    <main class="voie-container">
+        <h1 style="color:#E60073;font-size:18px;font-weight:bold;text-align:center;margin:12px 0 10px;text-shadow:0 1px 3px rgba(255,255,255,0.9);">Prairie tranquille</h1>
+
+        <section class="progression-voie">
+            <div class="barre-progression">
+                <div class="progression" id="progression-voie"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-voie">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres">
+            <button class="actif" onclick="filtrer('tout', this)">Tout</button>
+            <button onclick="filtrer('presentoirs', this)">Présentoirs</button>
+            <button onclick="filtrer('dioramas', this)">Dioramas</button>
+            <button onclick="filtrer('panneau', this)">Panneau à restaurer</button>
+        </div>
+
+        <div id="liste-missions"></div>
+    </main>
+
+    <script>
+        const cleSauvegarde = "ddv-expo-prairie-";
+
+        const fichesSalle = [
+            {
+                id: "pres-gemmes",
+                categorie: "presentoirs",
+                titre: "Présentoir — Gemmes",
+                detail: "Débloque : Dioramas & Panneau à restaurer",
+                dlc: null,
+                items: [
+                    { id: "pg1", nom: "Grenat", quantite: 1 },
+                    { id: "pg2", nom: "Grenat brillant", quantite: 1 },
+                    { id: "pg3", nom: "Péridot", quantite: 1 },
+                    { id: "pg4", nom: "Péridot brillant", quantite: 1 },
+                    { id: "pg5", nom: "Onyx", quantite: 1 }
+                ]
+            },
+            {
+                id: "pres-fleurs",
+                categorie: "presentoirs",
+                titre: "Présentoir — Fleurs",
+                detail: "Débloque : Dioramas & Panneau à restaurer",
+                dlc: null,
+                items: [
+                    { id: "pf1", nom: "Penstémon montant violet", quantite: 1 },
+                    { id: "pf2", nom: "Penstémon montant vert", quantite: 1 },
+                    { id: "pf3", nom: "Marguerite jaune", quantite: 1 },
+                    { id: "pf4", nom: "Marguerite rouge", quantite: 1 },
+                    { id: "pf5", nom: "Marguerite blanche", quantite: 1 }
+                ]
+            },
+            {
+                id: "pres-aliments",
+                categorie: "presentoirs",
+                titre: "Présentoir — Aliments",
+                detail: "Débloque : Dioramas & Panneau à restaurer",
+                dlc: null,
+                items: [
+                    { id: "pa1", nom: "Framboise", quantite: 1 },
+                    { id: "pa2", nom: "Basilic", quantite: 1 },
+                    { id: "pa3", nom: "Laitue", quantite: 1 },
+                    { id: "pa4", nom: "Carotte", quantite: 1 },
+                    { id: "pa5", nom: "Blé", quantite: 1 },
+                    { id: "pa6", nom: "Pomme", quantite: 1 }
+                ]
+            },
+            {
+                id: "dio-poissons",
+                categorie: "dioramas",
+                titre: "Diorama — Poissons",
+                detail: "Poissons de la Prairie tranquille",
+                dlc: null,
+                items: [
+                    { id: "dp1", nom: "Bar", quantite: 1 },
+                    { id: "dp2", nom: "Brème", quantite: 1 },
+                    { id: "dp3", nom: "Poisson-chat", quantite: 1 },
+                    { id: "dp4", nom: "Truite arc-en-ciel", quantite: 1 }
+                ]
+            },
+            {
+                id: "dio-animaux",
+                categorie: "dioramas",
+                titre: "Diorama — Compagnons",
+                detail: "Compagnons de la Prairie tranquille",
+                dlc: null,
+                items: [
+                    { id: "da1", nom: "Lièvre noir", quantite: 1 },
+                    { id: "da2", nom: "Lièvre brun", quantite: 1 },
+                    { id: "da3", nom: "Lièvre classique", quantite: 1 },
+                    { id: "da4", nom: "Lièvre blanc", quantite: 1 },
+                    { id: "da5", nom: "Lièvre calicot", quantite: 1 }
+                ]
+            },
+            {
+                id: "pan-gauche",
+                categorie: "panneau",
+                titre: "Panneau — Gauche",
+                detail: "Restauration du panneau (1/4)",
+                dlc: null,
+                items: [
+                    { id: "pga1", nom: "Bois tendre", quantite: 67 },
+                    { id: "pga2", nom: "Terre", quantite: 21 },
+                    { id: "pga3", nom: "Terre enrichie", quantite: 5 },
+                    { id: "pga4", nom: "Éclat de rêve", quantite: 7 }
+                ]
+            },
+            {
+                id: "pan-milieu-gauche",
+                categorie: "panneau",
+                titre: "Panneau — Milieu gauche",
+                detail: "Restauration du panneau (2/4)",
+                dlc: null,
+                items: [
+                    { id: "pmg1", nom: "Bois tendre", quantite: 31 },
+                    { id: "pmg2", nom: "Pierre", quantite: 24 },
+                    { id: "pmg3", nom: "Grenat", quantite: 2 },
+                    { id: "pmg4", nom: "Péridot", quantite: 3 }
+                ]
+            },
+            {
+                id: "pan-milieu-droit",
+                categorie: "panneau",
+                titre: "Panneau — Milieu droit",
+                detail: "Restauration du panneau (3/4)",
+                dlc: null,
+                items: [
+                    { id: "pmd1", nom: "Bois tendre", quantite: 14 },
+                    { id: "pmd2", nom: "Minerai de charbon", quantite: 10 },
+                    { id: "pmd3", nom: "Éclat nocturne", quantite: 5 },
+                    { id: "pmd4", nom: "Onyx", quantite: 1 }
+                ]
+            },
+            {
+                id: "pan-droite",
+                categorie: "panneau",
+                titre: "Panneau — Droite",
+                detail: "Restauration du panneau (4/4)",
+                dlc: null,
+                items: [
+                    { id: "pdr1", nom: "Bois tendre", quantite: 51 },
+                    { id: "pdr2", nom: "Algue", quantite: 31 },
+                    { id: "pdr3", nom: "Algue rouge", quantite: 5 },
+                    { id: "pdr4", nom: "Éclat de rêve", quantite: 13 }
+                ]
+            }
+        ];
+
+        const conteneur = document.getElementById("liste-missions");
+        const blocProgression = document.querySelector(".progression-voie");
+        const blocFiltres = document.querySelector(".voie-filtres");
+        const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+        const fichesVisibles = fichesSalle.filter(f => !f.dlc || dlcsActifs.includes(f.dlc));
+
+        let filtreActuel = "tout";
+
+        function estValide(id) {
+            return localStorage.getItem(cleSauvegarde + "val-" + id) === "true";
+        }
+
+        function getStock(id) {
+            const v = parseInt(localStorage.getItem(cleSauvegarde + "stk-" + id), 10);
+            return isNaN(v) ? 0 : v;
+        }
+
+        function mettreAJourProgression() {
+            let total = 0;
+            let coches = 0;
+            fichesVisibles.forEach(f => {
+                f.items.forEach(it => {
+                    total++;
+                    if (estValide(it.id)) coches++;
+                });
+            });
+            const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+            document.getElementById("progression-voie").style.width = pourcent + "%";
+            document.getElementById("pourcentage-voie").textContent = pourcent + " % complété";
+            localStorage.setItem("ddv-prog-expo-prairie", JSON.stringify({ actif: true, coches: coches, total: total }));
+        }
+
+        window.enregistrerItem = function(id, max, coche) {
+            localStorage.setItem(cleSauvegarde + "val-" + id, coche);
+            if (coche && getStock(id) < max) {
+                localStorage.setItem(cleSauvegarde + "stk-" + id, max);
+            }
+            mettreAJourProgression();
+            afficherFiches(filtreActuel);
+        };
+
+        window.enregistrerFiche = function(ficheId, coche) {
+            const fiche = fichesVisibles.find(f => f.id === ficheId);
+            if (!fiche) return;
+            fiche.items.forEach(it => {
+                localStorage.setItem(cleSauvegarde + "val-" + it.id, coche);
+                if (coche) {
+                    localStorage.setItem(cleSauvegarde + "stk-" + it.id, it.quantite);
+                }
+            });
+            mettreAJourProgression();
+            afficherFiches(filtreActuel);
+        };
+
+        window.changerStock = function(id, max, delta) {
+            let s = getStock(id) + delta;
+            if (s < 0) s = 0;
+            if (s > max) s = max;
+            localStorage.setItem(cleSauvegarde + "stk-" + id, s);
+            afficherFiches(filtreActuel);
+        };
+
+        function afficherFiches(filtre) {
+            filtreActuel = filtre;
+            conteneur.innerHTML = "";
+
+            const liste = filtre === "tout" ? fichesVisibles : fichesVisibles.filter(f => f.categorie === filtre);
+
+            if (liste.length === 0) {
+                conteneur.innerHTML = '<div class="message-vide">Aucun élément dans cette catégorie.</div>';
+                return;
+            }
+
+            liste.forEach(fiche => {
+                const toutValide = fiche.items.every(it => estValide(it.id));
+                const bloc = document.createElement("div");
+                bloc.className = toutValide ? "mission-fiche cochee" : "mission-fiche";
+
+                let htmlItems = "";
+                fiche.items.forEach(it => {
+                    const ok = estValide(it.id);
+                    const stk = getStock(it.id);
+                    const manque = Math.max(0, it.quantite - stk);
+
+                    let ligneStock = "";
+                    if (it.quantite > 1) {
+                        const statut = ok
+                            ? '<span style="color:#4b8b3b;font-weight:bold;">Validé ✓</span>'
+                            : (manque === 0
+                                ? '<span style="color:#b98524;font-weight:bold;">Prêt !</span>'
+                                : '<span style="color:#fc3945;font-weight:bold;">Manque ' + manque + '</span>');
+
+                        ligneStock = '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:12px;color:#594452;">' +
+                            '<div style="display:flex;align-items:center;gap:6px;">' +
+                                '<span>Stock :</span>' +
+                                '<button type="button" onclick="changerStock(\'' + it.id + '\', ' + it.quantite + ', -1)" style="width:24px;height:24px;border:1px solid #d6ad55;border-radius:6px;background:rgba(255,255,255,0.9);color:#594452;font-weight:bold;cursor:pointer;padding:0;">-</button>' +
+                                '<span style="font-weight:bold;min-width:44px;text-align:center;">' + stk + ' / ' + it.quantite + '</span>' +
+                                '<button type="button" onclick="changerStock(\'' + it.id + '\', ' + it.quantite + ', 1)" style="width:24px;height:24px;border:1px solid #d6ad55;border-radius:6px;background:rgba(255,255,255,0.9);color:#594452;font-weight:bold;cursor:pointer;padding:0;">+</button>' +
+                            '</div>' +
+                            statut +
+                        '</div>';
+                    }
+
+                    htmlItems += '<div style="background:rgba(255,255,255,0.65);border:1px solid rgba(214,173,85,0.45);border-radius:10px;padding:7px 9px;margin-bottom:7px;">' +
+                        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+                            '<span style="font-size:13.5px;color:#594452;' + (ok ? 'text-decoration:line-through;opacity:0.65;' : '') + '">' + it.nom + ' <strong>(×' + it.quantite + ')</strong></span>' +
+                            '<label class="mission-obtenu" style="margin:0;font-size:12px;white-space:nowrap;"><input type="checkbox" ' + (ok ? 'checked' : '') + ' onchange="enregistrerItem(\'' + it.id + '\', ' + it.quantite + ', this.checked)"> Validé au musée</label>' +
+                        '</div>' +
+                        ligneStock +
+                    '</div>';
+                });
+
+                bloc.innerHTML = '<div class="mission-infos" style="width:100%;">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">' +
+                        '<h3 style="margin:0;">' + fiche.titre + '</h3>' +
+                        '<label class="mission-obtenu" style="margin:0;font-size:12px;font-weight:bold;color:#fc3945;white-space:nowrap;"><input type="checkbox" ' + (toutValide ? 'checked' : '') + ' onchange="enregistrerFiche(\'' + fiche.id + '\', this.checked)"> Tout validé</label>' +
+                    '</div>' +
+                    (fiche.detail ? '<p style="margin:0 0 8px 0;font-style:italic;">' + fiche.detail + '</p>' : '') +
+                    htmlItems + '</div>';
+                conteneur.appendChild(bloc);
+            });
+            mettreAJourProgression();
+        }
+
+        window.filtrer = function(filtre, bouton) {
+            document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+            if (bouton) bouton.classList.add("actif");
+            afficherFiches(filtre);
+        };
+
+        mettreAJourProgression();
+        afficherFiches("tout");
+
+        const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+        const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+        if (!prefsActives.includes("progression") && blocProgression) {
+            blocProgression.style.display = "none";
+        }
+        if (!prefsActives.includes("filtres") && blocFiltres) {
+            blocFiltres.style.display = "none";
+        }
+        if (!prefsActives.includes("descriptions") && !prefsActives.includes("details")) {
+            const stylePrefs = document.createElement("style");
+            stylePrefs.textContent = ".mission-infos p { display: none !important; }";
+            document.head.appendChild(stylePrefs);
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>
