@@ -21,16 +21,6 @@
       </p>
     </section>
 
-    <div class="artisanat-recherche" style="margin-bottom: 12px; text-align: center;">
-      <input
-        type="text"
-        id="recherche-artisanat"
-        placeholder="Rechercher un objet ou un ingrédient..."
-        oninput="rechercherArtisanat(this.value)"
-        style="width: 100%; max-width: 380px; padding: 10px 14px; border-radius: 20px; border: 1.5px solid rgba(255, 255, 255, 0.95); background: rgba(255, 255, 255, 0.85); color: #594452; font-size: 14px; outline: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);"
-      >
-    </div>
-
     <div class="artisanat-filtres">
       <!-- Statut -->
       <button type="button" id="btn-tous" class="actif" onclick="basculerStatut('tous')">Tous</button>
@@ -38,10 +28,9 @@
       <!-- Catégories -->
       <button type="button" data-categorie="Matériaux raffinés" onclick="basculerCategorie('Matériaux raffinés')">Matériaux raffinés</button>
       <button type="button" data-categorie="Potions et enchantements" onclick="basculerCategorie('Potions et enchantements')">Potions et enchantements</button>
-      <button type="button" data-categorie="Objets fonctionnels" onclick="basculerCategorie('Objets fonctionnels')">Objets fonctionnels</button>
       <button type="button" data-categorie="Meubles" onclick="basculerCategorie('Meubles')">Meubles</button>
       <button type="button" data-categorie="Clôtures et chemins" onclick="basculerCategorie('Clôtures et chemins')">Clôtures et chemins</button>
-      <button type="button" data-categorie="Animagie" onclick="basculerCategorie('Animagie')">Animagie</button>
+      <button type="button" data-categorie="Animagie" onclick="basculerCategorie('Anigami')">Anigamis</button>
     </div>
 
     <div id="liste-artisanat"></div>
@@ -2335,7 +2324,2886 @@
   ingredients: "10x Bois sombre, 10x Tissu, 20x Blé, 1x Citrouille",
   dlc: null
 },
-      
+            {
+                nom: "Lingot de bronze",
+                categorie: "Matériaux raffinés",
+                ingredients: "4x Cuivre, 1x Étain, 1x Minerai de charbon",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Lingot de laiton",
+                categorie: "Matériaux raffinés",
+                ingredients: "3x Cuivre, 2x Zinc, 1x Minerai de charbon",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Pièces mécaniques",
+                categorie: "Matériaux raffinés",
+                ingredients: "1x Lingot de bronze, 1x Lingot de laiton",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Électricité",
+                categorie: "Matériaux raffinés",
+                ingredients: "1x Cuivre, 3x Anguille électrique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Manuel d'entraînement de la table de courbage temporel",
+                categorie: "Potions et enchantements",
+                ingredients: "10x Pagaie en bois, 10x Zirgouflexe, 10x Nœud rose, 5000x Dreamlight",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin dallé antique",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Radiateur antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin de bronze bleu",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Spinelle, 1x Lingot de bronze, 1x Zircon bleu",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin de bronze rouge",
+                categorie: "Clôtures et pavages",
+                ingredients: "3x Spinelle, 1x Lingot de bronze",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin de galets ambrés précieux",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Perle, 1x Galets, 1x Ambre",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin de galets précieux",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Perle, 1x Galets, 1x Jade",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin en dalles de pierre",
+                categorie: "Clôtures et pavages",
+                ingredients: "2x Radiateur antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin en pierre de taille doré",
+                categorie: "Clôtures et pavages",
+                ingredients: "3x Miellite, 1x Écailles",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Chemin en pierre de taille vert",
+                categorie: "Clôtures et pavages",
+                ingredients: "3x Miellite, 1x Écailles, 1x Alexandrite",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Clôture antique",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Pièces mécaniques, 1x Assiette antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Clôture en bambou antique",
+                categorie: "Clôtures et pavages",
+                ingredients: "3x Bambou, 1x Corde",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Pavé d'angle d'engrenages antique",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Engrenage antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Pavé d'engrenages antique",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Engrenage antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Route dallée antique",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Radiateur antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Route en dalles de pierre",
+                categorie: "Clôtures et pavages",
+                ingredients: "2x Engrenage antique",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Sentier moucheté jaune et bleu",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Morceaux de plastique, 1x Topaze",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Sentier moucheté vert et violet",
+                categorie: "Clôtures et pavages",
+                ingredients: "1x Morceaux de plastique, 1x Alexandrite",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Amas de richesses moyen",
+                categorie: "Meubles",
+                ingredients: "1x Lingot d'or, 1x Lingot de laiton, 1x Spinelle",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Baignoire en verre coloré",
+                categorie: "Meubles",
+                ingredients: "3x Verre d'oasis, 1x Lingot de bronze, 1x Pièces mécaniques",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Banc en bambou",
+                categorie: "Meubles",
+                ingredients: "3x Bambou, 1x Fibre",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Banc en pierre",
+                categorie: "Meubles",
+                ingredients: "3x Pierre",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Barbecue",
+                categorie: "Meubles",
+                ingredients: "3x Lingot de laiton, 1x Minerai de charbon, 1x Assiette antique, 1x Pièces mécaniques, 1x Lingot de bronze",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Barrière double bronze et bleu",
+                categorie: "Meubles",
+                ingredients: "3x Spinelle, 1x Lingot de bronze, 1x Zircon bleu",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Barrière double bronze et rouge",
+                categorie: "Meubles",
+                ingredients: "3x Spinelle, 1x Lingot de bronze",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Barrière simple bronze et bleu",
+                categorie: "Meubles",
+                ingredients: "3x Spinelle, 1x Lingot de bronze, 1x Zircon bleu",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Barrière simple bronze et rouge",
+                categorie: "Meubles",
+                ingredients: "3x Spinelle, 1x Lingot de bronze",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Bloc de miellite dorée",
+                categorie: "Meubles",
+                ingredients: "3x Miellite, 1x Écailles",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Bloc de miellite verte",
+                categorie: "Meubles",
+                ingredients: "3x Miellite, 1x Écailles, 1x Alexandrite",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Bosquet de cactus",
+                categorie: "Meubles",
+                ingredients: "1x Surface au sol rectangulaire, 1x Fleur de cactus rose, 1x Fleur de cactus jaune, 1x Fleur de cactus blanche, 1x Fleur de cactus violette",
+                dlc: "rift-in-time"
+            },
+            {
+                nom: "Bosquet de cactus jaune et violet",
+                categorie: "Meubles",
+                ingredients: "1x Surface au sol ronde, 1x Fleur de cactus jaune, 1x Fleur de cactus violette",
+                dlc: "rift-in-time"
+            },
+            {
+    nom: "Bosquet de cactus rose et blanc",
+    categorie: "Meubles",
+    ingredients: "1x Surface au sol rectangulaire, 1x Fleur de cactus rose, 1x Fleur de cactus blanche",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Carreaux d'angle en zircon",
+    categorie: "Meubles",
+    ingredients: "3x Zircon bleu",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Carreaux en zircon",
+    categorie: "Meubles",
+    ingredients: "3x Zircon bleu",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Coin de mur en pierre brisé",
+    categorie: "Meubles",
+    ingredients: "3x Pierre, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Cruche en terre cuite",
+    categorie: "Meubles",
+    ingredients: "3x Argile, 1x Bois tropical, 1x Fleur luminescente rouge",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Dalles de pierre métalliques",
+    categorie: "Meubles",
+    ingredients: "3x Pierre, 1x Zircon bleu",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Disque floral bleu, vert et violet",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Fleurs de verre bleues, 1x Fleurs de verre vertes, 1x Attrape-mouches violette",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Disque floral jaune",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Oiseau de paradis jaune, 1x Fleur de cactus jaune, 1x Sarracénie jaune",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Disque floral luminescent",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Fleur luminescente bleue, 1x Fleur luminescente verte, 1x Fleur luminescente rose, 1x Fleur luminescente rouge",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Disque floral noir et blanc",
+    categorie: "Meubles",
+    ingredients: "3x Surface au sol ronde, 1x Oiseau de paradis blanc, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Disque floral orange",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Oiseau de paradis orange, 1x Fleurs de verre orange, 1x Sarracénie orange",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Fauteuil Adirondack",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Lingot de laiton, 1x Morceaux de plastique",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Fauteuil à bascule papasan",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Fibre, 1x Bambou, 1x Sarracénie rouge",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Feu de camp pour cuisiner",
+    categorie: "Meubles",
+    ingredients: "3x Cuivre, 1x Bois tendre, 1x Galets, 1x Arêtes",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Fontaine de sable",
+    categorie: "Meubles",
+    ingredients: "3x Arêtes, 1x Écailles, 1x Sable",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Foyer de compagnon tropical",
+    categorie: "Meubles",
+    ingredients: "15x Bois tropical, 10x Bambou, 1x Spinelle, 3x Fleurs de verre vertes",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Grand amas de richesses",
+    categorie: "Meubles",
+    ingredients: "2x Lingot d'or, 2x Lingot de laiton, 1x Lingot de bronze, 1x Spinelle",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Grand pilier antique",
+    categorie: "Meubles",
+    ingredients: "5x Quartz, 5x Pierre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Grand stand de marché bleu",
+    categorie: "Meubles",
+    ingredients: "3x Bois tendre, 1x Tissu, 1x Argile, 1x Fleurs de verre vertes, 1x Pièces mécaniques",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Grand stand de marché rouge",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Tissu, 1x Argile, 1x Fleur de cactus jaune, 1x Pièces mécaniques",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Grand vase en terre cuite",
+    categorie: "Meubles",
+    ingredients: "3x Argile, 1x Bois tropical, 1x Fleur luminescente rose",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Grande tente de bivouac noire",
+    categorie: "Meubles",
+    ingredients: "3x Arêtes, 1x Fibre, 1x Étain, 1x Fleurs de verre orange",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Jacuzzi en pierre",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Cuivre, 1x Morceaux de plastique, 1x Électricité",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique bleu",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Verre d'oasis, 1x Électricité, 1x Zircon bleu",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique en bois",
+    categorie: "Meubles",
+    ingredients: "3x Bois dur, 1x Lingot de bronze, 1x Ambre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique jaune",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Verre d'oasis, 1x Électricité, 1x Alexandrite",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique orange",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Verre d'oasis, 1x Électricité, 1x Ambre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique rouge",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Verre d'oasis, 1x Électricité, 1x Miellite",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique vert",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Verre d'oasis, 1x Électricité, 1x Jade",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Lampadaire antique violet",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 1x Verre d'oasis, 1x Électricité, 1x Ambre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Mur du Port antique",
+    categorie: "Meubles",
+    ingredients: "5x Quartz, 5x Pierre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Mur du port écroulé",
+    categorie: "Meubles",
+    ingredients: "2x Quartz, 2x Pierre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Nid d'oiseau",
+    categorie: "Meubles",
+    ingredients: "2x Fibre, 2x Bois tendre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Outils de barbecue jaunes",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de laiton, 1x Bambou, 1x Sarracénie jaune",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Outils de barbecue orange",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de laiton, 1x Bambou, 1x Sarracénie orange",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Outils de barbecue rouges",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de laiton, 1x Bambou, 1x Sarracénie rouge",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Panier peu profond jaune",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Fibre, 1x Oiseau de paradis jaune",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Panier peu profond orange",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Fibre, 1x Oiseau de paradis blanc",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Panier rond blanc",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Fibre, 1x Oiseau de paradis blanc",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pavé d'angle d'engrenages antique",
+    categorie: "Meubles",
+    ingredients: "1x Engrenage antique",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pavé d'engrenages antique",
+    categorie: "Meubles",
+    ingredients: "1x Engrenage antique",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petit amas de richesses",
+    categorie: "Meubles",
+    ingredients: "3x Pépite d'or, 1x Lingot de laiton",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petit coin de mur en pierre brisé",
+    categorie: "Meubles",
+    ingredients: "3x Pierre, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petit pilier antique",
+    categorie: "Meubles",
+    ingredients: "3x Quartz, 3x Pierre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petit pilier de pierre brisé",
+    categorie: "Meubles",
+    ingredients: "3x Pierre, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petit stand de marché bleu",
+    categorie: "Meubles",
+    ingredients: "3x Bois tendre, 1x Tissu, 1x Argile, 1x Fleurs de verre bleues, 1x Pièces mécaniques",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petit stand de marché rouge",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Tissu, 1x Argile, 1x Fleur de cactus rose, 1x Pièces mécaniques",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Petite étagère murale",
+    categorie: "Meubles",
+    ingredients: "3x Bambou, 1x Zinc, 1x Morceaux de plastique",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pilier de pierre brisé",
+    categorie: "Meubles",
+    ingredients: "3x Pierre, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pirogue antique",
+    categorie: "Meubles",
+    ingredients: "3x Bois tendre, 1x Corde, 1x Ambre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pirogue couverte",
+    categorie: "Meubles",
+    ingredients: "3x Bois tendre, 1x Corde, 1x Tissu",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Plancher en bois tropical",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Plancher en bois tropical — Coin",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pot de cactus blanc",
+    categorie: "Meubles",
+    ingredients: "3x Pots de fleurs, 1x Fleur de cactus blanche",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pot de cactus jaune",
+    categorie: "Meubles",
+    ingredients: "3x Pots de fleurs, 1x Fleur de cactus jaune",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pot de cactus rose",
+    categorie: "Meubles",
+    ingredients: "3x Pots de fleurs, 1x Fleur de cactus rose",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Pot de cactus violet",
+    categorie: "Meubles",
+    ingredients: "3x Pots de fleurs, 1x Fleur de cactus violette",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rectangle floral bleu, vert et violet",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Fleurs de verre bleues, 1x Fleurs de verre vertes, 1x Attrape-mouches violette",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rectangle floral jaune",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Oiseau de paradis jaune, 1x Fleur de cactus jaune, 1x Sarracénie jaune",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rectangle floral luminescent",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Fleur luminescente bleue, 1x Fleur luminescente verte, 1x Fleur luminescente rose, 1x Fleur luminescente rouge",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rectangle floral noir et blanc",
+    categorie: "Meubles",
+    ingredients: "3x Surface au sol rectangulaire, 1x Oiseau de paradis blanc, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Rectangle floral orange",
+    categorie: "Meubles",
+    ingredients: "3x Terre, 1x Oiseau de paradis orange, 1x Fleurs de verre orange, 1x Sarracénie orange",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Sablier géant",
+    categorie: "Meubles",
+    ingredients: "3x Verre d'oasis, 1x Verre, 1x Sable",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Service à thé orange",
+    categorie: "Meubles",
+    ingredients: "3x Fibre, 1x Étain, 1x Cuivre, 1x Miellite, 1x Verre d'oasis",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Service à thé violet",
+    categorie: "Meubles",
+    ingredients: "3x Fibre, 1x Étain, 1x Cuivre, 1x Alexandrite, 1x Verre d'oasis",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Simple poteau en fer",
+    categorie: "Meubles",
+    ingredients: "3x Spinelle, 1x Lingot de bronze",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Statue de cobra jaune",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de bronze, 1x Quartz, 1x Sarracénie jaune",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Statue de cobra orange",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de bronze, 1x Quartz, 1x Sarracénie orange",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Statue de cobra rouge",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de bronze, 1x Quartz, 1x Sarracénie rouge",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Statue de cobra vert",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de bronze, 1x Quartz, 1x Attrape-mouches verte",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Statue de cobra violet",
+    categorie: "Meubles",
+    ingredients: "3x Lingot de bronze, 1x Quartz, 1x Attrape-mouches violette",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Support pour feux d'artifice",
+    categorie: "Meubles",
+    ingredients: "3x Perrénite, 1x Minerai de charbon, 1x Électricité, 1x Zircon bleu, 1x Péridot",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Table de courbage temporel",
+    categorie: "Meubles",
+    ingredients: "10x Quartz, 10x Zinc, 3x Pièces mécaniques, 3x Fleur luminescente bleue",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Table de transport",
+    categorie: "Meubles",
+    ingredients: "10x Lingot de fer, 10x Épice foudroyante, 5x Bulles féeriques, 1x Glace pure, 500x Magie de conte",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tente de bivouac bleue",
+    categorie: "Meubles",
+    ingredients: "3x Arêtes, 1x Fibre, 1x Étain, 1x Fleurs de verre bleues",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tente de bivouac ronde orange",
+    categorie: "Meubles",
+    ingredients: "3x Arêtes, 1x Fibre, 1x Étain, 1x Fleurs de verre vertes",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Tente de bivouac verte",
+    categorie: "Meubles",
+    ingredients: "3x Arêtes, 1x Fibre, 1x Étain, 1x Fleurs de verre noires",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Toile basique",
+    categorie: "Meubles",
+    ingredients: "10x Bois tropical, 5x Fibre",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Treillis à feuilles vert",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Attrape-mouches verte",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Treillis à feuilles violet",
+    categorie: "Meubles",
+    ingredients: "3x Bois tropical, 1x Attrape-mouches violette",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Véhicule pour poisson antique",
+    categorie: "Meubles",
+    ingredients: "3x Pierre, 1x Pièces mécaniques",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Étagère d'angle",
+    categorie: "Meubles",
+    ingredients: "3x Bambou, 1x Zinc, 1x Morceaux de plastique",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Étagère murale",
+    categorie: "Meubles",
+    ingredients: "3x Bambou, 1x Zinc, 1x Morceaux de plastique",
+    dlc: "rift-in-time"
+},
+{
+    nom: "Barrière métallique noire",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Pierre, 1x Terre perlée, 1x Cintres en fil de fer",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chemin en pierre d'ardoise",
+    categorie: "Clôtures et pavages",
+    ingredients: "5x Galets, 5x Terre perlée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chemin pavé alpin",
+    categorie: "Clôtures et pavages",
+    ingredients: "2x Poussière de fée, 2x Minerai d'argent, 2x Bois de grange récupéré, 2x Galets, 2x Bar alpin rouge",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clôture de ferme classique",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Bois sec, 1x Crocus blanc, 1x Crocus rose",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clôture de ferme classique enneigée",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Bois sec, 1x Crocus rose, 1x Crocus blanc, 1x Boule de neige",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clôture en bois fleurie",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Glands géants, 6x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clôture en plumes",
+    categorie: "Clôtures et pavages",
+    ingredients: "2x Plumes d'oie, 5x Glands géants",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clôture rustique en rondins",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Bois de grange récupéré, 2x Charnière rouillée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clôture rustique enneigée en rondins",
+    categorie: "Clôtures et pavages",
+    ingredients: "5x Bois de grange récupéré, 2x Charnière rouillée, 1x Boule de neige",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pierres enneigées",
+    categorie: "Clôtures et pavages",
+    ingredients: "2x Galets",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Route pavée alpine",
+    categorie: "Clôtures et pavages",
+    ingredients: "2x Poussière de fée, 2x Minerai d'argent, 2x Bois de grange récupéré, 2x Galets, 2x Bar alpin rouge",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Abreuvoir de ferme",
+    categorie: "Meubles",
+    ingredients: "2x Bois de grange récupéré, 1x Boule de neige, 1x Crocus rose, 1x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Abri de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 5x Muguet jaune, 5x Muguet rose, 10x Graines coptères, 15x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Aile du manoir d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 15x Pierre, 10x Guirlandes de paillettes, 5x Fleur en soie rouge, 5x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Arche alpine enneigée",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois sec, 15x Minerai d'argent, 5x Crocus blanc, 5x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Arche de manoir d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 2x Pyrite, 10x Bois de grange récupéré, 3x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Arche en fer à cheval",
+    categorie: "Meubles",
+    ingredients: "4x Bois tendre, 4x Crocus blanc, 4x Crocus jaune, 4x Crocus violet, 4x Crocus rose",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Arche florale alpine",
+    categorie: "Meubles",
+    ingredients: "4x Bois sec, 4x Crocus blanc, 4x Crocus rose, 4x Crocus violet, 4x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Arche racinaire artistique",
+    categorie: "Meubles",
+    ingredients: "6x Minerai herbeux, 6x Terre, 6x Bois dur, 2x Pierre de ruche",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Auvent de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 5x Muguet rose, 5x Muguet violet, 10x Graines coptères, 15x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Balançoire banc fleurie",
+    categorie: "Meubles",
+    ingredients: "10x Bois dur, 4x Minerai herbeux, 3x Muguet bleu, 3x Muguet violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Banc floral féerique",
+    categorie: "Meubles",
+    ingredients: "2x Glands géants, 3x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Banc gothique",
+    categorie: "Meubles",
+    ingredients: "1x Guirlandes de paillettes, 2x Fer à repasser ancien, 1x Fleur en soie rouge, 1x Terre perlée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Bibliothèque roue de chariot",
+    categorie: "Meubles",
+    ingredients: "2x Bois de grange récupéré, 8x Minerai d'argent, 2x Vieille corde tressée, 2x Crocus rose, 2x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Botte de paille plate",
+    categorie: "Meubles",
+    ingredients: "5x Vieille corde tressée, 5x Blé",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Botte de paille plate enneigée",
+    categorie: "Meubles",
+    ingredients: "4x Vieille corde tressée, 4x Blé, 2x Boule de neige",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Botte de paille rectangulaire",
+    categorie: "Meubles",
+    ingredients: "5x Vieille corde tressée, 5x Blé",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Botte de paille rectangulaire enneigée",
+    categorie: "Meubles",
+    ingredients: "4x Vieille corde tressée, 4x Blé, 2x Boule de neige",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Botte de paille ronde",
+    categorie: "Meubles",
+    ingredients: "5x Vieille corde tressée, 5x Blé",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Botte de paille ronde enneigée",
+    categorie: "Meubles",
+    ingredients: "4x Vieille corde tressée, 4x Blé, 2x Boule de neige",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Bottes de paille rondes",
+    categorie: "Meubles",
+    ingredients: "5x Vieille corde tressée, 5x Blé",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Bottes de paille rondes enneigées",
+    categorie: "Meubles",
+    ingredients: "4x Vieille corde tressée, 4x Blé, 2x Boule de neige",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Brasero extérieur argenté",
+    categorie: "Meubles",
+    ingredients: "2x Pyrite, 5x Galets, 3x Minerai d'argent",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Buste de couture en fer",
+    categorie: "Meubles",
+    ingredients: "4x Fer à repasser ancien, 4x Terre perlée, 2x Fleur en soie rouge",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Bâtiment alpin enneigé",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois de grange récupéré, 15x Minerai d'argent, 5x Crocus blanc, 5x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Bâtiment moussu de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 5x Muguet rose, 5x Muguet violet, 10x Graines coptères, 15x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Cabine téléphonique rouge",
+    categorie: "Meubles",
+    ingredients: "10x Verre, 2x Terre perlée, 2x Fer à repasser ancien, 2x Fleur en soie rouge, 1x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Canapé moderniste rouge",
+    categorie: "Meubles",
+    ingredients: "3x Guirlandes de paillettes, 3x Fer à repasser ancien, 2x Cintres en fil de fer, 2x Fleur en soie rouge",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Canapé à pois",
+    categorie: "Meubles",
+    ingredients: "3x Guirlandes de paillettes, 3x Fer à repasser ancien, 2x Cintres en fil de fer, 2x Fleur en soie noire",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Canapé à rayures noir et blanc",
+    categorie: "Meubles",
+    ingredients: "3x Guirlandes de paillettes, 3x Fer à repasser ancien, 2x Cintres en fil de fer, 2x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Canapé à rayures violettes",
+    categorie: "Meubles",
+    ingredients: "3x Guirlandes de paillettes, 3x Fer à repasser ancien, 2x Cintres en fil de fer, 2x Fleur en soie verte",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chaise de jardin gothique",
+    categorie: "Meubles",
+    ingredients: "2x Guirlandes de paillettes, 3x Fer à repasser ancien, 1x Fleur en soie rouge, 2x Terre perlée, 2x Verre",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chaise de salle à manger alpine",
+    categorie: "Meubles",
+    ingredients: "2x Bois de grange récupéré, 1x Charnière rouillée, 1x Crocus jaune, 1x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chaise florale féerique",
+    categorie: "Meubles",
+    ingredients: "2x Glands géants, 2x Minerai herbeux, 1x Terre",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chaise hamac feuillue",
+    categorie: "Meubles",
+    ingredients: "3x Graines coptères, 3x Minerai herbeux, 2x Poisson-ballon, 1x Muguet bleu, 1x Muguet jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Chaise à bascule alpine douillette",
+    categorie: "Meubles",
+    ingredients: "2x Bois de grange récupéré, 1x Charnière rouillée, 1x Crocus rose, 1x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Cheminée alpine en pierre",
+    categorie: "Meubles",
+    ingredients: "2x Pyrite, 10x Galets, 4x Bois de grange récupéré, 2x Crocus blanc, 2x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Château d'eau alpin",
+    categorie: "Meubles",
+    ingredients: "5x Poussière de fée, 5x Galets, 5x Bois de grange récupéré, 3x Vieille corde tressée, 5x Minerai d'argent",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Clocher écarlate",
+    categorie: "Meubles",
+    ingredients: "20x Poussière de fée, 10x Fer à repasser ancien, 10x Guirlandes de paillettes, 10x Terre perlée, 5x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Coin de l'entrepôt du manoir d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 15x Pierre, 10x Guirlandes de paillettes, 5x Fleur en soie rouge, 5x Fleur en soie verte",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Coin du manoir d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 15x Fer à repasser ancien, 10x Guirlandes de paillettes, 5x Fleur en soie noire, 5x Canapé à rayures noir et blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Demi-arche alpine enneigée",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois de grange récupéré, 15x Minerai d'argent, 5x Crocus rose, 5x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Demi-arche alpine enneigée avec clôture",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois de grange récupéré, 15x Minerai d'argent, 5x Crocus rose, 5x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Entrée du manoir d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 15x Pierre, 10x Guirlandes de paillettes, 5x Fleur en soie argentée, 5x Fleur en soie verte",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Grand bâtiment de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 5x Muguet jaune, 5x Muguet bleu, 10x Graines coptères, 15x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Grand coin alpin enneigé",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois de grange récupéré, 15x Minerai d'argent, 5x Crocus violet, 5x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Grandes orgues féeriques",
+    categorie: "Meubles",
+    ingredients: "6x Glands géants, 4x Bois dur, 4x Minerai herbeux, 4x Muguet bleu, 2x Muguet violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Guirlandes de jolies fleurs",
+    categorie: "Meubles",
+    ingredients: "2x Vieille corde tressée, 6x Muguet bleu, 6x Muguet rose, 4x Muguet violet, 2x Muguet jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Harpe de fée",
+    categorie: "Meubles",
+    ingredients: "6x Glands géants, 4x Bois dur, 4x Minerai herbeux, 4x Muguet bleu, 2x Muguet violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Horloge coucou alpine",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 2x Bois sec, 2x Crocus jaune, 2x Crocus blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Jardin de Florespérance fleuri",
+    categorie: "Meubles",
+    ingredients: "25x Galets, 10x Bois de grange récupéré, 10x Crocus rose, 4x Crocus jaune, 6x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Jardinière botte géante",
+    categorie: "Meubles",
+    ingredients: "3x Poisson-ballon, 1x Muguet bleu, 1x Muguet jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Jardinière en forme de cœur",
+    categorie: "Meubles",
+    ingredients: "1x Vieille corde tressée, 2x Bois sec, 1x Crocus rose, 1x Crocus blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin blanc",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Pierre, 1x Crocus blanc, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin blanc enneigé",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Boule de neige, 1x Crocus blanc, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin jaune",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Pierre, 1x Crocus jaune, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin jaune enneigé",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Boule de neige, 1x Crocus jaune, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin rose",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Pierre, 1x Crocus rose, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin rose enneigé",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Boule de neige, 1x Crocus rose, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin violet",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Pierre, 1x Crocus violet, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire alpin violet enneigé",
+    categorie: "Meubles",
+    ingredients: "1x Pyrite, 1x Boule de neige, 1x Crocus violet, 1x Minerai d'argent, 1x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire bougie d'anniversaire bleu",
+    categorie: "Meubles",
+    ingredients: "1x Pierre de ruche, 3x Muguet bleu, 1x Argile",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire bougie d'anniversaire jaune",
+    categorie: "Meubles",
+    ingredients: "1x Pierre de ruche, 3x Muguet jaune, 1x Argile",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire bougie d'anniversaire rose",
+    categorie: "Meubles",
+    ingredients: "1x Pierre de ruche, 3x Muguet rose, 1x Argile",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire bougie d'anniversaire violet",
+    categorie: "Meubles",
+    ingredients: "1x Pierre de ruche, 3x Muguet violet, 1x Argile",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire britannique ancien",
+    categorie: "Meubles",
+    ingredients: "10x Pyrite, 10x Poussière de fée, 5x Jaspe, 5x Paillettes féeriques, 1x Sens de la mode de Cruella",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lampadaire vintage",
+    categorie: "Meubles",
+    ingredients: "2x Verre, 1x Jaspe, 1x Terre perlée, 1x Cintres en fil de fer",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lit boîte d'allumettes",
+    categorie: "Meubles",
+    ingredients: "5x Plumes d'oie, 3x Graines coptères, 2x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Lit pour oisillon",
+    categorie: "Meubles",
+    ingredients: "6x Plumes d'oie, 4x Bois dur",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Machine à coudre vintage",
+    categorie: "Meubles",
+    ingredients: "6x Guirlandes de paillettes, 6x Fer à repasser ancien, 4x Cintres en fil de fer, 2x Fleur en soie rouge, 2x Fleur en soie verte",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Maison élégante de Mouffette",
+    categorie: "Meubles",
+    ingredients: "10x Terre perlée, 5x Fleur en soie noire, 3x Fleur en soie rouge, 2x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Mangeoire décorative pour cheval",
+    categorie: "Meubles",
+    ingredients: "5x Bois de grange récupéré, 5x Blé, 2x Boule de neige, 4x Crocus rose, 4x Crocus blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Marché de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 5x Muguet bleu, 5x Muguet jaune, 10x Graines coptères, 15x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Miroir Art déco sombre",
+    categorie: "Meubles",
+    ingredients: "6x Verre, 2x Fer à repasser ancien, 2x Guirlandes de paillettes",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Montgolfière Éfélant bleue",
+    categorie: "Meubles",
+    ingredients: "8x Poisson-ballon, 8x Plumes d'oie, 4x Muguet violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Montgolfière Éfélant orange",
+    categorie: "Meubles",
+    ingredients: "8x Poisson-ballon, 8x Plumes d'oie, 4x Muguet jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Montgolfière Éfélant rose",
+    categorie: "Meubles",
+    ingredients: "8x Poisson-ballon, 8x Plumes d'oie, 4x Muguet rose",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Montgolfière Éfélant verte",
+    categorie: "Meubles",
+    ingredients: "8x Poisson-ballon, 8x Plumes d'oie, 4x Muguet bleu",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Moulin à vent alpin enneigé",
+    categorie: "Meubles",
+    ingredients: "20x Poussière de fée, 5x Pyrite, 15x Minerai d'argent, 10x Charnière rouillée, 10x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Mur de la réserve de la ferme",
+    categorie: "Meubles",
+    ingredients: "4x Charnière rouillée, 4x Bois sec, 4x Minerai d'argent, 4x Crocus rose, 4x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Parasol surdimensionné",
+    categorie: "Meubles",
+    ingredients: "8x Guirlandes de paillettes, 4x Fer à repasser ancien, 4x Fleur en soie noire, 4x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Paravent d'essayage",
+    categorie: "Meubles",
+    ingredients: "2x Guirlandes de paillettes, 2x Cintres en fil de fer, 2x Fleur en soie rouge, 2x Fleur en soie noire, 2x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Peluche cheval",
+    categorie: "Meubles",
+    ingredients: "3x Fleur en soie noire, 10x Guirlandes de paillettes, 3x Escargot mètre ruban",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Petit bâtiment de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 5x Muguet violet, 5x Muguet rose, 10x Graines coptères, 15x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Petit coin alpin enneigé",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois sec, 15x Minerai d'argent, 5x Charnière rouillée, 5x Vieille corde tressée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Petite entrée du manoir d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 15x Pierre, 10x Guirlandes de paillettes, 5x Fleur en soie noire, 5x Fleur en soie verte",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pilier en spirale moussu",
+    categorie: "Meubles",
+    ingredients: "7x Graines coptères, 2x Glands géants, 1x Pierre de ruche",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Pirogue feuillue",
+    categorie: "Meubles",
+    ingredients: "5x Graines coptères, 5x Glands géants, 10x Bois dur",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Podium de défilé à carreaux",
+    categorie: "Meubles",
+    ingredients: "5x Fleur en soie noire, 5x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Portail de bienvenue alpin enneigé",
+    categorie: "Meubles",
+    ingredients: "20x Poussière de fée, 5x Pyrite, 15x Minerai d'argent, 10x Vieille corde tressée, 10x Bois de grange récupéré",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Portail de ferme peint",
+    categorie: "Meubles",
+    ingredients: "1x Bois sec, 1x Charnière rouillée, 1x Crocus blanc, 1x Crocus rose",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Portail rustique en rondins",
+    categorie: "Meubles",
+    ingredients: "1x Bois de grange récupéré, 2x Charnière rouillée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Porte alpine battante",
+    categorie: "Meubles",
+    ingredients: "2x Charnière rouillée, 2x Bois sec, 2x Minerai d'argent, 2x Crocus rose, 2x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Porte monochrome",
+    categorie: "Meubles",
+    ingredients: "1x Pierre, 1x Terre perlée, 1x Cintres en fil de fer",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Poteau loupe",
+    categorie: "Meubles",
+    ingredients: "4x Verre, 1x Pierre de ruche",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Poêle à bois en pyrite rose",
+    categorie: "Meubles",
+    ingredients: "2x Pyrite, 2x Bois de grange récupéré, 2x Crocus rose, 2x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Rocaille fleurie",
+    categorie: "Meubles",
+    ingredients: "15x Bois de grange récupéré, 5x Crocus rose, 4x Crocus violet, 2x Crocus jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Ruche géante",
+    categorie: "Meubles",
+    ingredients: "2x Pierre de ruche, 2x Argile, 2x Glands géants, 1x Corail de miel, 1x Muguet jaune",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Râtelier à harnachement",
+    categorie: "Meubles",
+    ingredients: "2x Vieille corde tressée, 1x Charnière rouillée, 1x Crocus rose, 1x Crocus blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sculpture de feuille argentée",
+    categorie: "Meubles",
+    ingredients: "2x Terre perlée, 1x Pierre, 1x Fleur en soie argentée, 1x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sculpture de feuille noire",
+    categorie: "Meubles",
+    ingredients: "2x Terre perlée, 1x Pierre, 1x Fleur en soie noire, 1x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sculpture de feuille rouge",
+    categorie: "Meubles",
+    ingredients: "2x Terre perlée, 1x Pierre, 1x Fleur en soie rouge, 1x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sculpture de feuille verte",
+    categorie: "Meubles",
+    ingredients: "2x Terre perlée, 1x Pierre, 1x Fleur en soie verte, 1x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Sculpture de lévrier en fonte",
+    categorie: "Meubles",
+    ingredients: "4x Terre perlée, 4x Fer à repasser ancien, 2x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Serre en fonte",
+    categorie: "Meubles",
+    ingredients: "20x Poussière de fée, 10x Charnière rouillée, 15x Cintres en fil de fer, 10x Fleur en soie verte, 5x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Solarium d'Enfer",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 15x Fer à repasser ancien, 10x Guirlandes de paillettes, 5x Fleur en soie noire, 5x Fleur en soie rouge",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Station à café sur roues",
+    categorie: "Meubles",
+    ingredients: "4x Guirlandes de paillettes, 6x Fer à repasser ancien, 6x Cintres en fil de fer, 2x Fleur en soie noire, 2x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Support de rouleaux de tissu",
+    categorie: "Meubles",
+    ingredients: "4x Guirlandes de paillettes, 4x Fleur en soie noire, 4x Fleur en soie verte, 4x Fleur en soie rouge, 4x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Table basse moderne en verre noir",
+    categorie: "Meubles",
+    ingredients: "8x Verre, 2x Fer à repasser ancien",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Table de jardin gothique",
+    categorie: "Meubles",
+    ingredients: "2x Guirlandes de paillettes, 3x Fer à repasser ancien, 1x Fleur en soie rouge, 2x Terre perlée, 2x Verre",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Table de pique-nique en nid d'abeilles",
+    categorie: "Meubles",
+    ingredients: "4x Argile, 4x Bois dur, 2x Pierre de ruche",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Table florale féerique",
+    categorie: "Meubles",
+    ingredients: "5x Bois de grange récupéré, 5x Glands géants, 3x Graines coptères",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Table à dîner alpine peinte",
+    categorie: "Meubles",
+    ingredients: "4x Bois de grange récupéré, 2x Charnière rouillée, 2x Crocus rose, 2x Crocus violet",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Tambours en forme de gland",
+    categorie: "Meubles",
+    ingredients: "2x Glands géants, 2x Poisson-ballon, 1x Minerai herbeux",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Tapis alpin fleuri",
+    categorie: "Meubles",
+    ingredients: "2x Crocus rose, 2x Crocus blanc, 2x Crocus jaune, 2x Crocus violet, 2x Vieille corde tressée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Tapis géant en plumes",
+    categorie: "Meubles",
+    ingredients: "12x Plumes d'oie, 8x Bois dur",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Terrarium de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "20x Poussière de fée, 15x Minerai herbeux, 5x Pierre de ruche, 10x Graines coptères, 10x Poisson-ballon",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Toboggan aquatique de la Clairière féerique",
+    categorie: "Meubles",
+    ingredients: "20x Poussière de fée, 15x Muguet jaune, 5x Pierre de ruche",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Topiaire aux ciseaux",
+    categorie: "Meubles",
+    ingredients: "6x Terre perlée, 5x Pierre, 3x Fleur en soie noire, 3x Fleur en soie rouge, 3x Fleur en soie verte",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Tour alpine enneigée avec roue à eau",
+    categorie: "Meubles",
+    ingredients: "15x Poussière de fée, 10x Bois de grange récupéré, 15x Minerai d'argent, 5x Crocus rose, 5x Crocus blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Treillis fleuris en fer forgé",
+    categorie: "Meubles",
+    ingredients: "4x Terre perlée, 4x Cintres en fil de fer, 4x Fleur en soie noire, 4x Fleur en soie rouge, 4x Fleur en soie argentée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Téléviseur des années 60",
+    categorie: "Meubles",
+    ingredients: "2x Verre, 4x Cintres en fil de fer, 2x Fer à repasser ancien, 2x Jaspe",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Éclairages extérieurs du podium",
+    categorie: "Meubles",
+    ingredients: "2x Verre, 1x Jaspe, 2x Terre perlée",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Évier de ferme alpin",
+    categorie: "Meubles",
+    ingredients: "1x Charnière rouillée, 2x Bois de grange récupéré, 2x Minerai d'argent, 2x Crocus jaune, 2x Crocus blanc",
+    dlc: "wishblossom-ranch"
+},
+{
+    nom: "Anigami démon obscur",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami démon rouge",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami démon vert",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami grenouille jaune",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami grenouille obscur",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami grenouille rose",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami grenouille vert",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami grenouille violet",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami oiseau bleu",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami oiseau jaune",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami oiseau obscur",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami oiseau rouge",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Anigami oiseau vert",
+    categorie: "Anigami",
+    ingredients: "1x Anigami oiseau blanc",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Manuel d'entraînement à la chasse aux anigamis",
+    categorie: "Potions et enchantements",
+    ingredients: "5000x Dreamlight, 10x Anigami oiseau bleu, 10x Anigami démon rose, 10x Anigami grenouille vert",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Clôture en marbre",
+    categorie: "Clôtures et pavages",
+    ingredients: "3x Marbre, 1x Pavots éternels écarlates, 1x Pavots éternels fuchsia",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Arbre à fleurs en pot",
+    categorie: "Meubles",
+    ingredients: "4x Jonc des tonneliers, 4x Bois pétrifié, 5x Terre, 4x Rose blanche, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Banc d'entraînement grec",
+    categorie: "Meubles",
+    ingredients: "20x Épice foudroyante, 5x Gravier, 20x Marbre, 5x Lingot de fer",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Bannière du Grand Tome",
+    categorie: "Meubles",
+    ingredients: "10x Bulles féeriques, 20x Échinacées bibliophiles jaunes, 10x Échinacée bibliophile bleue, 10x Échinacée bibliophile vert olive, 5x Échinacée bibliophile beige",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Barrière reliure automnale",
+    categorie: "Meubles",
+    ingredients: "3x Boue, 1x Bois pétrifié, 1x Échinacées bibliophiles jaunes, 1x Anigami oiseau rouge",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Bougies d'atrium",
+    categorie: "Meubles",
+    ingredients: "3x Pomme de pin, 1x Opale",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Bureau en bois rustique",
+    categorie: "Meubles",
+    ingredients: "5x Bois pétrifié, 3x Lingot de fer, 1x Opale, 2x Échinacées bibliophiles jaunes",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Bureau en bois rustique vert",
+    categorie: "Meubles",
+    ingredients: "5x Bois pétrifié, 3x Lingot de fer, 1x Opale, 2x Échinacée bibliophile vert olive",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Cadre de livre d'histoires",
+    categorie: "Meubles",
+    ingredients: "2x Bois pétrifié, 250x Magie de conte, 2x Anigami démon rose",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Cadre de livre d'histoires en bois",
+    categorie: "Meubles",
+    ingredients: "2x Bois pétrifié, 250x Magie de conte, 2x Anigami oiseau bleu",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Cadre de livre d'histoires gris",
+    categorie: "Meubles",
+    ingredients: "2x Bois pétrifié, 250x Magie de conte, 2x Anigami grenouille vert",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Canapé d'angle reliure orange",
+    categorie: "Meubles",
+    ingredients: "15x Bois pétrifié, 6x Mousse, 15x Pomme de pin, 6x Posidonie, 6x Pavots éternels écarlates",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Canapé d'angle reliure vert",
+    categorie: "Meubles",
+    ingredients: "15x Bois pétrifié, 6x Mousse, 15x Pomme de pin, 6x Posidonie, 6x Pavots éternels bleu sarcelle",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Canapé reliure orange",
+    categorie: "Meubles",
+    ingredients: "10x Bois pétrifié, 4x Mousse, 10x Pomme de pin, 4x Jonc des tonneliers, 4x Pavots éternels écarlates",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Canapé reliure vert",
+    categorie: "Meubles",
+    ingredients: "20x Bois pétrifié, 20x Mousse, 1x Pomme de pin, 1x Jonc des tonneliers, 1x Pavots éternels bleu sarcelle",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chaise Agrabah",
+    categorie: "Meubles",
+    ingredients: "1x Bernard-l'hermite à chapeau de sorcier, 5x Lingot de fer, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chaise en bois médiévale",
+    categorie: "Meubles",
+    ingredients: "5x Arme brisée, 5x Bois pétrifié, 2x Mousse, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chaise feuille géante",
+    categorie: "Meubles",
+    ingredients: "10x Boue, 5x Terre, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chasse-anigamis feuilles automnales basique",
+    categorie: "Meubles",
+    ingredients: "1x Saphir étoile, 1x Lamproie, 5x Pomme de pin, 10x Mousse, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chasse-anigamis fées basique",
+    categorie: "Meubles",
+    ingredients: "1x Saphir étoile, 1x Lamproie, 5x Bois pétrifié, 10x Roche volcanique, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Chasse-anigamis olympiques basique",
+    categorie: "Meubles",
+    ingredients: "1x Saphir étoile, 1x Lamproie, 5x Lingot d'or, 10x Marbre, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Coffre La Princesse et la grenouille — Petit",
+    categorie: "Meubles",
+    ingredients: "5x Lingot d'or, 2x Opale, 25x Bois pétrifié, 25x Anigami grenouille vert, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Duo Halloween Town",
+    categorie: "Meubles",
+    ingredients: "5x Bois pétrifié, 2x Rose blanche, 2x Escargot trompette, 2x Dent de monstre marin, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fauteuil benne",
+    categorie: "Meubles",
+    ingredients: "5x Minerai de charbon, 10x Épice foudroyante, 10x Roche volcanique, 10x Gravier, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fauteuil reliure orange",
+    categorie: "Meubles",
+    ingredients: "10x Bois pétrifié, 2x Mousse, 5x Pomme de pin, 2x Pavots éternels écarlates",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fauteuil reliure vert",
+    categorie: "Meubles",
+    ingredients: "5x Bois pétrifié, 2x Mousse, 5x Pomme de pin, 2x Pavots éternels bleu sarcelle",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fenêtre Palais maritime",
+    categorie: "Meubles",
+    ingredients: "10x Pierre, 10x Marbre, 10x Roche volcanique, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Filet de volley-ball automnal",
+    categorie: "Meubles",
+    ingredients: "10x Boue, 2x Bois pétrifié, 4x Jonc des tonneliers",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fontaine de la Reliure",
+    categorie: "Meubles",
+    ingredients: "20x Marbre, 5x Mousse, 10x Posidonie, 10x Pierre",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Fontaine de Thèbes",
+    categorie: "Meubles",
+    ingredients: "5x Glace pure, 2x Roche volcanique, 5x Dent de monstre marin, 5x Saphir étoile, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Jardin du temple",
+    categorie: "Meubles",
+    ingredients: "10x Pierre, 3x Pavots éternels écarlates, 2x Rubis, 5x Gravier, 5x Bois pétrifié",
+    dlc: "storybook-vale"
+},
+{
+    nom: "La fenêtre à vitraux vers l'imagination",
+    categorie: "Meubles",
+    ingredients: "20x Arme brisée, 5x Rose vieux violet, 2x Glace pure, 5x Pavots éternels fuchsia",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Lampadaire de pont",
+    categorie: "Meubles",
+    ingredients: "2x Lingot de fer, 4x Bois pétrifié, 2x Topaze",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Lit superposé de Lilo",
+    categorie: "Meubles",
+    ingredients: "5x Posidonie, 10x Arme brisée, 5x Pavots éternels jaunes, 15x Bois pétrifié, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Lustre corporatif",
+    categorie: "Meubles",
+    ingredients: "5x Minerai de fer, 2x Dent de monstre marin, 1x Saphir étoile, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Panneau \"La Ratatouille\"",
+    categorie: "Meubles",
+    ingredients: "5x Lingot de fer, 1x Dent de monstre marin, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pavés cassés",
+    categorie: "Meubles",
+    ingredients: "15x Pierre, 6x Mousse, 1x Jonc des tonneliers",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pierres moussues",
+    categorie: "Meubles",
+    ingredients: "1x Dent de monstre marin, 2x Jonc des tonneliers, 2x Bulles féeriques",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pierres à roses blanches",
+    categorie: "Meubles",
+    ingredients: "1x Dent de monstre marin, 2x Jonc des tonneliers, 2x Bulles féeriques, 1x Rose blanche",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pierres à roses noires",
+    categorie: "Meubles",
+    ingredients: "1x Dent de monstre marin, 2x Jonc des tonneliers, 2x Bulles féeriques, 1x Rose gris ardoise",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Pierres à roses rouges",
+    categorie: "Meubles",
+    ingredients: "1x Dent de monstre marin, 2x Jonc des tonneliers, 2x Bulles féeriques, 1x Rose rose",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Piège olympique de base",
+    categorie: "Meubles",
+    ingredients: "1x Opale, 1x Bernard-l'hermite à chapeau de sorcier, 5x Lingot d'or, 10x Marbre, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Piège pour fée de base",
+    categorie: "Meubles",
+    ingredients: "1x Opale, 1x Bernard-l'hermite à chapeau de sorcier, 5x Bois pétrifié, 10x Roche volcanique, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Piège ralentisseur à feuilles d'automne de base",
+    categorie: "Meubles",
+    ingredients: "1x Opale, 1x Bernard-l'hermite à chapeau de sorcier, 5x Pomme de pin, 10x Mousse, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Piège à leurre de fée de base",
+    categorie: "Meubles",
+    ingredients: "1x Magma, 1x Périophthalme stygien, 5x Bois pétrifié, 10x Roche volcanique, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Piège à leurre feuilles automnales basique",
+    categorie: "Meubles",
+    ingredients: "1x Magma, 1x Périophthalme stygien, 5x Pomme de pin, 10x Mousse, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Piège à leurre olympique basique",
+    categorie: "Meubles",
+    ingredients: "1x Magma, 1x Périophthalme stygien, 5x Lingot d'or, 10x Marbre, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Porte des Madrigal",
+    categorie: "Meubles",
+    ingredients: "5x Lingot d'or, 2x Magma, 5x Épice foudroyante, 5x Gravier, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Portes confiserie royale",
+    categorie: "Meubles",
+    ingredients: "10x Baies acidulées, 5x Lingot d'or, 5x Arme brisée, 500x Magie de conte",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Stylos et crayons pour la classe",
+    categorie: "Meubles",
+    ingredients: "2x Bois pétrifié, 1x Minerai de charbon, 1x Rose gris ardoise",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Table de ping-pong roman rouge",
+    categorie: "Meubles",
+    ingredients: "5x Bois pétrifié, 10x Pomme de pin, 5x Mousse, 10x Boue, 10x Anigami oiseau rouge",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Table de ping-pong roman verte",
+    categorie: "Meubles",
+    ingredients: "5x Bois pétrifié, 10x Pomme de pin, 5x Mousse, 10x Boue, 10x Anigami oiseau vert",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tableau noir",
+    categorie: "Meubles",
+    ingredients: "1x Dent de monstre marin, 3x Roche volcanique, 2x Rose blanche, 2x Rose gris ardoise",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tapis en mosaïque grecque",
+    categorie: "Meubles",
+    ingredients: "1x Gravier, 2x Arme brisée, 1x Rubis, 4x Échinacée bibliophile bleue",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tapis rayé tourbillonnant",
+    categorie: "Meubles",
+    ingredients: "2x Dent de monstre marin, 10x Mousse, 1x Rose blanche",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tapisserie d'ours de Rebelle",
+    categorie: "Meubles",
+    ingredients: "20x Bois pétrifié, 10x Pomme de pin, 8x Topaze, 1x Échinacées bibliophiles jaunes, 1x Échinacée bibliophile vert olive",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Tasse cassée",
+    categorie: "Meubles",
+    ingredients: "5x Boue, 3x Roche volcanique",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Théière fleurie transparente",
+    categorie: "Meubles",
+    ingredients: "1x Roche volcanique, 1x Magma, 4x Rose vieux violet, 1x Rubis",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Élévateur de chariots",
+    categorie: "Meubles",
+    ingredients: "10x Arme brisée, 10x Marbre, 20x Épice foudroyante, 5x Minerai de charbon, 5x Lingot d'or",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Épouvantail mage d'automne",
+    categorie: "Meubles",
+    ingredients: "10x Bois pétrifié, 5x Escargot trompette, 5x Terre, 10x Pomme de pin, 1x Bernard-l'hermite à chapeau de sorcier",
+    dlc: "storybook-vale"
+},
+{
+    nom: "Souvenir mielleux",
+    categorie: "Potions et enchantements",
+    ingredients: "6x Miel doré",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Élixir de fleurs de Lumiel",
+    categorie: "Potions et enchantements",
+    ingredients: "3x Miel doré, 1x Terre enrichie",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Chemin de bois flotté",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Miel doré, 1x Bois flotté",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Chemin de bois flotté — coin",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Miel doré, 1x Bois flotté",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Clôture de ferme des bois",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Résine d'arbre, 1x Bois dur",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Muret en pierre calcaire de Lumiel",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Miel doré, 1x Pierre calcaire tendre, 1x Bois dur",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Sentier pierre calcaire et miel",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Miel doré, 2x Pierre calcaire tendre",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Aire de jeu chaleureuse des bois",
+    categorie: "Meubles",
+    ingredients: "8x Pierre calcaire tendre, 4x Résine d'arbre, 2x Digitale jaune et orange, 3x Bois flotté, 5x Bois dur",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Arche aux lucioles de Lumiel",
+    categorie: "Meubles",
+    ingredients: "4x Bois flotté, 2x Miel doré, 3x Agate de miel, 3x Chardon jaune, 3x Chardon blanc",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Arche de carillons",
+    categorie: "Meubles",
+    ingredients: "5x Pierre calcaire tendre, 5x Châtaigne, 6x Feuilles de chêne, 5x Digitale jaune et orange",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Balançoire de Jean-Christophe",
+    categorie: "Meubles",
+    ingredients: "4x Escargot gland, 6x Résine d'arbre, 4x Agate de miel, 4x Bois flotté, 8x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Coin de rêverie de Winnie",
+    categorie: "Meubles",
+    ingredients: "15x Pierre calcaire tendre, 15x Résine d'arbre, 3x Miel doré, 12x Bois flotté, 10x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Ensemble de pique-nique de Winnie et ses amis",
+    categorie: "Meubles",
+    ingredients: "2x Chardon violet, 2x Chardon rouge, 2x Chardon blanc, 2x Chardon jaune, 6x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Fauteuil au patchwork des bois",
+    categorie: "Meubles",
+    ingredients: "3x Bois dur, 2x Digitale blanc et rose, 2x Bois flotté, 3x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Fontaine en pots des bois",
+    categorie: "Meubles",
+    ingredients: "10x Pierre calcaire tendre, 2x Digitale violet et blanc, 2x Digitale blanc et rose, 2x Digitale jaune et orange, 2x Digitale rose et crème",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "La Maison des Abeilles affairées",
+    categorie: "Meubles",
+    ingredients: "5x Bois flotté, 6x Résine d'arbre, 2x Agate de miel brillante, 6x Feuilles de chêne, 30x Miel doré",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Lampe pot de miel",
+    categorie: "Meubles",
+    ingredients: "1x Agate de miel, 1x Miel doré, 1x Digitale blanc et rose",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Lanterne gland",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Escargot gland, 2x Agate de miel",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Maison de compagnon hérisson",
+    categorie: "Meubles",
+    ingredients: "6x Bois dur, 5x Baie de genièvre, 2x Digitale blanc et rose, 6x Pierre calcaire tendre",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Panneau de bienvenue",
+    categorie: "Meubles",
+    ingredients: "5x Bois flotté, 3x Résine d'arbre, 5x Digitale blanc et rose",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Parapluie flottant",
+    categorie: "Meubles",
+    ingredients: "2x Résine d'arbre, 1x Bois flotté, 4x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Pavillon des bois",
+    categorie: "Meubles",
+    ingredients: "15x Pierre calcaire tendre, 5x Miel doré, 6x Agate de miel, 10x Bois flotté, 5x Digitale rose et crème",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Placard floral",
+    categorie: "Meubles",
+    ingredients: "2x Chardon blanc, 2x Digitale violet et blanc, 1x Miel doré, 3x Bois flotté",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Porte forestière de Lumiel",
+    categorie: "Meubles",
+    ingredients: "5x Miel doré, 5x Escargot gland, 3x Agate de miel brillante, 5x Gelée sucrée, 15x Résine d'arbre",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Pot de fleurs de Lumiel jaune",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Chardon jaune, 1x Digitale jaune et orange",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Pot de fleurs de Lumiel rose",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Chardon blanc, 1x Digitale blanc et rose",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Pot de fleurs de Lumiel rouge",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Chardon rouge, 1x Digitale rose et crème",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Pot de fleurs de Lumiel violet",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Chardon violet, 1x Digitale violet et blanc",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Ruches bourdonnantes",
+    categorie: "Meubles",
+    ingredients: "3x Chardon jaune, 5x Résine d'arbre, 5x Miel doré, 4x Agate de miel",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Table au patchwork des bois",
+    categorie: "Meubles",
+    ingredients: "3x Bois dur, 1x Poisson en peluche, 2x Bois flotté, 2x Digitale rose et crème",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Tableau des petites victoires",
+    categorie: "Meubles",
+    ingredients: "2x Bois flotté, 1x Digitale violet et blanc, 1x Digitale rose et crème, 2x Digitale blanc et rose, 1x Digitale jaune et orange",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Tabouret en rondin des bois",
+    categorie: "Meubles",
+    ingredients: "1x Digitale jaune et orange, 1x Bois dur, 1x Miel doré",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Tapis douillet feuilles et miel",
+    categorie: "Meubles",
+    ingredients: "2x Miel doré, 5x Résine d'arbre, 2x Chardon violet, 2x Digitale rose et crème, 5x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Topiaire miel fleurie",
+    categorie: "Meubles",
+    ingredients: "15x Pierre calcaire tendre, 5x Digitale violet et blanc, 10x Miel doré, 6x Digitale jaune et orange, 6x Chardon blanc",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Tour de miel collant",
+    categorie: "Meubles",
+    ingredients: "15x Miel doré, 10x Résine d'arbre, 5x Agate de miel, 5x Bois flotté, 5x Digitale violet et blanc",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Vieux moulin à vent",
+    categorie: "Meubles",
+    ingredients: "5x Miel doré, 10x Bois flotté, 10x Feuilles de chêne, 10x Résine d'arbre, 15x Pierre calcaire tendre",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Âtre de cheminée chaleureux à volant",
+    categorie: "Meubles",
+    ingredients: "5x Pierre calcaire tendre, 2x Agate de miel, 1x Bois flotté, 2x Chardon rouge",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Étagères alvéoles",
+    categorie: "Meubles",
+    ingredients: "3x Bois dur, 2x Résine d'arbre, 1x Miel doré, 2x Chardon jaune",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Étagères en rondins des bois",
+    categorie: "Meubles",
+    ingredients: "2x Résine d'arbre, 3x Bois dur, 1x Truffe, 2x Bois flotté",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Étang babillant",
+    categorie: "Meubles",
+    ingredients: "15x Pierre calcaire tendre, 10x Résine d'arbre, 4x Agate de miel, 10x Bois flotté, 10x Feuilles de chêne",
+    dlc: "honeyglow-woods"
+},
+{
+    nom: "Pot de fleurs de Lumiel rouge",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Chardon rouge, 1x Digitale rose et crème",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pot de fleurs de Lumiel violet",
+    categorie: "Meubles",
+    ingredients: "1x Miel doré, 1x Chardon violet, 1x Digitale violet et blanc",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Ruches bourdonnantes",
+    categorie: "Meubles",
+    ingredients: "3x Chardon jaune, 5x Résine d'arbre, 5x Miel doré, 4x Agate de miel",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Table au patchwork des bois",
+    categorie: "Meubles",
+    ingredients: "3x Bois dur, 1x Poisson en peluche, 2x Bois flotté, 2x Digitale rose et crème",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tableau des petites victoires",
+    categorie: "Meubles",
+    ingredients: "2x Bois flotté, 1x Digitale violet et blanc, 1x Digitale rose et crème, 2x Digitale blanc et rose, 1x Digitale jaune et orange",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tabouret en rondin des bois",
+    categorie: "Meubles",
+    ingredients: "1x Digitale jaune et orange, 1x Bois dur, 1x Miel doré",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tapis douillet feuilles et miel",
+    categorie: "Meubles",
+    ingredients: "2x Miel doré, 5x Résine d'arbre, 2x Chardon violet, 2x Digitale rose et crème, 5x Feuilles de chêne",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Topiaire miel fleurie",
+    categorie: "Meubles",
+    ingredients: "15x Pierre calcaire tendre, 5x Digitale violet et blanc, 10x Miel doré, 6x Digitale jaune et orange, 6x Chardon blanc",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tour de miel collant",
+    categorie: "Meubles",
+    ingredients: "15x Miel doré, 10x Résine d'arbre, 5x Agate de miel, 5x Bois flotté, 5x Digitale violet et blanc",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Vieux moulin à vent",
+    categorie: "Meubles",
+    ingredients: "5x Miel doré, 10x Bois flotté, 10x Feuilles de chêne, 10x Résine d'arbre, 15x Pierre calcaire tendre",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Âtre de cheminée chaleureux à volant",
+    categorie: "Meubles",
+    ingredients: "5x Pierre calcaire tendre, 2x Agate de miel, 1x Bois flotté, 2x Chardon rouge",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Étagères alvéoles",
+    categorie: "Meubles",
+    ingredients: "3x Bois dur, 2x Résine d'arbre, 1x Miel doré, 2x Chardon jaune",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Étagères en rondins des bois",
+    categorie: "Meubles",
+    ingredients: "2x Résine d'arbre, 3x Bois dur, 1x Truffe, 2x Bois flotté",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Étang babillant",
+    categorie: "Meubles",
+    ingredients: "15x Pierre calcaire tendre, 10x Résine d'arbre, 4x Agate de miel, 10x Bois flotté, 10x Feuilles de chêne",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Doublons restaurés",
+    categorie: "Matériaux raffinés",
+    ingredients: "1x Doublons ternis, 1x Perle noire",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lin de varech électrique",
+    categorie: "Matériaux raffinés",
+    ingredients: "1x Varech d'anguille électrique",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin de jardin zen",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Sable d'or, 1x Fleurs-bulles rouges",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin de sable et de coquillages",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Pierre ponce, 1x Gueule-de-loup crâne jaune",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin en barres de chocolat",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Jus de baies gélifiées, 1x Oxalis napolitaine à la menthe",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Clôture de coquilles Saint-Jacques roses",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Nacre, 1x Fleurs-bulles bleues",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Clôture de corail royale",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Coquillages irisés, 1x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Clôture en bois flotté",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Pièces d'épave, 1x Gueule-de-loup crâne rouge",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Clôture en corde",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Filet déchiré, 1x Gueule-de-loup crâne verte",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Clôture en sucettes",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Galets sucrés, 1x Oxalis napolitaine à la vanille",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Clôture menthe glacée",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Seau de sucreries, 1x Oxalis napolitaine à la fraise",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Route de jardin zen",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Sable d'or, 1x Fleurs-bulles rouges",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Route de sable et de coquillages bordée",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Pierre ponce, 1x Gueule-de-loup crâne bleue",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Route en barres de chocolat",
+    categorie: "Clôtures et pavages",
+    ingredients: "1x Jus de baies gélifiées, 1x Oxalis napolitaine à la menthe",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Aquarium de corail royal",
+    categorie: "Meubles",
+    ingredients: "10x Coquillages irisés, 5x Lin de varech électrique, 5x Corail rose, 3x Fleurs-bulles vertes, 3x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Aqueduc de corail royal",
+    categorie: "Meubles",
+    ingredients: "10x Sable d'or, 5x Corail rose, 5x Fleurs-bulles bleues, 3x Fleurs-bulles rouges, 3x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Arche de bateau pirate",
+    categorie: "Meubles",
+    ingredients: "10x Pierre ponce, 4x Gueule-de-loup crâne bleue, 4x Gueule-de-loup crâne jaune, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Arche de confiserie",
+    categorie: "Meubles",
+    ingredients: "5x Morceau de nougat, 5x Oxalis napolitaine à la fraise, 5x Oxalis napolitaine au chocolat, 3x Artefact antique, 2x Doublons ternis",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Arche de coquillages",
+    categorie: "Meubles",
+    ingredients: "8x Coquillages irisés, 4x Sable d'or, 4x Nacre, 2x Fleurs-bulles rouges, 2x Fleurs-bulles bleues",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Arche de friandises givrées",
+    categorie: "Meubles",
+    ingredients: "10x Galets sucrés, 5x Lin de varech électrique, 5x Sac de sirène, 3x Oxalis napolitaine à la menthe, 2x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Arche du carnaval du Kraken",
+    categorie: "Meubles",
+    ingredients: "3x Pierre ponce, 3x Pièces d'épave, 2x Gueule-de-loup crâne jaune, 2x Gueule-de-loup crâne verte",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Arche à grande cloche",
+    categorie: "Meubles",
+    ingredients: "5x Pierre ponce, 5x Gueule-de-loup crâne bleue, 5x Gueule-de-loup crâne verte, 3x Artefact antique, 2x Doublons ternis",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Atelier de pirate enjoué",
+    categorie: "Meubles",
+    ingredients: "10x Pierre ponce, 5x Lin de varech électrique, 5x Sac de sirène, 3x Gueule-de-loup crâne jaune, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Auberge du Pirate enjoué",
+    categorie: "Meubles",
+    ingredients: "10x Pièces d'épave, 5x Lin de varech électrique, 5x Filet déchiré, 3x Gueule-de-loup crâne jaune, 3x Gueule-de-loup crâne bleue",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Banc de bateau pirate",
+    categorie: "Meubles",
+    ingredients: "2x Pièces d'épave, 2x Dollars des sables, 1x Gueule-de-loup crâne bleue",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Banc de coquillages",
+    categorie: "Meubles",
+    ingredients: "3x Varech d'anguille électrique, 1x Perle noire, 1x Nacre",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Banc en gaufrette",
+    categorie: "Meubles",
+    ingredients: "2x Galets sucrés, 2x Jus de baies gélifiées, 1x Oxalis napolitaine à la menthe",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Bannière de boucanier",
+    categorie: "Meubles",
+    ingredients: "5x Perle noire, 5x Pierre ponce, 4x Artefact antique, 3x Filet déchiré, 3x Gueule-de-loup crâne jaune",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Bouée en friandises",
+    categorie: "Meubles",
+    ingredients: "4x Morceau de nougat, 2x Seau de sucreries, 2x Oxalis napolitaine au chocolat, 2x Oxalis napolitaine à la fraise",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Bouée à cloche",
+    categorie: "Meubles",
+    ingredients: "4x Sac de sirène, 3x Varech d'anguille électrique, 3x Perle noire",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Brasero en acier",
+    categorie: "Meubles",
+    ingredients: "5x Pierre ponce, 5x Artefact antique, 2x Carte au trésor, 1x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Brasero pour S'mores",
+    categorie: "Meubles",
+    ingredients: "4x Morceau de nougat, 3x Galets sucrés, 2x Jus de baies gélifiées, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Canapé guimauve",
+    categorie: "Meubles",
+    ingredients: "3x Morceau de nougat, 3x Galets sucrés, 2x Oxalis napolitaine au chocolat, 2x Oxalis napolitaine à la fraise",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Canon",
+    categorie: "Meubles",
+    ingredients: "4x Pierre ponce, 3x Pièces d'épave, 2x Dollars des sables, 1x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Canoë en friandises",
+    categorie: "Meubles",
+    ingredients: "6x Sac de sirène, 6x Perle noire, 4x Varech d'anguille électrique, 2x Jus de baies gélifiées, 2x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Carte au trésor encadrée",
+    categorie: "Meubles",
+    ingredients: "3x Artefact antique, 1x Carte au trésor, 1x Sac de sirène",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chaise anémone de mer",
+    categorie: "Meubles",
+    ingredients: "2x Artefact antique, 2x Fleurs-bulles bleues, 1x Doublons ternis",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chaise barbe à papa",
+    categorie: "Meubles",
+    ingredients: "4x Perle noire, 3x Varech d'anguille électrique, 2x Sac de sirène, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chaise-tonneau",
+    categorie: "Meubles",
+    ingredients: "2x Artefact antique, 2x Gueule-de-loup crâne rouge, 1x Doublons ternis",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Char en coquillages",
+    categorie: "Meubles",
+    ingredients: "9x Sable d'or, 4x Coquillages irisés, 3x Corail rose, 2x Fleurs-bulles vertes, 2x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin de bonbons acidulés",
+    categorie: "Meubles",
+    ingredients: "1x Morceau de nougat, 1x Oxalis napolitaine au chocolat",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin de doublons brillants",
+    categorie: "Meubles",
+    ingredients: "1x Perle noire, 1x Artefact antique",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin de doublons semés",
+    categorie: "Meubles",
+    ingredients: "1x Perle noire, 1x Artefact antique",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin de doublons éparpillés",
+    categorie: "Meubles",
+    ingredients: "1x Perle noire, 1x Artefact antique",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Chemin en mosaïque de coquillages",
+    categorie: "Meubles",
+    ingredients: "2x Corail rose, 2x Fleurs-bulles vertes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Cloche de chantier naval",
+    categorie: "Meubles",
+    ingredients: "5x Varech d'anguille électrique, 2x Sac de sirène, 2x Perle noire, 1x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Comptoir de commerce de chantier naval",
+    categorie: "Meubles",
+    ingredients: "10x Pierre ponce, 5x Filet déchiré, 5x Gueule-de-loup crâne rouge, 3x Gueule-de-loup crâne verte, 3x Gueule-de-loup crâne bleue",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Cuisinière de confiserie",
+    categorie: "Meubles",
+    ingredients: "4x Sac de sirène, 3x Varech d'anguille électrique, 3x Morceau de nougat",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Dirigeable en friandises et tour d'amarrage",
+    categorie: "Meubles",
+    ingredients: "10x Morceau de nougat, 5x Seau de sucreries, 5x Oxalis napolitaine à la vanille, 3x Oxalis napolitaine à la fraise, 3x Oxalis napolitaine à la menthe",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Décoration murale en bois crâne et os croisés",
+    categorie: "Meubles",
+    ingredients: "4x Perle noire, 3x Varech d'anguille électrique, 2x Sac de sirène, 1x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Dôme de friandises givrées",
+    categorie: "Meubles",
+    ingredients: "10x Morceau de nougat, 5x Artefact antique, 5x Jus de baies gélifiées, 3x Oxalis napolitaine à la vanille, 2x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Entrepôt de corail royal",
+    categorie: "Meubles",
+    ingredients: "10x Coquillages irisés, 5x Doublons restaurés, 5x Corail rose, 3x Fleurs-bulles bleues, 2x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Flotteur de ligne d'eau en friandises",
+    categorie: "Meubles",
+    ingredients: "2x Artefact antique, 2x Oxalis napolitaine à la vanille, 1x Doublons ternis",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Fontaine de corail",
+    categorie: "Meubles",
+    ingredients: "3x Coquillages irisés, 3x Corail rose, 2x Fleurs-bulles vertes, 2x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Fontaine Jack Sparrow",
+    categorie: "Meubles",
+    ingredients: "9x Sac de sirène, 4x Perle noire, 3x Varech d'anguille électrique, 2x Dollars des sables, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Garde-manger de navire",
+    categorie: "Meubles",
+    ingredients: "10x Filet déchiré, 5x Dollars des sables, 2x Artefact antique, 2x Doublons ternis, 1x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Gondole nacrée",
+    categorie: "Meubles",
+    ingredients: "3x Sable d'or, 3x Coquillages irisés, 2x Fleurs-bulles vertes, 2x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Grue de chantier naval en bois",
+    categorie: "Meubles",
+    ingredients: "8x Pièces d'épave, 4x Pierre ponce, 4x Dollars des sables, 2x Gueule-de-loup crâne verte, 2x Gueule-de-loup crâne rouge",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Hangar à bateaux de pirate enjoué",
+    categorie: "Meubles",
+    ingredients: "10x Pierre ponce, 5x Doublons restaurés, 5x Filet déchiré, 3x Gueule-de-loup crâne verte, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Horloge murale nautique",
+    categorie: "Meubles",
+    ingredients: "6x Pièces d'épave, 2x Artefact antique, 2x Carte au trésor",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Igloo de friandises givrées",
+    categorie: "Meubles",
+    ingredients: "10x Morceau de nougat, 5x Lin de varech électrique, 5x Sac de sirène, 3x Oxalis napolitaine au chocolat, 2x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Kiosque de coupes glacées",
+    categorie: "Meubles",
+    ingredients: "8x Galets sucrés, 4x Morceau de nougat, 4x Jus de baies gélifiées, 2x Oxalis napolitaine à la fraise, 2x Oxalis napolitaine à la vanille",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Kiosque de friandises givrées",
+    categorie: "Meubles",
+    ingredients: "10x Morceau de nougat, 5x Doublons restaurés, 5x Seau de sucreries, 3x Oxalis napolitaine à la fraise, 2x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lampadaire de corail",
+    categorie: "Meubles",
+    ingredients: "3x Coquillages irisés, 1x Fleurs-bulles vertes, 1x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lampadaire en friandises",
+    categorie: "Meubles",
+    ingredients: "2x Morceau de nougat, 2x Galets sucrés, 1x Seau de sucreries",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lampadaire mât de navire",
+    categorie: "Meubles",
+    ingredients: "3x Pièces d'épave, 1x Gueule-de-loup crâne jaune, 1x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lampe de lierre gracieuse",
+    categorie: "Meubles",
+    ingredients: "4x Sable d'or, 2x Corail rose, 2x Fleurs-bulles vertes, 2x Fleurs-bulles rouges",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lit en coquillages",
+    categorie: "Meubles",
+    ingredients: "5x Sable d'or, 2x Artefact antique, 2x Carte au trésor, 1x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lit superposé Douce nuit",
+    categorie: "Meubles",
+    ingredients: "3x Morceau de nougat, 3x Galets sucrés, 2x Seau de sucreries, 2x Oxalis napolitaine à la vanille",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Lustre en friandises",
+    categorie: "Meubles",
+    ingredients: "2x Carte au trésor, 2x Varech d'anguille électrique, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Machine à boules de gomme géante",
+    categorie: "Meubles",
+    ingredients: "5x Galets sucrés, 5x Morceau de nougat, 2x Oxalis napolitaine à la vanille, 2x Oxalis napolitaine à la menthe, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Maison côtière de pirate enjoué",
+    categorie: "Meubles",
+    ingredients: "10x Pièces d'épave, 5x Lin de varech électrique, 5x Sac de sirène, 3x Gueule-de-loup crâne bleue, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Miroir des fonds marins",
+    categorie: "Meubles",
+    ingredients: "4x Sable d'or, 3x Coquillages irisés, 2x Nacre, 1x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Miroir en verre de mer",
+    categorie: "Meubles",
+    ingredients: "10x Corail rose, 5x Nacre, 2x Artefact antique, 2x Doublons ternis, 1x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Nid-de-pie de pirate enjoué",
+    categorie: "Meubles",
+    ingredients: "10x Pièces d'épave, 5x Doublons restaurés, 5x Filet déchiré, 3x Gueule-de-loup crâne rouge, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Panneau d'épave",
+    categorie: "Meubles",
+    ingredients: "2x Pierre ponce, 2x Pièces d'épave, 1x Filet déchiré",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Parasol de pirate enjoué",
+    categorie: "Meubles",
+    ingredients: "10x Pierre ponce, 5x Artefact antique, 5x Dollars des sables, 3x Gueule-de-loup crâne rouge, 2x Bernacle cristalline",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pergola de corail",
+    categorie: "Meubles",
+    ingredients: "5x Sable d'or, 5x Fleurs-bulles rouges, 5x Fleurs-bulles jaunes, 3x Artefact antique, 2x Doublons ternis",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pilier de corail",
+    categorie: "Meubles",
+    ingredients: "2x Coquillages irisés, 2x Nacre, 1x Fleurs-bulles jaunes",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Plante en pot sucette",
+    categorie: "Meubles",
+    ingredients: "3x Galets sucrés, 3x Seau de sucreries, 2x Oxalis napolitaine au chocolat, 2x Oxalis napolitaine à la menthe",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Pont de corail royal",
+    categorie: "Meubles",
+    ingredients: "10x Coquillages irisés, 5x Lin de varech électrique, 5x Sac de sirène, 3x Fleurs-bulles jaunes, 2x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Porte en mosaïque carpes koï",
+    categorie: "Meubles",
+    ingredients: "6x Sac de sirène, 6x Perle noire, 4x Varech d'anguille électrique, 2x Nacre, 2x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Porte-manteaux sur pied de pirate",
+    categorie: "Meubles",
+    ingredients: "3x Pierre ponce, 3x Pièces d'épave, 2x Filet déchiré, 2x Gueule-de-loup crâne rouge",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Rambarde de corail royale",
+    categorie: "Meubles",
+    ingredients: "10x Sable d'or, 5x Doublons restaurés, 5x Corail rose, 3x Fleurs-bulles rouges, 2x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Rampe de corail royale",
+    categorie: "Meubles",
+    ingredients: "10x Sable d'or, 5x Artefact antique, 5x Nacre, 3x Fleurs-bulles bleues, 2x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Rocher d'Ariel",
+    categorie: "Meubles",
+    ingredients: "4x Sac de sirène, 3x Varech d'anguille électrique, 3x Sable d'or",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Service à thé en nacre",
+    categorie: "Meubles",
+    ingredients: "2x Sable d'or, 2x Coquillages irisés, 1x Corail rose",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Sources de chocolat chaud",
+    categorie: "Meubles",
+    ingredients: "10x Seau de sucreries, 5x Jus de baies gélifiées, 2x Artefact antique, 2x Doublons ternis, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Station menthe glacée",
+    categorie: "Meubles",
+    ingredients: "10x Galets sucrés, 5x Lin de varech électrique, 5x Seau de sucreries, 3x Oxalis napolitaine au chocolat, 3x Oxalis napolitaine à la menthe",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Suspension murale rose en coquillages",
+    categorie: "Meubles",
+    ingredients: "6x Coquillages irisés, 2x Artefact antique, 2x Carte au trésor",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Table anémone de mer",
+    categorie: "Meubles",
+    ingredients: "5x Varech d'anguille électrique, 2x Sac de sirène, 2x Perle noire, 1x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Table d'appoint d'épave",
+    categorie: "Meubles",
+    ingredients: "4x Pierre ponce, 2x Filet déchiré, 2x Gueule-de-loup crâne jaune, 2x Gueule-de-loup crâne verte",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Table d'épave",
+    categorie: "Meubles",
+    ingredients: "3x Pièces d'épave, 3x Filet déchiré, 2x Gueule-de-loup crâne jaune, 2x Gueule-de-loup crâne bleue",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tapis barbe à papa rose",
+    categorie: "Meubles",
+    ingredients: "5x Morceau de nougat, 2x Artefact antique, 2x Carte au trésor, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Topiaire de saule rose",
+    categorie: "Meubles",
+    ingredients: "4x Perle noire, 3x Varech d'anguille électrique, 2x Sac de sirène, 1x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tour de château de friandises givrées",
+    categorie: "Meubles",
+    ingredients: "10x Galets sucrés, 5x Doublons restaurés, 5x Seau de sucreries, 3x Oxalis napolitaine à la vanille, 2x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Tour de corail royale",
+    categorie: "Meubles",
+    ingredients: "10x Sable d'or, 5x Lin de varech électrique, 5x Sac de sirène, 3x Fleurs-bulles vertes, 2x Géode",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Traîneau de friandises festives",
+    categorie: "Meubles",
+    ingredients: "5x Varech d'anguille électrique, 2x Sac de sirène, 2x Perle noire, 1x Sucre candi",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Trou de pêche sur glace d'intérieur",
+    categorie: "Meubles",
+    ingredients: "3x Varech d'anguille électrique, 1x Perle noire, 1x Jus de baies gélifiées",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Étang de pêche sur glace",
+    categorie: "Meubles",
+    ingredients: "6x Galets sucrés, 2x Artefact antique, 2x Carte au trésor",
+    dlc: "keepsake-sea"
+},
+{
+    nom: "Étang nacré",
+    categorie: "Meubles",
+    ingredients: "3x Sac de sirène, 3x Coquillages irisés, 2x Corail rose, 2x Fleurs-bulles bleues",
+    dlc: "keepsake-sea"
+},
     ];
 
     const liste = document.getElementById("liste-artisanat");

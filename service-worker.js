@@ -1,4 +1,4 @@
-const CACHE_NAME = "ddv-by-lovah-v15";
+const CACHE_NAME = "ddv-by-lovah-v16";
 
 const FICHIERS = [
     "./",
