@@ -85,17 +85,19 @@
         alert("Ton thème a bien été enregistré !");
     };
 
-    window.annulerTheme = function () {
-        sessionStorage.removeItem("ddv-theme-preview");
-        window.location.reload();
-    };
-    document.addEventListener("DOMContentLoaded", () => {
+     window.annulerTheme = function () {
+    sessionStorage.removeItem("ddv-theme-preview");
+    window.location.reload();
+  };
+})();
+
+document.addEventListener("DOMContentLoaded", () => {
   const footer = document.querySelector(".signature-lovah");
   if (footer) {
     footer.innerHTML = `
       <strong>DDV BY LOVAH</strong>
       <div class="signature-liens">
-        <span>Retrouvez-nous sur Facebook : <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">LES RÊVALIENS</a></span>
+        <span>Retrouvez-nous sur Facebook : <a href="https://www.facebook.com/groups/986008661024095?locale=fr_FR" target="_blank" rel="noopener noreferrer">LES RÊVALIENS</a></span>
         <span>Retrouvez-nous sur YouTube : <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">DDV BY LOVAH</a></span>
       </div>
       <div class="signature-legal">
@@ -105,4 +107,3 @@
     `;
   }
 });
-})();
