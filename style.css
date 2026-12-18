@@ -42,13 +42,13 @@ p {
     margin-bottom: 20px;
 }
 @media screen and (max-width: 600px) {
-    body {
-        background-size: 100% auto;
-        background-position: center top;
-        background-repeat: no-repeat;
-        background-attachment: scroll;
-        background-color: #e8c4dc;
-    }
+  body {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #e8c4dc;
+  }
 }
 .chargement {
     width: 75%;
@@ -1741,6 +1741,40 @@ body {
     color: #92516F !important;
     font-size: 16px !important;
     margin-bottom: 5px !important;
+}
+.signature-liens {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #6b4c57;
+}
+
+.signature-liens a {
+  color: #92516F;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.signature-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(146, 81, 111, 0.2);
+  font-size: 11px;
+}
+
+.signature-legal a {
+  color: #6b4c57;
+  text-decoration: none;
+}
+
+.signature-legal a:hover {
+  text-decoration: underline;
 }
 
 .signature-lovah span {

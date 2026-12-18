@@ -89,4 +89,20 @@
         sessionStorage.removeItem("ddv-theme-preview");
         window.location.reload();
     };
+    document.addEventListener("DOMContentLoaded", () => {
+  const footer = document.querySelector(".signature-lovah");
+  if (footer) {
+    footer.innerHTML = `
+      <strong>DDV BY LOVAH</strong>
+      <div class="signature-liens">
+        <span>Retrouvez-nous sur Facebook : <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">LES RÊVALIENS</a></span>
+        <span>Retrouvez-nous sur YouTube : <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">DDV BY LOVAH</a></span>
+      </div>
+      <div class="signature-legal">
+        <a href="politique-confidentialite.html">Politique de confidentialité</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+      </div>
+    `;
+  }
+});
 })();
