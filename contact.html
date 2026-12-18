@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDV By Lovah - Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .carte-contact {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid #d6ad55;
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(146, 81, 111, 0.12);
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .carte-contact p.intro-contact {
+            text-align: center;
+            font-size: 14px;
+            color: #6b4c57;
+            margin: 0 0 16px 0;
+            line-height: 1.4;
+        }
+
+        .champ-contact {
+            margin-bottom: 14px;
+        }
+
+        .champ-contact label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            color: #92516F;
+            margin-bottom: 5px;
+            font-family: inherit;
+        }
+
+        .champ-contact input,
+        .champ-contact select,
+        .champ-contact textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d6ad55;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #594452;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .champ-contact input:focus,
+        .champ-contact select:focus,
+        .champ-contact textarea:focus {
+            border-color: #92516F;
+            box-shadow: 0 0 0 2px rgba(146, 81, 111, 0.15);
+        }
+
+        .champ-contact textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .btn-envoi-ddv {
+            width: 100%;
+            justify-content: center !important;
+            text-align: center;
+            margin-top: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #resultat-envoi {
+            margin-top: 12px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body class="page-parametres">
+
+    <header class="entete-parametres">
+        <button class="retour-accueil" onclick="window.location.href='accueil.html'">
+            ←
+        </button>
+
+        <h1>Contact</h1>
+    </header>
+
+    <main class="contenu-parametres">
+
+        <section class="carte-contact">
+            <p class="intro-contact">
+                Une erreur sur une fiche, un bug ou une suggestion pour l'application ? Écris-nous ici !
+            </p>
+
+            <form id="contact-form">
+                <input type="hidden" name="access_key" value="19a42ac0-dc4e-4344-9493-d4aed236f502">
+                <input type="hidden" name="subject" value="Nouveau message depuis DDV BY LOVAH">
+
+                <div class="champ-contact">
+                    <label for="pseudo">Ton pseudo (ou prénom)</label>
+                    <input type="text" id="pseudo" name="name" placeholder="Ex : BelleDuValley" required>
+                </div>
+
+                <div class="champ-contact">
+                    <label for="email">Ton e-mail (pour te répondre)</label>
+                    <input type="email" id="email" name="email" placeholder="ton.email@exemple.com">
+                </div>
+
+                <div class="champ-contact">
+                    <label for="motif">Sujet</label>
+                    <select id="motif" name="motif" required>
+                        <option value="Signaler une erreur / un bug">Signaler une erreur ou un bug</option>
+                        <option value="Proposer une suggestion">Proposer une suggestion</option>
+                        <option value="Poser une question">Poser une question</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="champ-contact">
+                    <label for="message">Ton message</label>
+                    <textarea id="message" name="message" placeholder="Explique-nous tout ici..." required></textarea>
+                </div>
+
+                <button type="submit" class="rubrique-parametre btn-envoi-ddv">
+                    <span>Envoyer mon message</span>
+                </button>
+
+                <div id="resultat-envoi"></div>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="themes.js"></script>
+    <div class="signature-lovah">
+        <strong>DDV BY LOVAH</strong>
+        <span>Retrouvez-nous sur Facebook : LES RÊVALIENS</span>
+    </div>
+
+    <script>
+        const form = document.getElementById("contact-form");
+        const resultat = document.getElementById("resultat-envoi");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            resultat.style.color = "#92516F";
+            resultat.textContent = "Envoi en cours...";
+
+            const formData = new FormData(form);
+            const object = Object.fromEntries(formData);
+            const json = JSON.stringify(object);
+
+            try {
+                const response = await fetch("https://web3forms.com", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", Accept: "application/json" },
+                    body: json
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    resultat.style.color = "#2e7d32";
+                    resultat.textContent = "Merci ! Ton message a bien été envoyé.";
+                    form.reset();
+                } else {
+                    resultat.style.color = "#c62828";
+                    resultat.textContent = "Oups, une erreur est survenue. Réessaie plus tard.";
+                }
+            } catch (error) {
+                resultat.style.color = "#c62828";
+                resultat.textContent = "Erreur de connexion. Vérifie ton réseau.";
+            }
+        });
+    </script>
+
+</body>
+</html>
