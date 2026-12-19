@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le plaisir d'offrir - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='evenements.html'">←</button>
+
+    <main class="voie-container">
+
+        <section class="progression-voie" id="bloc-progression">
+            <div class="barre-progression">
+                <div class="progression" id="progression-saisonnier"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-saisonnier">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres" id="bloc-filtres">
+            <button class="actif" onclick="filtrer('a-faire', this)">À faire</button>
+            <button onclick="filtrer('toutes', this)">Toutes les tâches</button>
+            <button onclick="filtrer('astuces', this)">Conseils & Astuces</button>
+        </div>
+
+        <div id="liste-enigmes"></div>
+    </main>
+
+    <script src="config-evenements.js"></script>
+    <script>
+        const evenementActif = (typeof CONFIG_EVENEMENTS !== "undefined") ? CONFIG_EVENEMENTS.plaisirOffrirActive !== false : true;
+        const cleSauvegarde = "ddv-plaisir-offrir-";
+        const cleResetDate = "ddv-plaisir-offrir-last-reset";
+
+        // ============================================================
+        // TÂCHES ET ASTUCES : LE PLAISIR D'OFFRIR (16 - 31 DÉC. 2026)
+        // ============================================================
+        const enigmes = [
+            // --- BLOC 1 : QUOTIDIEN (Reset à minuit = 2 points au total) ---
+            {
+                id: "q-papier",
+                titre: "Ramasser le papier cadeau festif (quotidien)",
+                indice: "Faites le tour du Magasin de Picsou pour ramasser les rouleaux de papier cadeau au sol.",
+                explication: "Fonctionnement du ramassage :",
+                etapes: [
+                    "1 à 2 rouleaux apparaissent toutes les 2 heures (maximum 4 simultanés autour du magasin).",
+                    "Astuce : Si aucun papier n'apparaît, déplacez légèrement le Magasin de Picsou en mode Meuble."
+                ],
+                quotidien: true,
+                groupeQueteJour: false
+            },
+            {
+                id: "q-jour-mickey",
+                titre: "Quête du jour (Aléatoire) : Mission de Mickey",
+                indice: "Si Mickey a l'icône de quête violette aujourd'hui, offrez 1 cadeau favori du jour à 2 villageois différents.",
+                explication: "Étapes (valider l'une des 3 quêtes du jour valide le groupe) :",
+                etapes: [
+                    "Parlez à Mickey Mouse pour lancer la mission.",
+                    "Offrez 1 cadeau favori du jour à 2 villageois au choix.",
+                    "Retournez parler à Mickey."
+                ],
+                quotidien: true,
+                groupeQueteJour: true
+            },
+            {
+                id: "q-jour-daisy",
+                titre: "Quête du jour (Aléatoire) : Mission de Daisy",
+                indice: "Si Daisy a l'icône de quête violette aujourd'hui, cuisinez et apportez-lui 1 Cake aux fruits.",
+                explication: "Recette à préparer (valider l'une des 3 quêtes du jour valide le groupe) :",
+                etapes: [
+                    "Parlez à Daisy pour lancer la mission.",
+                    "Cuisinez 1 Cake aux fruits : 1 Blé + 3 Fruits au choix.",
+                    "Apportez le plat à Daisy."
+                ],
+                quotidien: true,
+                groupeQueteJour: true
+            },
+            {
+                id: "q-jour-stitch",
+                titre: "Quête du jour (Aléatoire) : Mission de Stitch",
+                indice: "Si Stitch a l'icône de quête violette aujourd'hui, fabriquez et offrez-lui 1 Cadeau vilain.",
+                explication: "Recette d'artisanat (valider l'une des 3 quêtes du jour valide le groupe) :",
+                etapes: [
+                    "Parlez à Stitch (nécessite Donald Duck débloqué).",
+                    "Fabriquez 1 Cadeau vilain à l'établi : 1 Papier cadeau festif + 1 Minerai de charbon.",
+                    "Remettez le cadeau à Stitch."
+                ],
+                quotidien: true,
+                groupeQueteJour: true
+            },
+
+            // --- BLOC 2 : OBJECTIFS PERMANENTS (Restent cochés = 7 points) ---
+            {
+                id: "p-10-cadeaux",
+                titre: "Mission : Oh ! Oh ! Oh ! (Offrir 10 cadeaux)",
+                indice: "Fabriquez 10 cadeaux de Noël à l'établi et offrez-les à 10 villageois différents.",
+                explication: "Les 4 recettes de cadeaux disponibles à l'établi :",
+                etapes: [
+                    "Cadeau fait main : 1 Papier cadeau + 1 Bois tendre.",
+                    "Cadeau délicieux : 1 Papier cadeau + 1 Canne à sucre.",
+                    "Cadeau brillant : 1 Papier cadeau + 1 Rubis brillant.",
+                    "Cadeau vilain : 1 Papier cadeau + 1 Minerai de charbon."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            },
+            {
+                id: "p-5-poissons",
+                titre: "Mission : Même les poissons sont festifs !",
+                indice: "Pêchez les 5 poissons festifs exclusifs dans les cercles spéciaux rouges et verts de la vallée.",
+                explication: "Localisation des 5 poissons festifs :",
+                etapes: [
+                    "Bar festif : Prairie Tranquille.",
+                    "Calmar festif : Clairière de la Confiance.",
+                    "Saumon festif : Plateau Ensoleillé.",
+                    "Baudroie festive : Terres Oubliées.",
+                    "Fugu festif : Plage Enchantée (uniquement par temps de pluie)."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            },
+            {
+                id: "p-3-biscuits",
+                titre: "Mission : Dégustation de cookies",
+                indice: "Cuisinez et mangez 3 biscuits différents depuis votre inventaire.",
+                explication: "Exemples de recettes de biscuits valides :",
+                etapes: [
+                    "Biscuit aux pépites de chocolat : 1 Blé + 1 Canne à sucre + 1 Beurre + 1 Fève de cacao.",
+                    "Sablé : 1 Blé + 1 Beurre.",
+                    "Biscuit au gingembre : 1 Blé + 1 Gingembre.",
+                    "Biscuits de Minnie : 1 Blé + 1 Pomme + 1 Canne à sucre + 1 Beurre."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            },
+            {
+                id: "p-5-meubles",
+                titre: "Mission : Un foyer pour les fêtes",
+                indice: "Placez 5 meubles de la catégorie « Festif » (ou Noël) n'importe où dans votre vallée.",
+                explication: "Comment valider rapidement :",
+                etapes: [
+                    "Ouvrez le mode Meuble dans la vallée.",
+                    "Filtrez par thème « Festif » ou utilisez les décorations de Noël.",
+                    "Posez 5 éléments à l'extérieur et quittez le mode Meuble."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            },
+            {
+                id: "p-bonhomme",
+                titre: "Construire le bonhomme de neige de l'Esplanade",
+                indice: "Ouvrez le coffre rouge apparu sur l'Esplanade pour obtenir le souvenir et fabriquer le bonhomme de neige.",
+                explication: "Étapes de fabrication :",
+                etapes: [
+                    "Prérequis : Avoir débloqué le biome des Hauteurs glacées.",
+                    "Ouvrez le coffre sur l'Esplanade pour ramasser la boule de mémoire.",
+                    "Rassemblez les matériaux (boules de neige, carotte, bâtons, tissu) et fabriquez-le à l'établi."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            },
+            {
+                id: "p-coffres-tom",
+                titre: "Calendrier (16 – 22 déc.) : Les 7 boîtes Touche magique",
+                indice: "Trouvez les 7 coffres cadeaux cachés chaque jour dans la vallée pour débloquer des motifs de boîtes cadeaux.",
+                explication: "Planning d'apparition des 7 coffres :",
+                etapes: [
+                    "16 déc. : Grande boîte ronde | 17 déc. : Grande boîte carrée.",
+                    "18 déc. : Boîte ronde | 19 déc. : Boîte carrée.",
+                    "20 déc. : Boîte fantaisie | 21 déc. : Haute boîte ronde | 22 déc. : Haute boîte carrée."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            },
+            {
+                id: "p-cadeau-sapin",
+                titre: "Calendrier (25 – 31 déc.) : Le cadeau sous le sapin",
+                indice: "À partir du 25 décembre, rendez-vous au Château des Rêves pour ouvrir le cadeau au pied du grand sapin.",
+                explication: "Comment récupérer le cadeau :",
+                etapes: [
+                    "Entrez dans le Château des Rêves (ou vérifiez le grand sapin de l'Esplanade).",
+                    "Interagissez avec le paquet cadeau brillant posé au pied de l'arbre avant le 31 décembre."
+                ],
+                quotidien: false,
+                groupeQueteJour: false
+            }
+        ];
+
+                const astuces = [
+            "Tout ce dont vous avez besoin pour cet événement (recettes de cuisine, plans d'artisanat, poissons festifs et matériaux) se trouve directement dans les guides de l'application en utilisant les filtres appropriés.",
+            "Les tâches marquées « Quotidien » se réinitialisent automatiquement tous les jours à minuit (00:00).",
+            "Pour la quête du jour (Mickey, Daisy ou Stitch), cocher celle que vous avez eue valide automatiquement les 3 pour votre progression du jour.",
+            "Conservez vos 5 poissons festifs dans un coffre (et non dans votre inventaire) pour éviter de les cuisiner par erreur dans une recette automatique."
+        ];
+        // ============================================================
+
+        const conteneur = document.getElementById("liste-enigmes");
+        const blocProgression = document.getElementById("bloc-progression");
+        const blocFiltres = document.getElementById("bloc-filtres");
+
+        function verifierResetMinuit() {
+            const aujourdhui = new Date().toLocaleDateString("en-CA");
+            const dernierReset = localStorage.getItem(cleResetDate);
+
+            if (dernierReset !== aujourdhui) {
+                enigmes.forEach(item => {
+                    if (item.quotidien) {
+                        localStorage.setItem(cleSauvegarde + item.id, "false");
+                    }
+                });
+                localStorage.setItem(cleResetDate, aujourdhui);
+            }
+        }
+
+        setInterval(() => {
+            const aujourdhui = new Date().toLocaleDateString("en-CA");
+            if (localStorage.getItem(cleResetDate) !== aujourdhui) {
+                verifierResetMinuit();
+                mettreAJourProgression();
+                afficherEnigmes(filtreActuel);
+            }
+        }, 30000);
+
+        if (!evenementActif) {
+            blocProgression.style.display = "none";
+            blocFiltres.style.display = "none";
+            conteneur.innerHTML = '<div class="message-vide">Cet événement n\'est pas actif pour le moment.</div>';
+            localStorage.setItem("ddv-prog-plaisir-offrir", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+        } else {
+            verifierResetMinuit();
+            let filtreActuel = "a-faire";
+
+            function estItemCoche(item) {
+                if (item.groupeQueteJour) {
+                    return enigmes
+                        .filter(e => e.groupeQueteJour)
+                        .some(e => localStorage.getItem(cleSauvegarde + e.id) === "true");
+                }
+                return localStorage.getItem(cleSauvegarde + item.id) === "true";
+            }
+
+            function mettreAJourProgression() {
+                const permanentes = enigmes.filter(e => !e.quotidien);
+                const permCoches = permanentes.filter(e => localStorage.getItem(cleSauvegarde + e.id) === "true").length;
+
+                const papierCoche = localStorage.getItem(cleSauvegarde + "q-papier") === "true" ? 1 : 0;
+                const queteJourCochee = enigmes
+                    .filter(e => e.groupeQueteJour)
+                    .some(e => localStorage.getItem(cleSauvegarde + e.id) === "true") ? 1 : 0;
+
+                const total = permanentes.length + 2;
+                const coches = permCoches + papierCoche + queteJourCochee;
+                const pourcent = Math.round((coches / total) * 100);
+
+                document.getElementById("progression-saisonnier").style.width = pourcent + "%";
+                document.getElementById("pourcentage-saisonnier").textContent = pourcent + " % complété";
+
+                localStorage.setItem("ddv-prog-plaisir-offrir", JSON.stringify({ actif: true, coches: coches, total: total }));
+            }
+
+            window.basculerSolution = function(id, bouton) {
+                const bloc = document.getElementById("sol-" + id);
+                if (!bloc) return;
+                const ouvert = bloc.classList.toggle("ouvert");
+                bouton.textContent = ouvert ? "Masquer l'explication ▲" : "Voir la solution / explication ▼";
+            };
+
+            window.enregistrer = function(id, coche) {
+                const itemCible = enigmes.find(e => e.id === id);
+
+                if (itemCible && itemCible.groupeQueteJour) {
+                    enigmes.filter(e => e.groupeQueteJour).forEach(e => {
+                        localStorage.setItem(cleSauvegarde + e.id, coche);
+                    });
+                } else {
+                    localStorage.setItem(cleSauvegarde + id, coche);
+                }
+
+                mettreAJourProgression();
+                afficherEnigmes(filtreActuel);
+            };
+
+            function afficherEnigmes(filtre) {
+                filtreActuel = filtre;
+                conteneur.innerHTML = "";
+
+                if (filtre === "astuces") {
+                    astuces.forEach(texte => {
+                        const div = document.createElement("div");
+                        div.className = "astuce-fiche";
+                        div.textContent = texte;
+                        conteneur.appendChild(div);
+                    });
+                    return;
+                }
+
+                let liste = [];
+                if (filtre === "a-faire") {
+                    liste = enigmes.filter(e => !estItemCoche(e));
+                } else {
+                    liste = enigmes;
+                }
+
+                if (liste.length === 0) {
+                    const msg = filtre === "a-faire"
+                        ? "Bravo ! Tu as tout complété pour aujourd'hui ! Les tâches quotidiennes reviendront à minuit."
+                        : "Aucune tâche enregistrée.";
+                    conteneur.innerHTML = '<div class="message-vide">' + msg + '</div>';
+                    return;
+                }
+
+                liste.forEach(item => {
+                    const estCoche = estItemCoche(item);
+                    const fiche = document.createElement("div");
+                    fiche.id = "fiche-" + item.id;
+                    fiche.className = estCoche ? "enigme-fiche cochee" : "enigme-fiche";
+
+                    const htmlEtapes = (item.etapes && item.etapes.length > 0)
+                        ? '<ul>' + item.etapes.map(et => '<li>' + et + '</li>').join('') + '</ul>'
+                        : '';
+
+                    
+
+                
+                     fiche.innerHTML = '<h3>' + item.titre + '</h3>' +
+
+                        (item.indice ? '<p class="enigme-indice">' + item.indice + '</p>' : '') +
+                        '<button type="button" class="btn-solution" onclick="basculerSolution(\'' + item.id + '\', this)">Voir la solution / explication ▼</button>' +
+                        '<div class="bloc-solution" id="sol-' + item.id + '">' +
+                            (item.explication ? '<div>' + item.explication + '</div>' : '') +
+                            htmlEtapes +
+                        '</div>' +
+                        '<div class="ligne-bas-enigme">' +
+                            '<label class="enigme-obtenu"><input type="checkbox" ' + (estCoche ? 'checked' : '') + ' onchange="enregistrer(\'' + item.id + '\', this.checked)"> Terminée</label>' +
+                        '</div>';
+                    conteneur.appendChild(fiche);
+                });
+
+                mettreAJourProgression();
+            }
+
+            window.filtrer = function(filtre, bouton) {
+                document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+                if (bouton) bouton.classList.add("actif");
+                afficherEnigmes(filtre);
+            };
+
+            mettreAJourProgression();
+            afficherEnigmes("a-faire");
+
+            const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+            const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+            if (!prefsActives.includes("progression")) {
+                blocProgression.style.display = "none";
+            }
+            if (!prefsActives.includes("filtres")) {
+                blocFiltres.style.display = "none";
+            }
+            if (!prefsActives.includes("descriptions")) {
+                const stylePrefs = document.createElement("style");
+                stylePrefs.textContent = ".enigme-indice { display: none !important; }";
+                document.head.appendChild(stylePrefs);
+            }
+            if (!prefsActives.includes("details")) {
+                const stylePrefsDetails = document.createElement("style");
+                stylePrefsDetails.textContent = ".btn-solution, .bloc-solution { display: none !important; }";
+                document.head.appendChild(stylePrefsDetails);
+            }
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>

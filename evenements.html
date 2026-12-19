@@ -41,10 +41,22 @@
                 <span>Voyage de l'Astronome</span>
             </button>
 
-            <!-- 3. Événements saisonniers (logo fixe) -->
+            <!-- 3. Événements saisonniers (Festival volant d'hiver) -->
             <button id="btn-evenement-saisonnier" class="categorie-evenement" onclick="window.location.href='evenements-saisonniers.html'">
                 <img src="images/logo-evenements-saisonniers.png" alt="Événements saisonniers">
                 <span id="label-evenement-saisonnier">Événements saisonniers</span>
+            </button>
+
+            <!-- 4. Le plaisir d'offrir -->
+            <button id="btn-plaisir-offrir" class="categorie-evenement" onclick="window.location.href='plaisir-offrir.html'">
+                <img src="images/logo-plaisir-offrir.png" alt="Le plaisir d'offrir">
+                <span id="label-plaisir-offrir">Le plaisir d'offrir</span>
+            </button>
+
+            <!-- 5. Fête Stitchmas -->
+            <button id="btn-fete-stitchmas" class="categorie-evenement" onclick="window.location.href='fete-stitchmas.html'">
+                <img src="images/logo-fete-stitchmas.png" alt="Fête Stitchmas">
+                <span id="label-fete-stitchmas">Fête Stitchmas</span>
             </button>
 
         </section>
@@ -58,6 +70,10 @@
             const labelVoie = document.getElementById("label-voie-actuelle");
             const btnSaisonnier = document.getElementById("btn-evenement-saisonnier");
             const labelSaisonnier = document.getElementById("label-evenement-saisonnier");
+            const btnPlaisir = document.getElementById("btn-plaisir-offrir");
+            const labelPlaisir = document.getElementById("label-plaisir-offrir");
+            const btnStitchmas = document.getElementById("btn-fete-stitchmas");
+            const labelStitchmas = document.getElementById("label-fete-stitchmas");
 
             if (typeof CONFIG_EVENEMENTS !== "undefined") {
                 if (!CONFIG_EVENEMENTS.voieActuelleActive) {
@@ -79,12 +95,34 @@
                 } else {
                     labelSaisonnier.textContent = CONFIG_EVENEMENTS.nomEvenementSaisonnier;
                 }
+
+                if (CONFIG_EVENEMENTS.plaisirOffrirActive === false) {
+                    btnPlaisir.disabled = true;
+                    btnPlaisir.classList.add("inactif");
+                    btnPlaisir.removeAttribute("onclick");
+                    labelPlaisir.innerHTML = 'Le plaisir d\'offrir<small class="mention-a-venir">À venir</small>';
+                    localStorage.setItem("ddv-prog-plaisir-offrir", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+                } else if (CONFIG_EVENEMENTS.nomPlaisirOffrir) {
+                    labelPlaisir.textContent = CONFIG_EVENEMENTS.nomPlaisirOffrir;
+                }
+
+                if (CONFIG_EVENEMENTS.feteStitchmasActive === false) {
+                    btnStitchmas.disabled = true;
+                    btnStitchmas.classList.add("inactif");
+                    btnStitchmas.removeAttribute("onclick");
+                    labelStitchmas.innerHTML = 'Fête Stitchmas<small class="mention-a-venir">À venir</small>';
+                    localStorage.setItem("ddv-prog-fete-stitchmas", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+                } else if (CONFIG_EVENEMENTS.nomFeteStitchmas) {
+                    labelStitchmas.textContent = CONFIG_EVENEMENTS.nomFeteStitchmas;
+                }
             }
 
             const sources = [
                 JSON.parse(localStorage.getItem("ddv-prog-voie-actuelle")),
                 JSON.parse(localStorage.getItem("ddv-prog-astronome")),
-                JSON.parse(localStorage.getItem("ddv-prog-saisonnier"))
+                JSON.parse(localStorage.getItem("ddv-prog-saisonnier")),
+                JSON.parse(localStorage.getItem("ddv-prog-plaisir-offrir")),
+                JSON.parse(localStorage.getItem("ddv-prog-fete-stitchmas"))
             ];
 
             let totalCoches = 0;

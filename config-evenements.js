@@ -5,5 +5,10 @@ const CONFIG_EVENEMENTS = {
 
     // 2. Événements saisonniers
     evenementSaisonnierActive: true, // Mettre false quand aucun événement saisonnier n'est en cours
-    nomEvenementSaisonnier: "Festival volant d'Hiver"
+    nomEvenementSaisonnier: "Festival volant d'Hiver",
+        plaisirOffrirActive: true,
+    nomPlaisirOffrir: "Le plaisir d'offrir",
+
+    feteStitchmasActive: true,
+    nomFeteStitchmas: "Fête Stitchmas",
 };
