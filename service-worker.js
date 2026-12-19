@@ -1,4 +1,4 @@
-const CACHE_NAME = "ddv-by-lovah-v18";
+const CACHE_NAME = "ddv-by-lovah-v19";
 
 const FICHIERS = [
     "./",
@@ -58,7 +58,8 @@ const FICHIERS = [
 "./artisanat.html",
 "./vetements.html",
 "./vetements.css",
-"./plaisir-offrir.html"
+"./plaisir-offrir.html",
+"./fete-stitchmas.html"
 ];
 
 self.addEventListener("install", function (event) {

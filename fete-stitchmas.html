@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fête Stitchmas - DDV By Lovah</title>
+    <link rel="stylesheet" href="voie-etoiles.css">
+</head>
+
+<body>
+    <button class="retour-accueil" onclick="window.location.href='evenements.html'">←</button>
+
+    <main class="voie-container">
+
+        <section class="progression-voie" id="bloc-progression">
+            <div class="barre-progression">
+                <div class="progression" id="progression-saisonnier"></div>
+            </div>
+            <p class="pourcentage" id="pourcentage-saisonnier">0 % complété</p>
+        </section>
+
+        <div class="voie-filtres" id="bloc-filtres">
+            <button class="actif" onclick="filtrer('a-faire', this)">À faire</button>
+            <button onclick="filtrer('toutes', this)">Toutes les quêtes</button>
+            <button onclick="filtrer('astuces', this)">Conseils & Astuces</button>
+        </div>
+
+        <div id="liste-enigmes"></div>
+    </main>
+
+    <script src="config-evenements.js"></script>
+    <script>
+        const evenementActif = (typeof CONFIG_EVENEMENTS !== "undefined") ? CONFIG_EVENEMENTS.feteStitchmasActive !== false : true;
+        const cleSauvegarde = "ddv-fete-stitchmas-";
+
+        const enigmes = [
+            {
+                id: "st-quete-1",
+                titre: "Jour 1 : Le souhait d'avant Stitchmas",
+                indice: "Parlez à Stitch (onglet Quêtes > Durée limitée) pour lancer les préparatifs de Stitchmas et fabriquer la Boîte à souhaits.",
+                explication: "Étapes complètes de la quête :",
+                etapes: [
+                    "Éteignez l'arbre en feu dans la Forêt du Courage (près de la caverne d'Elsa) à l'aide de votre arrosoir.",
+                    "Parlez à Stitch, puis allez discuter avec Merlin pour recevoir des décorations.",
+                    "Entrez dans le Royaume de Vaiana et ramassez le petit palmier brillant orné d'un nœud le long du rivage.",
+                    "Retournez voir Stitch, posez le Sapin de Stitchmas sur la Plage Enchantée via le mode Meuble et interagissez avec pour le décorer.",
+                    "Fabriquez la Boîte à souhaits des fêtes à un établi (2 Bois tendre + 1 Marguerite rouge + 1 Marguerite blanche) et placez-la dans votre vallée."
+                ]
+            },
+                       {
+                id: "st-quete-2",
+                titre: "Jour 2 : Surprise de Stitchmas : Voir grand",
+                indice: "Parlez à Stitch (vœu de Vaiana pour Maui) pour recevoir un cadeau géant à installer sur la Plage Enchantée.",
+                explication: "Étapes complètes de la quête (prérequis : Maui débloqué) :",
+                etapes: [
+                    "Parlez à Stitch pour lancer la quête et récupérer la boîte cadeau géante.",
+                    "Invitez Maui à vous rejoindre sur la Plage Enchantée.",
+                    "Ouvrez le mode Meuble et posez la boîte cadeau géante sur la Plage Enchantée.",
+                    "Prenez une photo près du cadeau géant avec votre appareil photo pour fêter Stitchmas, puis parlez à Maui.",
+                    "Rendez-vous dans le Royaume de Vaiana (« Île mystérieuse »), ramassez la noix de coco géante sur l'île et apportez-la à Maui."
+                ]
+            },
+                        {
+                id: "st-quete-3",
+                titre: "Jour 3 : Surprise de Stitchmas : La prise parfaite",
+                indice: "Cette quête se débloque le 3e jour via la Boîte à souhaits des fêtes. Les étapes détaillées seront ajoutées dès qu'elles seront disponibles !",
+                explication: "Mise à jour à venir :",
+                etapes: [
+                    "Les étapes complètes de cette quête seront ajoutées ici au fur et à mesure de l'avancement de l'événement."
+                ]
+            },
+            {
+                id: "st-quete-4",
+                titre: "Jour 4 : Souhait de villageois #3 (À venir)",
+                indice: "Cette quête se débloque le 4e jour via la Boîte à souhaits des fêtes. Les étapes détaillées seront ajoutées dès qu'elles seront disponibles !",
+                explication: "Mise à jour à venir :",
+                etapes: [
+                    "Les étapes complètes de cette quête seront ajoutées ici au fur et à mesure de l'avancement de l'événement."
+                ]
+            },
+            {
+                id: "st-quete-5",
+                titre: "Jour 5 : Souhait de villageois #4 (À venir)",
+                indice: "Cette quête se débloque le 5e jour via la Boîte à souhaits des fêtes. Les étapes détaillées seront ajoutées dès qu'elles seront disponibles !",
+                explication: "Mise à jour à venir :",
+                etapes: [
+                    "Les étapes complètes de cette quête seront ajoutées ici au fur et à mesure de l'avancement de l'événement."
+                ]
+            },
+            {
+                id: "st-quete-6",
+                titre: "Jour 6 : Souhait de villageois #5 (À venir)",
+                indice: "Cette quête se débloque le 6e jour via la Boîte à souhaits des fêtes. Les étapes détaillées seront ajoutées dès qu'elles seront disponibles !",
+                explication: "Mise à jour à venir :",
+                etapes: [
+                    "Les étapes complètes de cette quête seront ajoutées ici au fur et à mesure de l'avancement de l'événement."
+                ]
+            },
+            {
+                id: "st-quete-7",
+                titre: "Jour 7 : Quête finale de la Fête Stitchmas (À venir)",
+                indice: "Cette quête se débloque le 7e jour pour clôturer l'événement. Les étapes détaillées seront ajoutées dès qu'elles seront disponibles !",
+                explication: "Mise à jour à venir :",
+                etapes: [
+                    "Les étapes complètes de cette quête seront ajoutées ici au fur et à mesure de l'avancement de l'événement."
+                ]
+            }
+
+        ];
+
+                const astuces = [
+            "Pour l'instant, uniquement les deux premières quêtes sont connues (l'événement venant de démarrer à raison d'une quête par jour). Les étapes détaillées des quêtes suivantes seront mises à jour régulièrement ici !",
+            "Tout ce dont vous avez besoin pour accomplir ces quêtes (matériaux d'artisanat, recettes, ingrédients et personnages) se trouve directement dans les guides de l'application en utilisant les filtres appropriés.",
+            "L'événement fonctionne à raison d'une seule quête par jour : une fois la Boîte à souhaits posée lors du Jour 1, revenez chaque jour pour exaucer un nouveau souhait.",
+            "L'ordre des quêtes « Surprise de Stitchmas » (Jours 2 à 6) est aléatoire et varie d'un joueur à l'autre.",
+            "Prérequis : Assurez-vous d'avoir débloqué Stitch, Merlin et Vaiana ainsi que la Plage Enchantée et la Forêt du Courage pour démarrer l'événement."
+        ];
+
+        const conteneur = document.getElementById("liste-enigmes");
+        const blocProgression = document.getElementById("bloc-progression");
+        const blocFiltres = document.getElementById("bloc-filtres");
+
+        if (!evenementActif) {
+            blocProgression.style.display = "none";
+            blocFiltres.style.display = "none";
+            conteneur.innerHTML = '<div class="message-vide">Cet événement n\'est pas actif pour le moment.</div>';
+            localStorage.setItem("ddv-prog-fete-stitchmas", JSON.stringify({ actif: false, coches: 0, total: 0 }));
+        } else {
+            let filtreActuel = "a-faire";
+
+            function mettreAJourProgression() {
+                const total = enigmes.length;
+                const coches = enigmes.filter(e => localStorage.getItem(cleSauvegarde + e.id) === "true").length;
+                const pourcent = total === 0 ? 0 : Math.round((coches / total) * 100);
+
+                document.getElementById("progression-saisonnier").style.width = pourcent + "%";
+                document.getElementById("pourcentage-saisonnier").textContent = pourcent + " % complété";
+
+                localStorage.setItem("ddv-prog-fete-stitchmas", JSON.stringify({ actif: true, coches: coches, total: total }));
+            }
+
+            window.basculerSolution = function(id, bouton) {
+                const bloc = document.getElementById("sol-" + id);
+                if (!bloc) return;
+                const ouvert = bloc.classList.toggle("ouvert");
+                bouton.textContent = ouvert ? "Masquer l'explication ▲" : "Voir la solution / explication ▼";
+            };
+
+            window.enregistrer = function(id, coche) {
+                localStorage.setItem(cleSauvegarde + id, coche);
+                mettreAJourProgression();
+                if (filtreActuel === "a-faire") {
+                    afficherEnigmes("a-faire");
+                } else {
+                    const fiche = document.getElementById("fiche-" + id);
+                    if (fiche) fiche.classList.toggle("cochee", coche);
+                }
+            };
+
+            function afficherEnigmes(filtre) {
+                filtreActuel = filtre;
+                conteneur.innerHTML = "";
+
+                if (filtre === "astuces") {
+                    astuces.forEach(texte => {
+                        const div = document.createElement("div");
+                        div.className = "astuce-fiche";
+                        div.textContent = texte;
+                        conteneur.appendChild(div);
+                    });
+                    return;
+                }
+
+                let liste = [];
+                if (filtre === "a-faire") {
+                    liste = enigmes.filter(e => localStorage.getItem(cleSauvegarde + e.id) !== "true");
+                } else {
+                    liste = enigmes;
+                }
+
+                if (liste.length === 0) {
+                    const msg = filtre === "a-faire"
+                        ? "Bravo ! Tu as terminé toutes les quêtes de la Fête Stitchmas !"
+                        : "Aucune quête enregistrée.";
+                    conteneur.innerHTML = '<div class="message-vide">' + msg + '</div>';
+                    return;
+                }
+
+                liste.forEach(item => {
+                    const estCoche = localStorage.getItem(cleSauvegarde + item.id) === "true";
+                    const fiche = document.createElement("div");
+                    fiche.id = "fiche-" + item.id;
+                    fiche.className = estCoche ? "enigme-fiche cochee" : "enigme-fiche";
+
+                    const htmlEtapes = (item.etapes && item.etapes.length > 0)
+                        ? '<ul>' + item.etapes.map(et => '<li>' + et + '</li>').join('') + '</ul>'
+                        : '';
+
+                    fiche.innerHTML = '<h3>' + item.titre + '</h3>' +
+                        (item.indice ? '<p class="enigme-indice">' + item.indice + '</p>' : '') +
+                        '<button type="button" class="btn-solution" onclick="basculerSolution(\'' + item.id + '\', this)">Voir la solution / explication ▼</button>' +
+                        '<div class="bloc-solution" id="sol-' + item.id + '">' +
+                            (item.explication ? '<div>' + item.explication + '</div>' : '') +
+                            htmlEtapes +
+                        '</div>' +
+                        '<div class="ligne-bas-enigme">' +
+                            '<label class="enigme-obtenu"><input type="checkbox" ' + (estCoche ? 'checked' : '') + ' onchange="enregistrer(\'' + item.id + '\', this.checked)"> Terminée</label>' +
+                        '</div>';
+                    conteneur.appendChild(fiche);
+                });
+
+                mettreAJourProgression();
+            }
+
+            window.filtrer = function(filtre, bouton) {
+                document.querySelectorAll(".voie-filtres button").forEach(b => b.classList.remove("actif"));
+                if (bouton) bouton.classList.add("actif");
+                afficherEnigmes(filtre);
+            };
+
+            mettreAJourProgression();
+            afficherEnigmes("a-faire");
+
+            const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+            const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+            if (!prefsActives.includes("progression")) {
+                blocProgression.style.display = "none";
+            }
+            if (!prefsActives.includes("filtres")) {
+                blocFiltres.style.display = "none";
+            }
+            if (!prefsActives.includes("descriptions")) {
+                const stylePrefs = document.createElement("style");
+                stylePrefs.textContent = ".enigme-indice { display: none !important; }";
+                document.head.appendChild(stylePrefs);
+            }
+            if (!prefsActives.includes("details")) {
+                const stylePrefsDetails = document.createElement("style");
+                stylePrefsDetails.textContent = ".btn-solution, .bloc-solution { display: none !important; }";
+                document.head.appendChild(stylePrefsDetails);
+            }
+        }
+    </script>
+    <script src="themes.js"></script>
+</body>
+</html>
