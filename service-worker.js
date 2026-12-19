@@ -55,7 +55,9 @@ const FICHIERS = [
 "./recettes.css",
 "./recettes.html",
 "./artisanat.css",
-"./artisanat.html"
+"./artisanat.html",
+"./vetements.html",
+"./vetements.css"
 ];
 
 self.addEventListener("install", function (event) {
