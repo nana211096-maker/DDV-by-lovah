@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meubles - DDV By Lovah</title>
+  <link rel="stylesheet" href="meubles.css">
+
+  <script async src="https://googlesyndication.com"
+     data-overlays="bottom"
+     crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <button class="retour-accueil" onclick="window.location.href='collections.html'"></button>
+
+  <main class="meubles-container">
+    <section class="progression-meubles">
+      <div class="barre-progression">
+        <div class="progression" id="progression-meubles"></div>
+      </div>
+
+      <p class="pourcentage" id="pourcentage-meubles">
+        0 % complété
+      </p>
+    </section>
+
+    <!-- Barre de recherche -->
+    <div class="meubles-recherche">
+      <input type="text" placeholder="Rechercher un meuble, une collection..." oninput="rechercherMeuble(this.value)">
+    </div>
+
+    <div class="meubles-filtres">
+      <!-- Statut -->
+      <button type="button" id="btn-tous" class="actif" onclick="basculerStatut('tous')">Tous</button>
+      <button type="button" id="btn-non-obtenus" onclick="basculerStatut('non-obtenus')">Non obtenus</button>
+      
+      <!-- Catégories de meubles DDV -->
+      <button type="button" data-categorie="Assises" onclick="basculerCategorie('Assises')">Assises</button>
+      <button type="button" data-categorie="Tables" onclick="basculerCategorie('Tables')">Tables</button>
+      <button type="button" data-categorie="Lits" onclick="basculerCategorie('Lits')">Lits</button>
+      <button type="button" data-categorie="Rangements" onclick="basculerCategorie('Rangements')">Rangements</button>
+      <button type="button" data-categorie="Éclairage" onclick="basculerCategorie('Éclairage')">Éclairage</button>
+      <button type="button" data-categorie="Décorations" onclick="basculerCategorie('Décorations')">Décorations</button>
+      <button type="button" data-categorie="Électronique" onclick="basculerCategorie('Électronique')">Électronique</button>
+      <button type="button" data-categorie="Cuisine" onclick="basculerCategorie('Cuisine')">Cuisine</button>
+      <button type="button" data-categorie="Salle de bain" onclick="basculerCategorie('Salle de bain')">Salle de bain</button>
+      <button type="button" data-categorie="Plantes" onclick="basculerCategorie('Plantes')">Plantes</button>
+      <button type="button" data-categorie="Arbres" onclick="basculerCategorie('Arbres')">Arbres</button>
+      <button type="button" data-categorie="Rochers" onclick="basculerCategorie('Rochers')">Rochers</button>
+      <button type="button" data-categorie="Chemins & Clôtures" onclick="basculerCategorie('Chemins & Clôtures')">Chemins & Clôtures</button>
+    </div>
+
+    <div id="liste-meubles"></div>
+  </main>
+
+  <script>
+    const meubles = [
+      {
+  nom: "Cor de coquille d'escargot",
+  categorie: "Décor",
+  collection: "1001 pattes",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Guirlandes lumineuses géantes",
+  categorie: "Luminaires",
+  collection: "1001 pattes",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Linaigrette",
+  categorie: "Décor, Plantes vertes",
+  collection: "1001 pattes",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Maison pour bestiole arbre en fleur",
+  categorie: "Décor",
+  collection: "1001 pattes",
+  obtention: "Voie des étoiles Éléments de la nature (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Trèfle géant",
+  categorie: "Décor, Plantes vertes",
+  collection: "1001 pattes",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Angle de tour de château de sable",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Fabrication après la quête niveau 4 de Jasmine",
+  dlc: null
+},
+{
+  nom: "Coussin rouge à pompons",
+  categorie: "Décor, Lits",
+  collection: "Aladdin",
+  obtention: "Aladdin niveau 2",
+  dlc: null
+},
+{
+  nom: "Divan élégant",
+  categorie: "Lits, Commodités",
+  collection: "Aladdin",
+  obtention: "Jasmine niveau 5",
+  dlc: null
+},
+{
+  nom: "Draperie violette déchirée",
+  categorie: "Non classé",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Fenêtre d'angle rouge",
+  categorie: "Fenêtres, Mur",
+  collection: "Aladdin",
+  obtention: "Aladdin niveau 8",
+  dlc: null
+},
+{
+  nom: "Fenêtre de stand en bois d'Agrabah",
+  categorie: "Huisseries, Fenêtres, Mur",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Fenêtre ouverte d'Agrabah",
+  categorie: "Huisseries, Fenêtres, Mur",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Fenêtres ornées en bois d'Agrabah",
+  categorie: "Huisseries, Fenêtres, Mur",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Jardinière de palmier",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Lustre doré",
+  categorie: "Luminaires",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Marbre bleu d'Agrabah",
+  categorie: "Sols",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Miroir d'Agrabah doré",
+  categorie: "Décor, Mur",
+  collection: "Aladdin",
+  obtention: "Récompense niveau 5 du compagnon Tapis volant",
+  dlc: null
+},
+{
+  nom: "Mur de château de sable",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Fabrication après la quête niveau 4 de Jasmine",
+  dlc: null
+},
+{
+  nom: "Mur de tour de château de sable",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Fabrication après la quête niveau 4 de Jasmine",
+  dlc: null
+},
+{
+  nom: "Papier peint arabesque d'Agrabah bleu",
+  categorie: "Papier peint",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Papier peint arabesque d'Agrabah doré",
+  categorie: "Papier peint",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Papier peint palais d'Agrabah",
+  categorie: "Papier peint",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Papier peint à motif de briques d'Agrabah",
+  categorie: "Papier peint",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Pile de tapis",
+  categorie: "Décor, Tapis",
+  collection: "Aladdin",
+  obtention: "Trouvé dans un coffre du royaume d'Aladdin",
+  dlc: null
+},
+{
+  nom: "Pilier et rideaux",
+  categorie: "Décor, Mur",
+  collection: "Aladdin",
+  obtention: "Jasmine niveau 8",
+  dlc: null
+},
+{
+  nom: "Porte de château de sable",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Fabrication après la quête niveau 4 de Jasmine",
+  dlc: null
+},
+{
+  nom: "Porte décorée bleue",
+  categorie: "Portes",
+  collection: "Aladdin",
+  obtention: "Jasmine niveau 2",
+  dlc: null
+},
+{
+  nom: "Porte à clé de voûte d'Agrabah",
+  categorie: "Portes",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Pouf du palais d'Agrabah",
+  categorie: "Sièges",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Stand de tapis du marché",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Stand en bois",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Station d'artisanat d'Agrabah",
+  categorie: "Essentiels",
+  collection: "Aladdin",
+  obtention: "Trouvé dans une quête cachée",
+  dlc: null
+},
+{
+  nom: "Table basse floraison du désert",
+  categorie: "Tables, Tapis",
+  collection: "Aladdin",
+  obtention: "Aladdin niveau 5",
+  dlc: null
+},
+{
+  nom: "Tapis orange d'Agrabah",
+  categorie: "Tapis",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Tapis rouge d'Agrabah",
+  categorie: "Tapis",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Tapis roulés",
+  categorie: "Décor, Tapis",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Tapis violet d'Agrabah",
+  categorie: "Tapis",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Tour de château de sable",
+  categorie: "Divers",
+  collection: "Aladdin",
+  obtention: "Fabrication après la quête niveau 4 de Jasmine",
+  dlc: null
+},
+{
+  nom: "Étagère en bois d'Agrabah",
+  categorie: "Huisseries, Fenêtres, Mur",
+  collection: "Aladdin",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Banc de table de toilette royale",
+  categorie: "Non classé",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Retraite à l'oasis (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Fontaine de la cour de Jasmine",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Lampe murale dorée",
+  categorie: "Luminaires, Mur",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Retraite à l'oasis (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Large mur d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Mur étroit d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Métier à tisser du marché d'Agrabah",
+  categorie: "Appareil",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Porte d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Porte en bois d'Agrabah",
+  categorie: "Portes",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Retraite à l'oasis (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Stand de bijoux du marché d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Stand de fruits du marché d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Stand de poterie du marché d'Agrabah",
+  categorie: "Décor, Divers",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Table de toilette royale",
+  categorie: "Tables, Commodités",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Retraite à l'oasis (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Tapis du marché d'Agrabah",
+  categorie: "Décor, Divers",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Tour d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Tour et double mur d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Tour et mur d'Agrabah",
+  categorie: "Décor",
+  collection: "Aladdin",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Lustre orné",
+  categorie: "Luminaires",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Retraite à l'oasis (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Papier peint à épines déchiré",
+  categorie: "Non classé",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Élégance envoûtante (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Tabouret de toilette royal",
+  categorie: "Sièges",
+  collection: "Aladdin",
+  obtention: "Voie des étoiles Retraite à l'oasis (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Arbre de cœur à roses blanches",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Arbre de cœur à roses rouges",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Carte de croquet noire",
+  categorie: "Décor, Art",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Carte de croquet rouge",
+  categorie: "Décor, Art",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Cartes à jouer géantes modulaires",
+  categorie: "Tapis",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Chaise à bascule lapin",
+  categorie: "Essentiels, Sièges",
+  collection: "Alice au pays des merveilles",
+  obtention: "Evénement Chaos de Cheshire",
+  dlc: null
+},
+{
+  nom: "Coiffeuse lapin",
+  categorie: "Essentiels, Tables, Commodités",
+  collection: "Alice au pays des merveilles",
+  obtention: "Evénement Chaos de Cheshire",
+  dlc: null
+},
+{
+  nom: "Départ de jeu de croquet",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Dés adorables",
+  categorie: "Tables",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Fauteuil rouge royal",
+  categorie: "Essentiels, Sièges",
+  collection: "Alice au pays des merveilles",
+  obtention: "Alice niveau 8",
+  dlc: null
+},
+{
+  nom: "Grand cupcake",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Trouvé dans un coffre du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Grande tasse bleue",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Quête de la clé cachée du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Grande tasse jaune",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Quête de la clé cachée du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Grande tasse rose",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Quête de la clé cachée du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Grande théière bleue",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Grenouille cymbale nénuphar",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Festival flottant du printemps",
+  dlc: null
+},
+{
+  nom: "Horloge clé rouge et noire",
+  categorie: "Décor, Divers, Mur",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Horloge inversée",
+  categorie: "Divers, Mur",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Horloge murale lapin",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Horloge murale rouge et or",
+  categorie: "Décor, Divers, Mur",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Horloge à pendule lapin",
+  categorie: "Décor, Art",
+  collection: "Alice au pays des merveilles",
+  obtention: "Evénement Chaos de Cheshire",
+  dlc: null
+},
+{
+  nom: "Lampe de bureau tasse",
+  categorie: "Décor, Luminaires",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Lampe et table de Chapelier",
+  categorie: "Décor, Luminaires",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Lit Pays des merveilles",
+  categorie: "Lits",
+  collection: "Alice au pays des merveilles",
+  obtention: "Alice niveau 2",
+  dlc: null
+},
+{
+  nom: "Lumières tasses",
+  categorie: "Décor, Luminaires, Décoration pour plafond",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Miroir déformant lapin",
+  categorie: "Décor, Art, Mur",
+  collection: "Alice au pays des merveilles",
+  obtention: "Evénement Chaos de Cheshire",
+  dlc: null
+},
+{
+  nom: "Nénuphar",
+  categorie: "Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Panneau de direction \"Mauvaise direction\"",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Panneau de direction \"Par ici\"",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Trouvé dans un coffre du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Panneau de direction \"Par ici\" (2)",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Panneau de direction Arrière",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Panneau de direction Bas",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Panneau de direction double",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Trouvé dans un coffre du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Panneau de direction Haut",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Papier peint Chat de Cheshire",
+  categorie: "Papier peint",
+  collection: "Alice au pays des merveilles",
+  obtention: "Chat de Cheshire niveau 5",
+  dlc: null
+},
+{
+  nom: "Papier peint à motifs de cœurs",
+  categorie: "Papier peint",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Placard absurde",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Chat de Cheshire niveau 8",
+  dlc: null
+},
+{
+  nom: "Placard surréaliste",
+  categorie: "Décor, Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Chat de Cheshire niveau 2",
+  dlc: null
+},
+{
+  nom: "Placards déformés",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Porte à la poignée de porte",
+  categorie: "Huisseries, Portes, Mur",
+  collection: "Alice au pays des merveilles",
+  obtention: "Alice niveau 5",
+  dlc: null
+},
+{
+  nom: "Sac à maillets de croquet",
+  categorie: "Décor, Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Coffre du royaume d'Alice ou Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Sentier vivant de Mome Raths",
+  categorie: "Non classé",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Table de goûter d'Alice",
+  categorie: "Tables",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Tablettes murales pour chat roses",
+  categorie: "Décor, Mur",
+  collection: "Alice au pays des merveilles",
+  obtention: "Récompense niveau 5 du compagnon Dinah",
+  dlc: null
+},
+{
+  nom: "Théière bleue mémorable",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Théière ronde brillante",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Magasin de Picsou",
+  dlc: null
+},
+{
+  nom: "Tour de la Reine",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Trouvé dans un coffre du royaume d'Alice",
+  dlc: null
+},
+{
+  nom: "Arbre de pique à roses blanches",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Divan de Chapelier",
+  categorie: "Sièges, Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Fleur de chambre forte primaire",
+  categorie: "Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Éléments de la nature (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Fleurs de souci basses",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Fleurs sifflets géantes",
+  categorie: "Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Fontaine de dînette",
+  categorie: "Décor",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Lampe de Chapelier",
+  categorie: "Luminaires, Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Maison de compagnon de Dinah",
+  categorie: "Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Mangeoire à oiseaux tasse",
+  categorie: "Essentiels, Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Table basse de Chapelier",
+  categorie: "Tables",
+  collection: "Alice au pays des merveilles",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Tapis de Chapelier",
+  categorie: "Tapis, Divers",
+  collection: "Alice au pays des merveilles",
+  obtention: "Boutique Premium",
+  dlc: null
+},
+{
+  nom: "Arbre de pique à roses rouges",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Cœurs d'Arlequin",
+  categorie: "Sols",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Fleurs trompettes géantes",
+  categorie: "Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Jonquille géante",
+  categorie: "Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Papier peint imprimé rose",
+  categorie: "Papier peint",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Pensée chantante",
+  categorie: "Décor, Plantes vertes",
+  collection: "Alice au pays des merveilles",
+  obtention: "Voie des étoiles Jardin fantaisiste (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Buisson de nénuphars en pot",
+  categorie: "Plantes vertes",
+  collection: "Civilisation ancienne",
+  obtention: "Fabrication",
+  dlc: null
+},
+{
+  nom: "Topiaire Bambi",
+  categorie: "Décor",
+  collection: "Bambi",
+  obtention: "Voie des étoiles Éléments de la nature (ou boutique premium)",
+  dlc: null
+},
+{
+  nom: "Topiaire Panpan",
+  categorie: "Décor",
+  collection: "Bambi",
+  obtention: "Voie des étoiles Éléments de la nature (ou boutique premium)",
+  dlc: null
+},
+    ];
+
+    const liste = document.getElementById("liste-meubles");
+
+    // État des filtres cumulatifs
+    let filtreStatut = "tous";
+    let filtreCategorie = null;
+    let filtreRecherche = "";
+
+    // 1. Récupère les DLC cochés dans dlc.html
+    const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
+
+    // 2. Garde uniquement les meubles du jeu de base + ceux des DLC cochés
+    function getMeublesDisponibles() {
+      return meubles.filter(item => !item.dlc || dlcsActifs.includes(item.dlc));
+    }
+
+    // 3. Met à jour la barre de progression en haut
+    function mettreAJourProgression() {
+      const disponibles = getMeublesDisponibles();
+      const total = disponibles.length;
+      let obtenus = 0;
+
+      disponibles.forEach(item => {
+        const indexReel = meubles.indexOf(item);
+        if (localStorage.getItem("ddv-meuble-" + indexReel) === "true") {
+          obtenus++;
+        }
+      });
+
+      const pourcentage = total === 0 ? 0 : Math.round((obtenus / total) * 100);
+      const barre = document.getElementById("progression-meubles");
+      const texte = document.getElementById("pourcentage-meubles");
+
+      if (barre) barre.style.width = pourcentage + "%";
+      if (texte) texte.textContent = pourcentage + " % complété (" + obtenus + "/" + total + ")";
+    }
+
+    function mettreAJourBoutonsFiltres() {
+      document.getElementById("btn-tous").classList.toggle("actif", filtreStatut === "tous");
+      document.getElementById("btn-non-obtenus").classList.toggle("actif", filtreStatut === "non-obtenus");
+
+      document.querySelectorAll("[data-categorie]").forEach(btn => {
+        btn.classList.toggle("actif", btn.getAttribute("data-categorie") === filtreCategorie);
+      });
+    }
+
+    function afficherMeubles() {
+      liste.innerHTML = "";
+      const disponibles = getMeublesDisponibles();
+
+      disponibles.forEach(item => {
+        const index = meubles.indexOf(item);
+        const obtenu = localStorage.getItem("ddv-meuble-" + index) === "true";
+
+        if (filtreStatut === "non-obtenus" && obtenu) return;
+        if (filtreCategorie !== null && item.categorie !== filtreCategorie) return;
+        if (filtreRecherche !== "") {
+          const correspondNom = item.nom.toLowerCase().includes(filtreRecherche);
+          const correspondCol = item.collection.toLowerCase().includes(filtreRecherche);
+          const correspondObt = item.obtention.toLowerCase().includes(filtreRecherche);
+          if (!correspondNom && !correspondCol && !correspondObt) return;
+        }
+
+        const fiche = document.createElement("div");
+        fiche.className = "meuble-fiche";
+        fiche.innerHTML =
+          '<div class="meuble-infos">' +
+            '<div class="meuble-entete">' +
+              '<h3>' + item.nom + '</h3>' +
+            '</div>' +
+            '<p><strong>Catégorie :</strong> ' + item.categorie + '</p>' +
+            '<p><strong>Collection :</strong> ' + item.collection + '</p>' +
+            '<p><strong>Obtention :</strong> ' + item.obtention + '</p>' +
+            '<div class="ligne-actions">' +
+              '<label class="meuble-obtenu">' +
+                '<input type="checkbox" ' + (obtenu ? 'checked' : '') + ' onchange="enregistrer(' + index + ', this.checked)">' +
+                'Obtenu' +
+              '</label>' +
+            '</div>' +
+          '</div>';
+
+        liste.appendChild(fiche);
+      });
+
+      mettreAJourProgression();
+    }
+
+    function basculerStatut(statut) {
+      filtreStatut = statut;
+      mettreAJourBoutonsFiltres();
+      afficherMeubles();
+    }
+
+    function basculerCategorie(categorie) {
+      filtreCategorie = (filtreCategorie === categorie) ? null : categorie;
+      mettreAJourBoutonsFiltres();
+      afficherMeubles();
+    }
+
+    function rechercherMeuble(valeur) {
+      filtreRecherche = valeur.trim().toLowerCase();
+      afficherMeubles();
+    }
+
+    function enregistrer(index, coche) {
+      localStorage.setItem("ddv-meuble-" + index, coche);
+      mettreAJourProgression();
+    }
+
+    afficherMeubles();
+
+    // Application des préférences d'affichage (preferences.html)
+    const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+    const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+
+    if (!prefsActives.includes("progression")) {
+      const sectionProg = document.querySelector(".progression-meubles");
+      if (sectionProg) sectionProg.style.display = "none";
+    }
+
+    if (!prefsActives.includes("filtres")) {
+      const barreFiltres = document.querySelector(".meubles-filtres");
+      if (barreFiltres) barreFiltres.style.display = "none";
+    }
+
+    const stylePrefs = document.createElement("style");
+    let reglesCSS = "";
+
+    if (!prefsActives.includes("descriptions")) {
+      reglesCSS += ".meuble-infos p { display: none !important; }\n";
+    }
+
+    stylePrefs.textContent = reglesCSS;
+    document.head.appendChild(stylePrefs);
+  </script>
+
+  <div class="signature-lovah"></div>
+  <script src="themes.js"></script>
+</body>
+</html>
