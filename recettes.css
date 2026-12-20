@@ -249,4 +249,14 @@ body::before {
     .recette-infos p {
         font-size: 11px !important;
     }
+
+    body {
+  padding-bottom: 80px;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 80px;
+}
 }

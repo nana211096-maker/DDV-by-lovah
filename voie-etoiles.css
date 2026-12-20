@@ -377,3 +377,13 @@ body::before {
     color: #594452;
     line-height: 1.45;
 }
+
+body {
+  padding-bottom: 80px;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 80px;
+}

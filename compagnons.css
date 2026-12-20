@@ -320,3 +320,13 @@ body::before {
   margin: 3px 0 !important;
   font-size: 12px !important;
 }
+
+body {
+  padding-bottom: 80px;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 80px;
+}

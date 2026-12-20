@@ -1884,3 +1884,18 @@ body.page-evenements .categories-evenements .categorie-evenement {
   background-color: #ffffff;
   transform: scale(1.02);
 }
+
+body {
+  padding-bottom: 80px;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 80px;
+}
+
+.signature-lovah {
+  margin-bottom: 80px !important;
+  bottom: 80px !important;
+}

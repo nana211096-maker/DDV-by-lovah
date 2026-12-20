@@ -284,4 +284,14 @@ body::before {
   .signature-lovah {
     margin: 25px -8px 0 -8px;
   }
+
+  body {
+  padding-bottom: 80px;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 80px;
+}
 }

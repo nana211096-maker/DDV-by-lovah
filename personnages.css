@@ -386,4 +386,13 @@ body::before {
     font-size: 11px;
   }
 
+  body {
+  padding-bottom: 80px;
+}
+
+main::after {
+  content: "";
+  display: block;
+  height: 80px;
+}
 }
