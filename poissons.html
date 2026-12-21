@@ -28,6 +28,7 @@
                 <div class="poissons-filtres">
             <button onclick="filtrer('tous')">Tous</button>
             <button onclick="filtrer('non-obtenus')">Non obtenus</button>
+            <button onclick="filtrer('fruit-de-mer')">Fruit de mer</button>
             <button onclick="filtrer('hors-cercle')">Hors cercle</button>
             <button onclick="filtrer('blanc')">Cercle blanc</button>
             <button onclick="filtrer('bleu')">Cercle bleu</button>
@@ -109,7 +110,7 @@
                 nom: "Calamar",
                 image: "images/calamar.png",
                 biome: "Bayou de la Confiance, Terres Oubliées, Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
-                cercle: "Bleu",
+                cercle: "Bleu (Fruit de mer)",
                 couleurCercle: "bleu",
                 prix: 500,
                 energie: 1000
@@ -145,7 +146,7 @@
                 nom: "Crabe",
                 image: "images/crabe.png",
                 biome: "Hauteurs Glacées, Ranch de Florespérance, Highlands du Ranch, Combe du fouilleur, Sommet argenté, Voie des souhaits",
-                cercle: "Bleu, Blanc",
+                cercle: "Bleu, Blanc (Fruit de mer)",
                 couleurCercle: "bleu",
                 prix: 600,
                 energie: 1200
@@ -154,7 +155,7 @@
                 nom: "Crevette",
                 image: "images/crevette.png",
                 biome: "Plage Enchantée",
-                cercle: "Bleu, Blanc",
+                cercle: "Bleu, Blanc (Fruit de mer)",
                 couleurCercle: "bleu",
                 prix: 300,
                 energie: 750
@@ -217,10 +218,19 @@
                 nom: "Homard",
                 image: "images/homard.png",
                 biome: "Bayou de la Confiance",
-                cercle: "Orange",
+                cercle: "Orange (Fruit de mer)",
                 couleurCercle: "orange",
                 prix: 950,
                 energie: 1600
+            },
+            {
+                nom: "Huître",
+                image: "images/huitre.png",
+                biome: "Plage Enchantée (cueillette)",
+                cercle: "Fruit de mer",
+                couleurCercle: "",
+                prix: 250,
+                energie: 250
             },
             {
                 nom: "Morue",
@@ -230,6 +240,24 @@
                 couleurCercle: "blanc",
                 prix: 35,
                 energie: 150
+            },
+            {
+                nom: "Palourde",
+                image: "images/palourde.png",
+                biome: "Plage Enchantée (cueillette)",
+                cercle: "Fruit de mer",
+                couleurCercle: "",
+                prix: 45,
+                energie: 120
+            },
+             {
+                nom: "Pétoncle",
+                image: "images/petoncle.png",
+                biome: "Plage Enchantée (cueillette)",
+                cercle: "Fruit de mer",
+                couleurCercle: "",
+                prix: 50,
+                energie: 125
             },
                         {
                 nom: "Perche",
@@ -354,7 +382,7 @@
                 nom: "Crevette prismatique",
                 image: "images/crevette-prismatique.png",
                 biome: "Le Bosquet",
-                cercle: "Orange",
+                cercle: "Orange (Fruit de mer)",
                 couleurCercle: "orange",
                 prix: 1100,
                 energie: 1600,
@@ -364,7 +392,7 @@
                 nom: "Escargot de mer",
                 image: "images/escargot-de-mer.png",
                 biome: "Les Quais, Le Belvédère",
-                cercle: "Bleu",
+                cercle: "Bleu (Fruit de mer)",
                 couleurCercle: "bleu",
                 prix: 250,
                 energie: 800,
@@ -394,7 +422,7 @@
                 nom: "Pieuvre",
                 image: "images/pieuvre.png",
                 biome: "Les Quais, Le Belvédère",
-                cercle: "Blanc, Bleu",
+                cercle: "Blanc, Bleu (Fruit de mer)",
                 couleurCercle: "blanc",
                 prix: 290,
                 energie: 700,
@@ -494,7 +522,7 @@
                 nom: "Étoile de mer bleue brillante",
                 image: "images/etoile-de-mer-bleue-brillante.png",
                 biome: "L'Oasis",
-                cercle: "Orange",
+                cercle: "Orange (Fruit de mer)",
                 couleurCercle: "orange",
                 prix: 875,
                 energie: 1650,
@@ -544,7 +572,7 @@
                 nom: "Escargot mètre ruban",
                 image: "images/escargot-metre-ruban.png",
                 biome: "Rivière du podium, Parcs du cachemire, Marécage de la mode, Plateau Haute Couture",
-                cercle: "Blanc",
+                cercle: "Blanc (Fruit de mer)",
                 couleurCercle: "blanc",
                 prix: 100,
                 energie: 400,
@@ -610,16 +638,16 @@
                 energie: 0,
                 dlc: "wishblossom-ranch"
             },
-                        {
-                nom: "Bernard-l'hermite à chapeau de sorcier",
-                image: "images/bernard-l-hermite-a-chapeau-de-sorcier.png",
-                biome: "Reliure",
-                cercle: "Orange",
-                couleurCercle: "orange",
-                prix: 800,
-                energie: 1500,
-                dlc: "storybook-vale"
-            },
+                 {
+    nom: "Bernard-l'hermite à chapeau de sorcier",
+    image: "images/bernard-l-hermite-a-chapeau-de-sorcier.png",
+    biome: "Reliure",
+    cercle: "Orange (Fruit de mer)", 
+    couleurCercle: "orange",         
+    prix: 800,
+    energie: 1500,
+    dlc: "storybook-vale"
+},
             {
                 nom: "Carpe koï",
                 image: "images/carpe-koi.png",
@@ -631,10 +659,20 @@
                 dlc: "storybook-vale"
             },
             {
+                nom: "Escargot trompette",
+                image: "images/escargot-trompette.png",
+                biome: "Reliure (cueillette)",
+                cercle: "Fruit de mer",
+                couleurCercle: "",
+                prix: 60,
+                energie: 135,
+                dlc: "storybook-vale"
+            },
+            {
                 nom: "Hippocampe",
                 image: "images/hippocampe.png",
                 biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
-                cercle: "Bleu",
+                cercle: "Bleu (Fruit de mer)",
                 couleurCercle: "bleu",
                 prix: 150,
                 energie: 500,
@@ -664,7 +702,7 @@
                 nom: "Moule",
                 image: "images/moule.png",
                 biome: "Champs Élysées, Plaines ardentes, Ombre de la statue, Mont Olympe",
-                cercle: "Hors cercle (Cueillette)",
+                cercle: "Hors cercle (Cueillette) (Fruit de mer)",
                 couleurCercle: "",
                 prix: 75,
                 energie: 150,
@@ -694,7 +732,7 @@
                 nom: "Escargot gland",
                 image: "images/escargot-gland.png",
                 biome: "Bois de Lumiel",
-                cercle: "Blanc, Bleu",
+                cercle: "Blanc, Bleu (Fruit de mer)",
                 couleurCercle: "blanc",
                 prix: 75,
                 energie: 300,
@@ -894,6 +932,8 @@
 
                 if (filtre === "non-obtenus") {
                     if (obtenu) return;
+                    } else if (filtre === "fruit-de-mer") {
+                    if (!texteCercle.includes("fruit de mer")) return;
                 } else if (filtre === "hors-cercle") {
                     if (!texteCercle.includes("hors") && poisson.couleurCercle !== "") return;
                 } else if (filtre === "blanc") {
