@@ -32,11 +32,12 @@
       </div>
     </section>
 
-        <!-- BARRE DE FILTRES -->
+    <!-- BARRE DE FILTRES -->
     <div class="personnages-filtres">
       <button class="actif" onclick="filtrer('tous', this)">Tous</button>
       <button onclick="filtrer('non-obtenus', this)">Non obtenus</button>
       <button onclick="filtrer('a-faire', this)">À faire aujourd'hui</button>
+      <button onclick="filtrer('liste-cadeaux', this)">Liste cadeaux</button>
       <button onclick="filtrer('a-monter', this)">À monter (&lt; Niv. 10)</button>
       <button onclick="filtrer('Jardinage', this)">Jardinage</button>
       <button onclick="filtrer('Extraction', this)">Extraction</button>
@@ -46,7 +47,6 @@
       <button data-dlc="rift-in-time" onclick="filtrer('Courbure temporelle', this)">Courbure temporelle</button>
       <button data-dlc="storybook-vale" onclick="filtrer('Attrape-filets', this)">Attrape-filets</button>
     </div>
-
 
     <div id="liste-personnages"></div>
   </main>
@@ -642,7 +642,7 @@
     const liste = document.getElementById("liste-personnages");
     let filtreActuel = "tous";
 
-    // 1. Récupère les DLC cochés dans dlc.html
+    // 1. Récupère les DLC cochés dans les paramètres
     const dlcsActifs = JSON.parse(localStorage.getItem("ddv-dlcs")) || [];
 
     // 2. Cache automatiquement les boutons de filtres des DLC non cochés
@@ -658,7 +658,7 @@
       return personnages.filter(p => !p.dlc || dlcsActifs.includes(p.dlc));
     }
 
-    // 4. Réinitialisation automatique à minuit des actions quotidiennes
+    // 4. Réinitialisation automatique à minuit (actions quotidiennes, textes cadeaux et liste cadeaux)
     function getDateLocaleAujourdhui() {
       const maintenant = new Date();
       const annee = maintenant.getFullYear();
@@ -676,7 +676,10 @@
           if (
             cle.startsWith("ddv-perso-disc-") ||
             cle.startsWith("ddv-perso-resto-") ||
-            cle.startsWith("ddv-perso-cadeau-")
+            cle.startsWith("ddv-perso-numis-") ||
+            cle.startsWith("ddv-perso-cadeau-") ||
+            cle.startsWith("ddv-perso-cadeau-texte-") ||
+            cle.startsWith("ddv-perso-cadeau-inv-")
           ) {
             localStorage.removeItem(cle);
           }
@@ -730,12 +733,62 @@
       if (texteNiveaux) texteNiveaux.textContent = `${pourcentageNiveaux} % amitié (Niv. 10)`;
     }
 
-    // 6. Affichage des cartes personnages
-         function afficherPersonnages(categorie = "tous") {
+    // 6. Affichage des cartes personnages ou de la liste cadeaux
+    function afficherPersonnages(categorie = "tous") {
       verifierNouveauJour();
       liste.innerHTML = "";
       const disponibles = getPersonnagesDisponibles();
+      const aRiftInTime = dlcsActifs.includes("rift-in-time");
 
+      // VUE SPÉCIALE : LISTE CADEAUX (INVENTAIRE)
+      if (categorie === "liste-cadeaux") {
+        let auMoinsUnCadeau = false;
+
+        disponibles.forEach(function(perso) {
+          const index = personnages.indexOf(perso);
+          const obtenu = localStorage.getItem("ddv-perso-obtenu-" + index) === "true";
+          const niveau = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
+
+          if (!obtenu || niveau >= 10) return;
+
+          let itemsCadeauxHTML = "";
+          [1, 2, 3].forEach(function(num) {
+            const texte = (localStorage.getItem("ddv-perso-cadeau-texte-" + index + "-" + num) || "").trim();
+            if (texte !== "") {
+              const dansInventaire = localStorage.getItem("ddv-perso-cadeau-inv-" + index + "-" + num) === "true";
+              const dejaDonne = localStorage.getItem("ddv-perso-cadeau-" + index + "-" + num) === "true";
+
+              itemsCadeauxHTML +=
+                '<label class="item-inventaire ' + (dansInventaire ? 'en-poche' : '') + '">' +
+                  '<input type="checkbox" ' + (dansInventaire ? 'checked' : '') + ' onchange="sauvegarderInventaireCadeau(' + index + ', ' + num + ', this)">' +
+                  '<span class="texte-inventaire">' + texte + (dejaDonne ? ' <em>(déjà offert)</em>' : '') + '</span>' +
+                '</label>';
+            }
+          });
+
+          if (itemsCadeauxHTML !== "") {
+            auMoinsUnCadeau = true;
+            const carteListe = document.createElement("div");
+            carteListe.className = "carte-liste-cadeaux";
+            carteListe.innerHTML =
+              '<div class="liste-perso-entete">' +
+                '<img src="' + perso.image + '" alt="' + perso.nom + '" class="mini-photo-perso">' +
+                '<h4>' + perso.nom + '</h4>' +
+              '</div>' +
+              '<div class="liste-items-cadeaux">' + itemsCadeauxHTML + '</div>';
+            liste.appendChild(carteListe);
+          }
+        });
+
+        if (!auMoinsUnCadeau) {
+          liste.innerHTML = '<p class="message-liste-vide">Aucun cadeau noté pour aujourd\'hui.</p>';
+        }
+
+        mettreAJourProgression();
+        return;
+      }
+
+            // VUE CLASSIQUE : FICHES PERSONNAGES
       disponibles.forEach(function(perso) {
         const index = personnages.indexOf(perso);
         const obtenu = localStorage.getItem("ddv-perso-obtenu-" + index) === "true";
@@ -746,24 +799,48 @@
 
         const discCoche = localStorage.getItem("ddv-perso-disc-" + index) === "true";
         const restoCoche = localStorage.getItem("ddv-perso-resto-" + index) === "true";
+        const numisCoche = localStorage.getItem("ddv-perso-numis-" + index) === "true";
         const c1 = localStorage.getItem("ddv-perso-cadeau-" + index + "-1") === "true";
         const c2 = localStorage.getItem("ddv-perso-cadeau-" + index + "-2") === "true";
         const c3 = localStorage.getItem("ddv-perso-cadeau-" + index + "-3") === "true";
-        const toutFaitAujourdHui = discCoche && restoCoche && c1 && c2 && c3;
+        const toutFaitAujourdHui = discCoche && restoCoche && c1 && c2 && c3 && (!aRiftInTime || numisCoche);
 
         if (categorie === "a-faire" && (!obtenu || niveau >= 10 || toutFaitAujourdHui)) return;
 
         const metierActuel = localStorage.getItem("ddv-perso-metier-" + index) || "";
-        if (!["tous", "non-obtenus", "a-monter", "a-faire"].includes(categorie) && metierActuel !== categorie) return;
+        if (!["tous", "non-obtenus", "a-monter", "a-faire", "liste-cadeaux"].includes(categorie) && metierActuel !== categorie) return;
 
         let blocQuotidienHTML = "";
         if (obtenu && niveau < 10) {
           let cadeauxHTML = "";
           [1, 2, 3].forEach(function(num) {
             const cadeauCoche = localStorage.getItem("ddv-perso-cadeau-" + index + "-" + num) === "true";
-            cadeauxHTML += '<label class="case-cadeau"><input type="checkbox" ' + (cadeauCoche ? "checked" : "") + ' onchange="sauvegarderCadeau(' + index + ', ' + num + ', this.checked)"><span>' + num + '</span></label>';
+            const cadeauTexte = localStorage.getItem("ddv-perso-cadeau-texte-" + index + "-" + num) || "";
+            const texteSecurise = cadeauTexte.replace(/"/g, "&quot;");
+
+            cadeauxHTML +=
+              '<div class="ligne-cadeau">' +
+                '<label class="case-cadeau"><input type="checkbox" ' + (cadeauCoche ? "checked" : "") + ' onchange="sauvegarderCadeau(' + index + ', ' + num + ', this.checked)"><span>' + num + '</span></label>' +
+                '<input type="text" class="input-cadeau" placeholder="Cadeau ' + num + '..." value="' + texteSecurise + '" oninput="sauvegarderTexteCadeau(' + index + ', ' + num + ', this.value)">' +
+              '</div>';
           });
-          blocQuotidienHTML = '<div class="bloc-quotidien"><div class="quotidien-ligne"><label class="case-action"><input type="checkbox" ' + (discCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'disc\', ' + index + ', this.checked)"> Discussion</label><label class="case-action"><input type="checkbox" ' + (restoCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'resto\', ' + index + ', this.checked)"> Restaurant</label></div><div class="bloc-cadeaux"><span class="titre-cadeaux">Cadeaux :</span>' + cadeauxHTML + '</div></div>';
+
+          const numisHTML = aRiftInTime
+            ? '<label class="case-action"><input type="checkbox" ' + (numisCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'numis\', ' + index + ', this.checked)"> Numismagie</label>'
+            : '';
+
+          blocQuotidienHTML =
+            '<div class="bloc-quotidien">' +
+              '<div class="quotidien-ligne">' +
+                '<label class="case-action"><input type="checkbox" ' + (discCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'disc\', ' + index + ', this.checked)"> Discussion</label>' +
+                '<label class="case-action"><input type="checkbox" ' + (restoCoche ? "checked" : "") + ' onchange="sauvegarderAction(\'resto\', ' + index + ', this.checked)"> Restaurant</label>' +
+                numisHTML +
+              '</div>' +
+              '<div class="bloc-cadeaux">' +
+                '<span class="titre-cadeaux">Cadeaux :</span>' +
+                cadeauxHTML +
+              '</div>' +
+            '</div>';
         }
 
         let metierHTML = "";
@@ -782,7 +859,24 @@
 
         const fiche = document.createElement("div");
         fiche.className = "personnage-fiche";
-        fiche.innerHTML = '<div class="personnage-gauche"><div class="personnage-image"><img src="' + perso.image + '" alt="' + perso.nom + '" class="photo-personnage"></div><label class="personnage-obtenu"><input type="checkbox" ' + (obtenu ? "checked" : "") + ' onchange="enregistrerObtenu(' + index + ', this.checked)"> Obtenu</label><div class="niveau-controle"><button type="button" onclick="changerNiveau(' + index + ', -1)">-</button><span class="niveau-valeur">Niv. ' + niveau + '</span><button type="button" onclick="changerNiveau(' + index + ', 1)">+</button></div></div><div class="personnage-infos"><h3>' + perso.nom + '</h3><p><strong>Obtention :</strong> ' + perso.obtention + '</p>' + (perso.restaurant ? '<p><strong>Restaurant :</strong> ' + perso.restaurant + '</p>' : '') + (perso.picsou ? '<p><strong>Magasin Picsou :</strong> ' + perso.picsou + '</p>' : '') + metierHTML + blocQuotidienHTML + '</div>';
+        fiche.innerHTML =
+          '<div class="personnage-gauche">' +
+            '<div class="personnage-image"><img src="' + perso.image + '" alt="' + perso.nom + '" class="photo-personnage"></div>' +
+            '<label class="personnage-obtenu"><input type="checkbox" ' + (obtenu ? "checked" : "") + ' onchange="enregistrerObtenu(' + index + ', this.checked)"> Obtenu</label>' +
+            '<div class="niveau-controle">' +
+              '<button type="button" onclick="changerNiveau(' + index + ', -1)">-</button>' +
+              '<span class="niveau-valeur">Niv. ' + niveau + '</span>' +
+              '<button type="button" onclick="changerNiveau(' + index + ', 1)">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="personnage-infos">' +
+            '<h3>' + perso.nom + '</h3>' +
+            '<p><strong>Obtention :</strong> ' + perso.obtention + '</p>' +
+            (perso.restaurant ? '<p><strong>Restaurant :</strong> ' + perso.restaurant + '</p>' : '') +
+            (perso.picsou ? '<p><strong>Magasin Picsou :</strong> ' + perso.picsou + '</p>' : '') +
+            metierHTML +
+            blocQuotidienHTML +
+          '</div>';
 
         liste.appendChild(fiche);
       });
@@ -790,9 +884,6 @@
       mettreAJourProgression();
     }
 
-
-
-    
     function enregistrerObtenu(index, coche) {
       localStorage.setItem("ddv-perso-obtenu-" + index, coche);
       const niveauActuel = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
@@ -803,18 +894,20 @@
       }
       afficherPersonnages(filtreActuel);
     }
-function changerNiveau(index, delta) {
-let niveau = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
-niveau = Math.max(0, Math.min(10, niveau + delta));
-localStorage.setItem("ddv-perso-niveau-" + index, niveau);
-if (niveau > 0) {
-localStorage.setItem("ddv-perso-obtenu-" + index, "true");
-} else {
-localStorage.setItem("ddv-perso-obtenu-" + index, "false");
-}
-afficherPersonnages(filtreActuel);
-}
-       function sauvegarderAction(type, index, coche) {
+
+    function changerNiveau(index, delta) {
+      let niveau = parseInt(localStorage.getItem("ddv-perso-niveau-" + index) || "0", 10);
+      niveau = Math.max(0, Math.min(10, niveau + delta));
+      localStorage.setItem("ddv-perso-niveau-" + index, niveau);
+      if (niveau > 0) {
+        localStorage.setItem("ddv-perso-obtenu-" + index, "true");
+      } else {
+        localStorage.setItem("ddv-perso-obtenu-" + index, "false");
+      }
+      afficherPersonnages(filtreActuel);
+    }
+
+    function sauvegarderAction(type, index, coche) {
       verifierNouveauJour();
       localStorage.setItem("ddv-perso-" + type + "-" + index, coche);
       if (filtreActuel === "a-faire") afficherPersonnages(filtreActuel);
@@ -826,48 +919,62 @@ afficherPersonnages(filtreActuel);
       if (filtreActuel === "a-faire") afficherPersonnages(filtreActuel);
     }
 
+    function sauvegarderTexteCadeau(index, num, texte) {
+      verifierNouveauJour();
+      localStorage.setItem("ddv-perso-cadeau-texte-" + index + "-" + num, texte);
+    }
+
+    function sauvegarderInventaireCadeau(index, num, checkbox) {
+      verifierNouveauJour();
+      localStorage.setItem("ddv-perso-cadeau-inv-" + index + "-" + num, checkbox.checked);
+      const label = checkbox.closest(".item-inventaire");
+      if (label) {
+        label.classList.toggle("en-poche", checkbox.checked);
+      }
+    }
+
     function sauvegarderMetier(index, metier) {
       localStorage.setItem("ddv-perso-metier-" + index, metier);
-      if (!["tous", "non-obtenus", "a-monter", "a-faire"].includes(filtreActuel)) {
+      if (!["tous", "non-obtenus", "a-monter", "a-faire", "liste-cadeaux"].includes(filtreActuel)) {
         afficherPersonnages(filtreActuel);
       }
     }
 
+    function filtrer(categorie, boutonClique) {
+      filtreActuel = categorie;
+      document.querySelectorAll(".personnages-filtres button").forEach(btn => btn.classList.remove("actif"));
+      if (boutonClique) boutonClique.classList.add("actif");
+      afficherPersonnages(categorie);
+    }
 
+    verifierNouveauJour();
+    afficherPersonnages();
 
-function filtrer(categorie, boutonClique) {
-filtreActuel = categorie;
-document.querySelectorAll(".personnages-filtres button").forEach(btn => btn.classList.remove("actif"));
-if (boutonClique) boutonClique.classList.add("actif");
-afficherPersonnages(categorie);
-}
-verifierNouveauJour();
-afficherPersonnages();
-// Application des préférences d'affichage (preferences.html)
-const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
-const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
-if (!prefsActives.includes("progression")) {
-const sectionProg = document.querySelector(".progression-personnages");
-if (sectionProg) sectionProg.style.display = "none";
-}
-if (!prefsActives.includes("filtres")) {
-const barreFiltres = document.querySelector(".personnages-filtres");
-if (barreFiltres) barreFiltres.style.display = "none";
-}
-const stylePrefs = document.createElement("style");
-let reglesCSS = "";
-if (!prefsActives.includes("images")) {
-reglesCSS += ".personnage-image { display: none !important; }\n";
-}
-if (!prefsActives.includes("descriptions")) {
-reglesCSS += ".personnage-infos p { display: none !important; }\n";
-}
-if (!prefsActives.includes("details")) {
-reglesCSS += ".bloc-quotidien { display: none !important; }\n";
-}
-stylePrefs.textContent = reglesCSS;
-document.head.appendChild(stylePrefs);
-</script>
+    // Application des préférences d'affichage
+    const prefsSauvegardees = JSON.parse(localStorage.getItem("ddv-preferences"));
+    const prefsActives = prefsSauvegardees || ["images", "descriptions", "progression", "filtres", "details"];
+    if (!prefsActives.includes("progression")) {
+      const sectionProg = document.querySelector(".progression-personnages");
+      if (sectionProg) sectionProg.style.display = "none";
+    }
+    if (!prefsActives.includes("filtres")) {
+      const barreFiltres = document.querySelector(".personnages-filtres");
+      if (barreFiltres) barreFiltres.style.display = "none";
+    }
+    const stylePrefs = document.createElement("style");
+    let reglesCSS = "";
+    if (!prefsActives.includes("images")) {
+      reglesCSS += ".personnage-image { display: none !important; }\n";
+    }
+    if (!prefsActives.includes("descriptions")) {
+      reglesCSS += ".personnage-infos p { display: none !important; }\n";
+    }
+    if (!prefsActives.includes("details")) {
+      reglesCSS += ".bloc-quotidien { display: none !important; }\n";
+    }
+    stylePrefs.textContent = reglesCSS;
+    document.head.appendChild(stylePrefs);
+  </script>
   <script src="themes.js"></script>
 </body>
 </html>

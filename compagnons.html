@@ -49,6 +49,7 @@
             <button data-dlc="keepsake-sea" onclick="filtrer('toucan')">Toucans</button>
             <button data-dlc="keepsake-sea" onclick="filtrer('meringouin')">Meringouins</button>
             <button data-dlc="keepsake-sea" onclick="filtrer('axolotl')">Axolotls</button>
+            <button onclick="filtrer('compagnon-remarquable')">Compagnons remarquables</button>
         </div>
 
         <div id="liste-compagnons"></div>
@@ -114,7 +115,17 @@
                 role: "Cueillette",
                 repas: 2
             },
-
+{
+    nom: "Écureuil effrayant",
+    image: "images/ecureuil-effrayant.png",
+    categorie: "ecureuil",
+    biome: "Quête",
+    jours: "Quête d'Olaf : Le grand blizzard",
+    nourriture: "Aucune",
+    methode: "Quête",
+    role: "Minage",
+    repas: 0
+},
             // LIÈVRES
             {
                 nom: "Lièvre classique",
@@ -171,6 +182,17 @@
                 role: "Jardinage",
                 repas: 2
             },
+            {
+    nom: "Lapin de miel",
+    image: "images/lapin-de-miel.png",
+    categorie: "lievre",
+    biome: "Boutique / Événement",
+    jours: "Boutique Premium / Événement spécial",
+    nourriture: "Aucune",
+    methode: "Achat / Événement",
+    role: "Jardinage",
+    repas: 0
+},
 
             // TORTUES DE MER
             {
@@ -294,6 +316,17 @@
     role: "Pêche",
     repas: 4
   },
+  {
+    nom: "Crocodile pirate",
+    image: "images/crocodile-pirate.png",
+    categorie: "crocodile",
+    biome: "Événement",
+    jours: "Drops Twitch (octobre / novembre 2026)",
+    nourriture: "Aucune",
+    methode: "Drops Twitch",
+    role: "Pêche",
+    repas: 0
+},
   {
     nom: "Raton laveur blanc",
     image: "images/raton-laveur-blanc.png",
@@ -459,6 +492,17 @@
     role: "Pêche",
     repas: 5
   },
+  {
+    nom: "Renard arc-en-ciel",
+    image: "images/renard-arc-en-ciel.png",
+    categorie: "renard",
+    biome: "Quête secrète",
+    jours: "Quête secrète des Pommes de terre colorées",
+    nourriture: "Aucune",
+    methode: "Quête secrète",
+    role: "Pêche",
+    repas: 0
+},
   {
     nom: "Corbeau classique",
     image: "images/corbeau-classique.png",
@@ -730,6 +774,18 @@
     role: "Courbage temporel",
     repas: 3
   },
+  {
+    nom: "Robot antique",
+    image: "images/robot-antique.png",
+    categorie: "compagnon-remarquable",
+    dlc: "rift-in-time",
+    biome: "Île de l'Éternité (Table de courbage temporel)",
+    jours: "Permanent (Artisanat : Sablier niv. 3)",
+    nourriture: "Aucune",
+    methode: "Artisanat",
+    role: "Courbage temporel",
+    repas: 0
+},
   {
     nom: "Abeille classique",
     image: "images/abeille-classique.png",
@@ -1294,6 +1350,46 @@
     role: "Pêche",
     repas: 3
   },
+  {
+    nom: "Meeko",
+    image: "images/meeko.png",
+    categorie: "compagnon-remarquable",
+    biome: "Quête",
+    obtention: "Quête d'amitié niv. 10 de Pocahontas : Le retour d'un raton laveur",
+    nourriture: "Aucune",
+    methode: "Quête",
+    role: "Cueillette"
+},
+{
+    nom: "Pua",
+    image: "images/pua.png",
+    categorie: "compagnon-remarquable",
+    biome: "Quête",
+    obtention: "Quête d'amitié niv. 8 de Vaiana : À la recherche de Pua",
+    nourriture: "Aucune",
+    methode: "Quête",
+    role: "Cueillette"
+},
+{
+    nom: "Tapis volant",
+    image: "images/tapis-volant.png",
+    categorie: "compagnon-remarquable",
+    biome: "Quête",
+    obtention: "Quête de royaume d'Aladdin : Carpe diem",
+    nourriture: "Aucune",
+    methode: "Quête",
+    role: "Fleurs"
+},
+{
+    nom: "Zéro",
+    image: "images/zero.png",
+    categorie: "compagnon-remarquable",
+    biome: "Quête",
+    obtention: "Événement d'Oogie Boogie : Le Fantôme du portrait",
+    nourriture: "Aucune",
+    methode: "Quête",
+    role: "Pêche"
+},
 
         ];
 const liste = document.getElementById("liste-compagnons");
@@ -1349,6 +1445,8 @@ function afficherCompagnons(categorie = "tous") {
       return;
     }
 
+        const estRemarquable = compagnon.categorie === "compagnon-remarquable";
+
     const fiche = document.createElement("div");
     fiche.className = "compagnon-fiche";
     fiche.innerHTML = `
@@ -1358,7 +1456,7 @@ function afficherCompagnons(categorie = "tous") {
       <div class="compagnon-infos">
         <h3>${compagnon.nom}</h3>
         <p><strong>Biome :</strong> ${compagnon.biome}</p>
-        <p><strong>Disponibilité :</strong> ${compagnon.jours}</p>
+        <p><strong>${estRemarquable ? "Obtention" : "Disponibilité"} :</strong> ${estRemarquable ? compagnon.obtention : compagnon.jours}</p>
         <p><strong>Aliment préféré :</strong> ${compagnon.nourriture}</p>
         <p><strong>Approche :</strong> ${compagnon.methode}</p>
         ${compagnon.role ? `<p><strong>Rôle :</strong> ${compagnon.role}</p>` : ""}
@@ -1373,7 +1471,7 @@ function afficherCompagnons(categorie = "tous") {
             Obtenu
           </label>
 
-          ${compagnon.repas === 0 ? "" : `
+          ${(estRemarquable || compagnon.repas === 0) ? "" : `
             <div class="bloc-repas">
               <span class="titre-repas">Repas :</span>
               ${Array.from({ length: compagnon.repas ?? 3 }, (_, i) => {

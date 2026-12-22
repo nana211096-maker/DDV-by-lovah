@@ -15,7 +15,7 @@ body::before {
   content: "";
   position: fixed;
   top: 0;
-   left: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   background: url("images/fond-rose.jpg") center center / cover no-repeat;
@@ -43,12 +43,12 @@ body::before {
   content: "←";
 }
 
-
 .personnages-container {
   width: 100%;
   max-width: 650px;
   margin: 0 auto;
 }
+
 /* LES DEUX BARRES DE PROGRESSION */
 .progression-personnages {
   width: 85%;
@@ -67,7 +67,7 @@ body::before {
   background: rgba(255, 255, 255, 0.75);
   border: 1px solid #dead55;
   border-radius: 20px;
-   overflow: hidden;
+  overflow: hidden;
 }
 
 .progression {
@@ -83,6 +83,7 @@ body::before {
   border-radius: 20px;
   transition: width 0.5s ease;
 }
+
 .pourcentage {
   font-family: "Candara", sans-serif;
   font-size: 14px;
@@ -102,7 +103,7 @@ body::before {
   gap: 8px;
   padding: 5px 10px;
   margin-bottom: 15px;
-   scrollbar-width: none;
+  scrollbar-width: none;
 }
 
 .personnages-filtres::-webkit-scrollbar {
@@ -167,7 +168,7 @@ body::before {
   width: 60px;
   height: 60px;
   object-fit: contain;
-  }
+}
 
 .personnage-obtenu {
   display: inline-flex;
@@ -183,6 +184,7 @@ body::before {
   accent-color: #D6AD55;
   cursor: pointer;
 }
+
 /* SÉLECTEUR DE NIVEAU D'AMITIÉ (0 à 10) */
 .niveau-controle {
   display: flex;
@@ -221,7 +223,7 @@ body::before {
   font-weight: bold;
   color: #594452;
   min-width: 36px;
-   text-align: center;
+  text-align: center;
 }
 
 /* COLONNE DROITE : INFOS + HORAIRES + ACTIONS QUOTIDIENNES */
@@ -236,6 +238,7 @@ body::before {
   font-size: 17px;
   color: #d6ad55;
 }
+
 .personnage-infos p {
   margin: 3px 0;
   font-size: 12px;
@@ -273,10 +276,11 @@ body::before {
   accent-color: #ff7eb3;
   cursor: pointer;
 }
-/* CASES CADEAUX 1, 2, 3 */
+
+/* CASES CADEAUX 1, 2, 3 + CHAMPS TEXTE */
 .bloc-cadeaux {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 5px;
 }
 
@@ -285,11 +289,19 @@ body::before {
   font-weight: bold;
 }
 
+.ligne-cadeau {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .case-cadeau {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
 }
+
 .case-cadeau input {
   display: none;
 }
@@ -308,20 +320,41 @@ body::before {
   color: #2c1e38;
   transition: all 0.2s ease;
 }
+
 .case-cadeau input:checked + span {
   background-color: #ff7eb3;
   border-color: #ff758c;
   color: white;
 }
-/* SÉLECTEUR DE MÉTIER / RÔLE */
-.metier-ligne {
-  margin: 6px 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: bold;
+
+.input-cadeau {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 2px 8px;
+  border: 1px solid #d997b9;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
   color: #594452;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-cadeau::placeholder {
+  color: #a892a0;
+  font-style: italic;
+}
+
+.input-cadeau:focus {
+  border-color: #fc3945;
+  background: #ffffff;
+}
+
+.ligne-cadeau:has(input[type="checkbox"]:checked) .input-cadeau {
+  text-decoration: line-through;
+  opacity: 0.65;
 }
 
 /* SÉLECTEUR DE MÉTIER / RÔLE */
@@ -346,7 +379,7 @@ body::before {
   font-family: Arial, sans-serif;
   color: #594452;
   background-color: #f9e6ef;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23fc3945' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23fc3945' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 7px center;
   background-size: 8px 5px;
@@ -361,11 +394,91 @@ body::before {
   background-color: #ffffff;
 }
 
+/* VUE FILTRE : LISTE CADEAUX (INVENTAIRE) */
+.carte-liste-cadeaux {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(5px);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 10px auto;
+  max-width: 380px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+}
 
+.liste-perso-entete {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #d997b9;
+}
+
+.mini-photo-perso {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #f9e6ef;
+  object-fit: contain;
+}
+
+.liste-perso-entete h4 {
+  margin: 0;
+  font-size: 15px;
+  color: #d6ad55;
+}
+
+.liste-items-cadeaux {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-inventaire {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #594452;
+  cursor: pointer;
+}
+
+.item-inventaire input[type="checkbox"] {
+  accent-color: #8e7cc3;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.item-inventaire.en-poche .texte-inventaire {
+  text-decoration: line-through;
+  color: #9e8a97;
+}
+
+.item-inventaire em {
+  font-size: 11px;
+  font-weight: normal;
+  color: #fc3945;
+}
+
+.message-liste-vide {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 15px;
+  border-radius: 16px;
+  max-width: 380px;
+  margin: 20px auto;
+  font-size: 13px;
+  font-weight: bold;
+  color: #594452;
+}
 
 @media (max-width: 480px) {
   body {
     padding: 12px 8px;
+    padding-bottom: 80px;
   }
 
   .personnages-container {
@@ -374,25 +487,21 @@ body::before {
 
   .personnage-fiche {
     gap: 9px;
-     padding: 10px;
+    padding: 10px;
   }
 
   .personnage-infos h3 {
     font-size: 15px;
   }
 
-    .personnage-infos p,
+  .personnage-infos p,
   .metier-ligne {
     font-size: 11px;
   }
 
-  body {
-  padding-bottom: 80px;
-}
-
-main::after {
-  content: "";
-  display: block;
-  height: 80px;
-}
+  main::after {
+    content: "";
+    display: block;
+    height: 80px;
+  }
 }
