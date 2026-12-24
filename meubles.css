@@ -4,12 +4,10 @@
 
 body {
   margin: 0;
-  padding: 20px 12px 0 12px;
+  padding: 20px 12px;
   font-family: Arial, sans-serif;
   color: #594452;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
 body::before {
@@ -27,7 +25,6 @@ body::before {
   width: 100%;
   max-width: 650px;
   margin: 0 auto;
-  flex: 1;
 }
 
 /* Barre de recherche */
@@ -78,16 +75,14 @@ body::before {
   color: #fc3945;
   font-weight: bold;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
 
 .meubles-filtres button:hover,
 .meubles-filtres button.actif {
-  background: #d997b9 !important;
-  color: #fc3945 !important;
+  background: #d997b9;
 }
 
-/* Fiches meubles */
+/* Fiche meuble identique à poisson-fiche */
 .meuble-fiche {
   display: flex !important;
   align-items: center !important;
@@ -116,7 +111,7 @@ body::before {
 }
 
 .meuble-infos h3 {
-  margin: 0 !important;
+  margin: 0 0 6px 0 !important;
   font-size: 17px !important;
   color: #d6ad55 !important;
 }
@@ -150,7 +145,7 @@ body::before {
   gap: 8px;
 }
 
-/* Bouton retour */
+/* Bouton retour accueil */
 .retour-accueil {
   display: flex;
   align-items: center;
@@ -175,7 +170,7 @@ body::before {
   line-height: 1;
 }
 
-/* Barre de progression */
+/* BARRE DE PROGRESSION DES MEUBLES */
 .progression-meubles {
   width: 85%;
   max-width: 650px;
@@ -212,65 +207,13 @@ body::before {
   font-weight: bold;
   color: #38233f;
   margin-top: 8px;
-  text-align: left;
-  padding-left: 85px;
-}
-
-/* Footer DDV BY LOVAH */
-.signature-lovah {
-  margin: 25px -12px 0 -12px;
-  padding: 14px 16px 10px 16px;
-  background: rgba(246, 224, 232, 0.92);
-  border-top: 1px solid rgba(214, 173, 85, 0.45);
   text-align: center;
-  color: #6b4c57;
-  font-size: 13px;
-}
-
-.signature-lovah strong {
-  display: block;
-  color: #92516F;
-  font-size: 15px;
-  margin-bottom: 4px;
-}
-
-.signature-liens {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 4px;
-  font-size: 13px;
-}
-
-.signature-liens a {
-  color: #92516F;
-  font-weight: bold;
-  text-decoration: underline;
-}
-
-.signature-legal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-top: 12px;
-  padding-top: 8px;
-  border-top: 1px solid rgba(146, 81, 111, 0.2);
-  font-size: 11px;
-}
-
-.signature-legal a {
-  color: #6b4c57;
-  text-decoration: none;
-}
-
-.signature-legal a:hover {
-  text-decoration: underline;
 }
 
 @media (max-width: 480px) {
   body {
-    padding: 12px 8px 80px 8px;
+    padding: 12px 8px;
+    padding-bottom: 80px;
   }
 
   .meubles-container {
@@ -279,10 +222,6 @@ body::before {
 
   .meuble-infos p {
     font-size: 11px !important;
-  }
-
-  .signature-lovah {
-    margin: 25px -8px 0 -8px;
   }
 
   main::after {

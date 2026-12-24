@@ -740,7 +740,7 @@
       const disponibles = getPersonnagesDisponibles();
       const aRiftInTime = dlcsActifs.includes("rift-in-time");
 
-      // VUE SPÉCIALE : LISTE CADEAUX (INVENTAIRE)
+            // VUE SPÉCIALE : LISTE CADEAUX (INVENTAIRE)
       if (categorie === "liste-cadeaux") {
         let auMoinsUnCadeau = false;
 
@@ -754,14 +754,16 @@
           let itemsCadeauxHTML = "";
           [1, 2, 3].forEach(function(num) {
             const texte = (localStorage.getItem("ddv-perso-cadeau-texte-" + index + "-" + num) || "").trim();
-            if (texte !== "") {
+            const dejaDonne = localStorage.getItem("ddv-perso-cadeau-" + index + "-" + num) === "true";
+
+            // On ignore le cadeau s'il est vide OU déjà donné
+            if (texte !== "" && !dejaDonne) {
               const dansInventaire = localStorage.getItem("ddv-perso-cadeau-inv-" + index + "-" + num) === "true";
-              const dejaDonne = localStorage.getItem("ddv-perso-cadeau-" + index + "-" + num) === "true";
 
               itemsCadeauxHTML +=
                 '<label class="item-inventaire ' + (dansInventaire ? 'en-poche' : '') + '">' +
                   '<input type="checkbox" ' + (dansInventaire ? 'checked' : '') + ' onchange="sauvegarderInventaireCadeau(' + index + ', ' + num + ', this)">' +
-                  '<span class="texte-inventaire">' + texte + (dejaDonne ? ' <em>(déjà offert)</em>' : '') + '</span>' +
+                  '<span class="texte-inventaire">' + texte + '</span>' +
                 '</label>';
             }
           });
@@ -781,7 +783,7 @@
         });
 
         if (!auMoinsUnCadeau) {
-          liste.innerHTML = '<p class="message-liste-vide">Aucun cadeau noté pour aujourd\'hui.</p>';
+          liste.innerHTML = '<p class="message-liste-vide">Aucun cadeau restant à offrir pour aujourd\'hui.</p>';
         }
 
         mettreAJourProgression();
@@ -913,10 +915,12 @@
       if (filtreActuel === "a-faire") afficherPersonnages(filtreActuel);
     }
 
-    function sauvegarderCadeau(index, num, coche) {
+        function sauvegarderCadeau(index, num, coche) {
       verifierNouveauJour();
       localStorage.setItem("ddv-perso-cadeau-" + index + "-" + num, coche);
-      if (filtreActuel === "a-faire") afficherPersonnages(filtreActuel);
+      if (filtreActuel === "a-faire" || filtreActuel === "liste-cadeaux") {
+        afficherPersonnages(filtreActuel);
+      }
     }
 
     function sauvegarderTexteCadeau(index, num, texte) {
